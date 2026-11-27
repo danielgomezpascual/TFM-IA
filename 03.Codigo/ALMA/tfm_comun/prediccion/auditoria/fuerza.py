@@ -21,11 +21,13 @@ FUERZA_DEBIL = 0.55
 FUERZA_FUERTE = 0.65
 
 
-def fuerza_auroc(etiqueta, valores):
+def fuerza_auroc(etiqueta, valores, nombre_positiva='⏳ preictal'):
     """AUROC de una variable, su fuerza y su dirección.
 
     Parámetros:
-        etiqueta: 1 = ⏳ preictal, 0 = 💤 interictal.  valores: la variable (un número por ventana).
+        etiqueta: 1 = clase positiva (⏳ preictal en predicción, ⚡ ictal en detección), 0 = 💤 interictal.
+        valores: la variable (un número por ventana o pieza).
+        nombre_positiva: cómo se llama la clase positiva en el texto de la dirección ('⚡ ictal' en F02.04.TUSZ).
     Devuelve:
         (auroc, fuerza, direccion):
             auroc: probabilidad de que una ⏳ preictal al azar tenga un valor MAYOR que una 💤 interictal al azar.
@@ -38,7 +40,7 @@ def fuerza_auroc(etiqueta, valores):
     if len(np.unique(etiqueta)) < 2 or np.nanstd(valores) == 0:
         return 0.5, 0.5, 'igual'
     auroc = float(roc_auc_score(etiqueta, valores))
-    direccion = 'igual' if abs(auroc - 0.5) < 0.005 else ('más alta en ⏳ preictal' if auroc > 0.5 else 'más baja en ⏳ preictal')
+    direccion = 'igual' if abs(auroc - 0.5) < 0.005 else (f'más alta en {nombre_positiva}' if auroc > 0.5 else f'más baja en {nombre_positiva}')
     return auroc, max(auroc, 1 - auroc), direccion
 
 

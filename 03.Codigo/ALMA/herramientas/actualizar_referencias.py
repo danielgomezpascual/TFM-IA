@@ -1,25 +1,29 @@
 """
-Actualizar referencias del código del TFM después de mover carpetas o renombrar cosas.
+Actualizar referencias del código del TFM después de mover carpetas, módulos o renombrar cosas.
 
 Motivo para cambiar: que haya una reorganización nueva (se añade un PASO a la lista PASOS).
 
 Qué hace
 ========
 Recorre el código de ALMA (notebooks de fase_0X/ y herramientas/, y los .py de tfm_comun/) y cambia, según
-las reglas del paso elegido:
+las reglas del paso elegido (en este orden):
+    - mover_nombres:  nombres que pasan de un módulo a otro. Reparte los imports: si una línea
+                      'from A import x, y' tiene x que se va a B, queda 'from A import y' + 'from B import x'.
+    - modulos:        módulos enteros que se mueven (tfm_comun.dataset.edf -> tfm_comun.dataset.tusz.edf).
     - nombres:        identificadores que se renombran (RUTA_SENALES -> RUTA_SENALES_TUSZ). En el código y en
                       el texto de los notebooks (así los recuadros "📦 Variables..." quedan bien).
-    - modulos:        módulos que se mueven (tfm_comun.dataset.edf -> tfm_comun.dataset.tusz.edf). Imports.
+    - textos:         expresiones regulares para el código y el texto (p. ej. rutas de ficheros en los comentarios).
     - codigo:         expresiones regulares que solo se aplican al código (rutas escritas entre comillas).
     - salidas_json:   expresiones regulares para los configuracion.json que ya hay en outputs/ (rutas guardadas),
                       para no tener que volver a ejecutar los notebooks.
-No toca: las salidas de las celdas, los README, la carpeta .venv ni el propio rutas.py (ese se cambia a mano).
+No toca: las salidas de las celdas, los README, la carpeta .venv, las carpetas herramientas/paso_* ni el
+propio rutas.py (ese se cambia a mano).
 
 Uso (desde la carpeta ALMA, con el Python del proyecto)
 =======================================================
-    .venv\\Scripts\\python herramientas\\actualizar_referencias.py --paso C
+    .venv\\Scripts\\python herramientas\\actualizar_referencias.py --paso D
         -> SIMULACIÓN: enseña qué cambiaría en cada fichero, sin escribir nada.
-    .venv\\Scripts\\python herramientas\\actualizar_referencias.py --paso C --aplicar
+    .venv\\Scripts\\python herramientas\\actualizar_referencias.py --paso D --aplicar
         -> aplica los cambios.
 Se puede ejecutar varias veces: las reglas no vuelven a cambiar lo que ya está cambiado.
 Antes de aplicar, conviene tener el código guardado en Git (commit) para poder deshacer.
@@ -40,6 +44,7 @@ EXCLUIDOS = {
     Path(__file__).resolve(),
 }
 CARPETAS_IGNORADAS = {'.venv', 'outputs', '.ipynb_checkpoints', '__pycache__', '.idea', '.claude'}
+PREFIJO_IGNORADO = 'paso_'   # herramientas/paso_D/...: copias de trabajo de cada paso
 
 SEP_JSON = r'(?:\\\\|/)'   # separador de carpetas tal como queda escrito dentro de un .json: \\ o /
 
@@ -62,7 +67,6 @@ PASOS = {
             'RUTA_PAQUETES': 'RUTA_PAQUETES_TUSZ',
             'RUTA_CARACTERISTICAS': 'RUTA_CARACTERISTICAS_TUSZ',
         },
-        'modulos': {},
         'codigo': [
             # 'fase_03/{CONJUNTO}/...'  ->  'fase_03/tusz/{CONJUNTO}/...'   (también con f'' y "")
             (r"""(['"])fase_0(\d)/(?!tusz/|chbmit/|comun/)""", r'\1fase_0\2/tusz/'),
@@ -76,29 +80,112 @@ PASOS = {
             (rf'00\.TUSZ({SEP_JSON})', r'00.Corpus\1TUSZ\1'),
         ],
     },
-    # Paso D (pendiente): módulos de TUSZ a tfm_comun/dataset/tusz/. Se rellena cuando se haga.
-    # 'D': {'descripcion': ..., 'nombres': {}, 'modulos': {'tfm_comun.dataset.edf': 'tfm_comun.dataset.tusz.edf', ...},
-    #       'codigo': [], 'salidas_json': []},
+
+    # Paso D (2026-11-20): lo propio de TUSZ pasa a tfm_comun/dataset/tusz/; lo común se queda en dataset/
+    'D': {
+        'descripcion': 'Módulos de TUSZ a tfm_comun/dataset/tusz/ y leer_edf_tusz() -> leer_edf()',
+        'mover_nombres': {
+            # (módulo de antes, nombre): módulo nuevo
+            ('tfm_comun.dataset.canales', 'REFERENCIAS'): 'tfm_comun.dataset.tusz.canales',
+            ('tfm_comun.dataset.canales', 'MONTAJES_TUSZ'): 'tfm_comun.dataset.tusz.canales',
+            ('tfm_comun.dataset.canales', 'referencia_canal'): 'tfm_comun.dataset.tusz.canales',
+            ('tfm_comun.dataset.canales', 'limpiar_nombre_canal'): 'tfm_comun.dataset.tusz.canales',
+            ('tfm_comun.entorno.rutas', 'buscar_edf'): 'tfm_comun.dataset.tusz.ficheros',
+            ('tfm_comun.entorno.rutas', 'indice_edf'): 'tfm_comun.dataset.tusz.ficheros',
+        },
+        'modulos': {
+            'tfm_comun.dataset.edf': 'tfm_comun.dataset.tusz.edf',
+            'tfm_comun.dataset.anotaciones': 'tfm_comun.dataset.tusz.anotaciones',
+            'tfm_comun.dataset.particiones': 'tfm_comun.dataset.tusz.particiones',
+            'tfm_comun.dataset.catalogo': 'tfm_comun.dataset.tusz.catalogo',
+        },
+        'nombres': {
+            'leer_edf_tusz': 'leer_edf',
+        },
+        'textos': [
+            # rutas de los ficheros en comentarios y explicaciones: dataset/edf.py -> dataset/tusz/edf.py
+            (r'dataset/(edf|anotaciones|particiones|catalogo)\.py', r'dataset/tusz/\1.py'),
+            (r'(entorno/rutas\.py: ?)(indice_edf|buscar_edf)', r'dataset/tusz/ficheros.py: \2'),
+        ],
+    },
 }
 
 
 # ======================================================================================
 # Reglas -> funciones que cambian un texto
 # ======================================================================================
+IMPORT_FROM = re.compile(
+    r'^(?P<sangria>[ \t]*)from[ \t]+(?P<modulo>[\w.]+)[ \t]+import[ \t]+'
+    r'(?P<nombres>\([^)]*\)|[^\n#]*?)[ \t]*(?P<comentario>#[^\n]*)?$',
+    re.MULTILINE)
+
+
+def _partir_nombres(texto):
+    """'(a, b as c,\n d)' -> ['a', 'b as c', 'd']"""
+    texto = texto.strip()
+    if texto.startswith('('):
+        texto = texto[1:-1]
+    texto = re.sub(r'#[^\n]*', '', texto)
+    return [n.strip() for n in texto.replace('\n', ' ').split(',') if n.strip()]
+
+
+def _linea_import(sangria, modulo, nombres, comentario=''):
+    linea = f'{sangria}from {modulo} import {", ".join(nombres)}'
+    if len(linea) > 115 and len(nombres) > 1:   # larga: entre paréntesis, repartida en varias líneas
+        cabeza = f'{sangria}from {modulo} import ('
+        continuacion = ' ' * len(cabeza)
+        lineas, actual = [], cabeza
+        for i, n in enumerate(nombres):
+            trozo = n + (')' if i == len(nombres) - 1 else ',')
+            if actual not in (cabeza, continuacion) and len(actual) + 1 + len(trozo) > 115:
+                lineas.append(actual)
+                actual = continuacion
+            actual += ('' if actual in (cabeza, continuacion) else ' ') + trozo
+        linea = '\n'.join(lineas + [actual])
+    return linea + (f'  {comentario}' if comentario else '')
+
+
+def mover_nombres(texto, mover):
+    """Reparte los 'from X import ...' según a qué módulo se va cada nombre. Devuelve (texto, cambios)."""
+    if not mover:
+        return texto, 0
+    modulos_origen = {m for m, _ in mover}
+    cambios = 0
+
+    def reemplazo(m):
+        nonlocal cambios
+        modulo = m.group('modulo')
+        if modulo not in modulos_origen:
+            return m.group(0)
+        nombres = _partir_nombres(m.group('nombres'))
+        grupos = {}
+        for n in nombres:
+            base = n.split(' as ')[0].strip()
+            grupos.setdefault(mover.get((modulo, base), modulo), []).append(n)
+        if list(grupos) == [modulo]:
+            return m.group(0)
+        cambios += 1
+        comentario = m.group('comentario') or ''
+        lineas = [_linea_import(m.group('sangria'), destino, ns, comentario if i == 0 else '')
+                  for i, (destino, ns) in enumerate(grupos.items())]
+        return '\n'.join(lineas)
+
+    return IMPORT_FROM.sub(reemplazo, texto), cambios
+
+
 def reglas_texto(paso):
-    """Reglas que se aplican al código y al texto de los notebooks (nombres)."""
-    reglas = []
-    for viejo, nuevo in paso['nombres'].items():
-        reglas.append((re.compile(rf'(?<![\w.]){re.escape(viejo)}\b'), nuevo))
+    """Reglas que se aplican al código y al texto de los notebooks: nombres y textos."""
+    reglas = [(re.compile(rf'(?<![\w.]){re.escape(viejo)}\b'), nuevo)
+              for viejo, nuevo in paso.get('nombres', {}).items()]
+    reglas += [(re.compile(patron), reemplazo) for patron, reemplazo in paso.get('textos', [])]
     return reglas
 
 
 def reglas_codigo(paso):
     """Reglas que solo se aplican al código: módulos y rutas entre comillas."""
-    reglas = []
-    for viejo, nuevo in paso['modulos'].items():
-        reglas.append((re.compile(rf'\b{re.escape(viejo)}\b'), nuevo))
-    reglas += [(re.compile(patron), reemplazo) for patron, reemplazo in paso['codigo']]
+    reglas = [(re.compile(rf'\b{re.escape(viejo)}\b(?!\.)'), nuevo)
+              for viejo, nuevo in paso.get('modulos', {}).items()]
+    reglas += [(re.compile(patron), reemplazo) for patron, reemplazo in paso.get('codigo', [])]
     return reglas
 
 
@@ -111,39 +198,47 @@ def aplicar(texto, reglas):
     return texto, total
 
 
+def cambiar_codigo(texto, paso, r_texto, r_codigo):
+    """Todas las reglas, en orden, sobre un trozo de código."""
+    texto, n1 = mover_nombres(texto, paso.get('mover_nombres', {}))
+    texto, n2 = aplicar(texto, r_codigo)
+    texto, n3 = aplicar(texto, r_texto)
+    return texto, n1 + n2 + n3
+
+
 # ======================================================================================
 # Ficheros
 # ======================================================================================
 def ficheros_codigo():
-    """Notebooks y .py de ALMA, sin .venv, outputs ni los excluidos."""
+    """Notebooks y .py de ALMA, sin .venv, outputs, herramientas/paso_* ni los excluidos."""
     for ruta in sorted(RUTA_ALMA.rglob('*')):
         if ruta.suffix not in ('.py', '.ipynb') or not ruta.is_file():
             continue
-        if CARPETAS_IGNORADAS & set(ruta.relative_to(RUTA_ALMA).parts):
+        partes = ruta.relative_to(RUTA_ALMA).parts
+        if CARPETAS_IGNORADAS & set(partes) or any(p.startswith(PREFIJO_IGNORADO) for p in partes):
             continue
         if ruta.resolve() in EXCLUIDOS:
             continue
         yield ruta
 
 
-def cambiar_py(ruta, r_texto, r_codigo):
+def cambiar_py(ruta, paso, r_texto, r_codigo):
     texto = ruta.read_text(encoding='utf-8')
-    nuevo, n1 = aplicar(texto, r_texto)
-    nuevo, n2 = aplicar(nuevo, r_codigo)
-    return texto, nuevo, n1 + n2
+    nuevo, n = cambiar_codigo(texto, paso, r_texto, r_codigo)
+    return texto, nuevo, n
 
 
-def cambiar_notebook(ruta, r_texto, r_codigo):
-    """Cambia el 'source' de cada celda: nombres en todas, reglas de código solo en las de código."""
+def cambiar_notebook(ruta, paso, r_texto, r_codigo):
+    """Cambia el 'source' de cada celda: todas las reglas en las de código; nombres y textos en las de texto."""
     original = ruta.read_text(encoding='utf-8')
     nb = json.loads(original)
     total = 0
     for celda in nb['cells']:
         fuente = ''.join(celda.get('source', []))
-        nueva, n = aplicar(fuente, r_texto)
         if celda['cell_type'] == 'code':
-            nueva, m = aplicar(nueva, r_codigo)
-            n += m
+            nueva, n = cambiar_codigo(fuente, paso, r_texto, r_codigo)
+        else:
+            nueva, n = aplicar(fuente, r_texto)
         if n:
             celda['source'] = nueva.splitlines(keepends=True)
             total += n
@@ -154,9 +249,10 @@ def cambiar_notebook(ruta, r_texto, r_codigo):
 
 def lineas_cambiadas(antes, despues, maximo=4):
     """Unas pocas líneas 'antes -> después' para la simulación."""
-    a, d = antes.splitlines(), despues.splitlines()
-    ejemplos = [(x.strip(), y.strip()) for x, y in zip(a, d) if x != y]
-    return ejemplos[:maximo], len(ejemplos)
+    a, d = set(antes.splitlines()), set(despues.splitlines())
+    quitadas = [x.strip() for x in antes.splitlines() if x not in d]
+    puestas = [y.strip() for y in despues.splitlines() if y not in a]
+    return quitadas[:maximo], puestas[:maximo], max(len(quitadas), len(puestas))
 
 
 # ======================================================================================
@@ -174,52 +270,55 @@ def main():
     print(f'Modo: {modo}\nALMA: {RUTA_ALMA}\n')
 
     r_texto, r_codigo = reglas_texto(paso), reglas_codigo(paso)
-    r_json = [(re.compile(p), r) for p, r in paso['salidas_json']]
+    r_json = [(re.compile(p), r) for p, r in paso.get('salidas_json', [])]
 
     # 1) Código: notebooks y .py
     print('=== Código ===')
     total_ficheros = total_cambios = 0
     for ruta in ficheros_codigo():
         if ruta.suffix == '.py':
-            antes, despues, n = cambiar_py(ruta, r_texto, r_codigo)
+            antes, despues, n = cambiar_py(ruta, paso, r_texto, r_codigo)
         else:
-            antes, despues, n = cambiar_notebook(ruta, r_texto, r_codigo)
+            antes, despues, n = cambiar_notebook(ruta, paso, r_texto, r_codigo)
         if not n:
             continue
         total_ficheros += 1
         total_cambios += n
-        ejemplos, n_lineas = lineas_cambiadas(antes, despues)
+        quitadas, puestas, n_lineas = lineas_cambiadas(antes, despues)
         print(f'\n{ruta.relative_to(RUTA_ALMA)}  ({n} cambios)')
-        for x, y in ejemplos:
-            print(f'   - {x[:110]}\n   + {y[:110]}')
-        if n_lineas > len(ejemplos):
-            print(f'   ... y {n_lineas - len(ejemplos)} líneas más')
+        for x in quitadas:
+            print(f'   - {x[:110]}')
+        for y in puestas:
+            print(f'   + {y[:110]}')
+        if n_lineas > len(puestas):
+            print(f'   ... y {n_lineas - len(puestas)} líneas más')
         if args.aplicar:
             ruta.write_text(despues, encoding='utf-8', newline='\n')
     print(f'\nCódigo: {total_cambios} cambios en {total_ficheros} ficheros.\n')
 
     # 2) Salidas: configuracion.json y demás .json guardados en outputs/
-    print('=== Salidas (.json en outputs/) ===')
-    total_json = 0
-    for ruta in sorted(RUTA_OUTPUTS.rglob('*.json')) if r_json else []:
-        texto = ruta.read_text(encoding='utf-8')
-        nuevo, n = aplicar(texto, r_json)
-        if not n:
-            continue
-        total_json += 1
-        print(f'{ruta.relative_to(RUTA_ALMA)}  ({n} rutas)')
-        if args.aplicar:
-            ruta.write_text(nuevo, encoding='utf-8', newline='\n')
-    print(f'\nSalidas: {total_json} ficheros .json con rutas actualizadas.')
+    if r_json:
+        print('=== Salidas (.json en outputs/) ===')
+        total_json = 0
+        for ruta in sorted(RUTA_OUTPUTS.rglob('*.json')):
+            texto = ruta.read_text(encoding='utf-8')
+            nuevo, n = aplicar(texto, r_json)
+            if not n:
+                continue
+            total_json += 1
+            print(f'{ruta.relative_to(RUTA_ALMA)}  ({n} rutas)')
+            if args.aplicar:
+                ruta.write_text(nuevo, encoding='utf-8', newline='\n')
+        print(f'\nSalidas: {total_json} ficheros .json con rutas actualizadas.')
 
-    # 3) Aviso: otras salidas que guardan rutas viejas (CSV pequeños). Solo se avisa, no se cambian.
-    viejas = re.compile(r'00\.TUSZ|outputs[\\/]fase_0\d[\\/](?!tusz|chbmit|comun)')
-    avisos = [r for r in RUTA_OUTPUTS.rglob('*.csv')
-              if r.stat().st_size < 20e6 and viejas.search(r.read_text(encoding='utf-8', errors='ignore'))]
-    if avisos:
-        print('\n[AVISO] Estos .csv guardan rutas con la estructura vieja (no se cambian; revisar si se usan):')
-        for r in avisos:
-            print(f'   {r.relative_to(RUTA_ALMA)}')
+        # Aviso: otras salidas que guardan rutas viejas (CSV pequeños). Solo se avisa, no se cambian.
+        viejas = re.compile(r'00\.TUSZ|outputs[\\/]fase_0\d[\\/](?!tusz|chbmit|comun)')
+        avisos = [r for r in RUTA_OUTPUTS.rglob('*.csv')
+                  if r.stat().st_size < 20e6 and viejas.search(r.read_text(encoding='utf-8', errors='ignore'))]
+        if avisos:
+            print('\n[AVISO] Estos .csv guardan rutas con la estructura vieja (no se cambian; revisar si se usan):')
+            for r in avisos:
+                print(f'   {r.relative_to(RUTA_ALMA)}')
 
     if not args.aplicar:
         print('\nNada escrito. Si todo cuadra, repite con --aplicar.')

@@ -2,8 +2,8 @@
 Visor de EEG interactivo para Jupyter: eliges partición, paciente y fichero, y ves su EEG con las crisis marcadas.
 
 Motivo para cambiar: que cambien los controles del visor (qué se puede elegir y cómo se navega).
-Cada pieza viene de su módulo: la lista de pacientes de dataset/catalogo.py, la lectura de dataset/edf.py
-y dataset/anotaciones.py, el montaje de senal/montaje.py, el filtro de senal/filtrado.py y el dibujo de
+Cada pieza viene de su módulo: la lista de pacientes de dataset/tusz/catalogo.py, la lectura de dataset/tusz/edf.py
+y dataset/tusz/anotaciones.py, el montaje de senal/montaje.py, el filtro de senal/filtrado.py y el dibujo de
 visual/trazado_eeg.py. Aquí solo se conectan con controles de ipywidgets.
 
 Debajo del trazado, dos paneles extra:
@@ -28,11 +28,12 @@ import ipywidgets as w
 import matplotlib.pyplot as plt
 from IPython.display import Image, clear_output, display
 
-from tfm_comun.dataset.anotaciones import crisis_del_fichero
-from tfm_comun.dataset.catalogo import ficheros_paciente, leer_inventario, resumen_pacientes
-from tfm_comun.dataset.edf import leer_edf_tusz
-from tfm_comun.dataset.particiones import SPLITS
-from tfm_comun.entorno.rutas import RUTA_MODELOS_CABEZA, buscar_edf
+from tfm_comun.dataset.tusz.anotaciones import crisis_del_fichero
+from tfm_comun.dataset.tusz.catalogo import ficheros_paciente, leer_inventario, resumen_pacientes
+from tfm_comun.dataset.tusz.edf import leer_edf
+from tfm_comun.dataset.tusz.particiones import SPLITS
+from tfm_comun.entorno.rutas import RUTA_MODELOS_CABEZA
+from tfm_comun.dataset.tusz.ficheros import buscar_edf
 from tfm_comun.senal.aumento_electrodos import aumento_por_electrodo, electrodos_planos
 from tfm_comun.senal.espectro import espectro
 from tfm_comun.senal.filtrado import PASO_BANDA_HZ, filtrar
@@ -173,7 +174,7 @@ class VisorEEG:
         Devuelve (senal_uv, canales, fs, inicio_real_s, raw): la matriz TCP de la ventana, el segundo en que
         empieza y el Raw referencial leído (con el margen), para el panel de frecuencias.
         """
-        raw = leer_edf_tusz(self.ruta, inicio_s - MARGEN_FILTRO_S, fin_s)
+        raw = leer_edf(self.ruta, inicio_s - MARGEN_FILTRO_S, fin_s)
         tcp = montaje_tcp(raw)
         fs = tcp.info['sfreq']
         senal = tcp.get_data() * 1e6
@@ -235,7 +236,7 @@ class VisorEEG:
             print('Calculando...')
 
             # Se lee solo lo que va del primer tramo al último; los tramos pasan a segundos de lo leído
-            raw = leer_edf_tusz(self.ruta, min(tramo_basal[0], tramo_inicio[0]), max(tramo_basal[1], tramo_inicio[1]))
+            raw = leer_edf(self.ruta, min(tramo_basal[0], tramo_inicio[0]), max(tramo_basal[1], tramo_inicio[1]))
             leido_desde_s = raw.first_samp / raw.info['sfreq']
             tramo_basal = recortar_inicio_plano(raw.get_data(picks='eeg') * 1e6, raw.info['sfreq'], tramo_basal,
                                                 leido_desde_s)

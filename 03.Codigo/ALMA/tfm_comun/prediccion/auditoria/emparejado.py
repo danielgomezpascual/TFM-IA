@@ -9,7 +9,7 @@ import numpy as np
 
 
 def emparejar_por_posicion(ventanas, ancho_min=1.0, ratio=1.0, semilla=42,
-                           columna_paciente='patient', columna_minuto='minuto_en_fichero'):
+                           columna_paciente='patient', columna_minuto='minuto_en_fichero', clase_positiva='preictal'):
     """Máscara de un conjunto de CONTROL en el que las 💤 interictales salen de los mismos minutos del
     fichero que las ⏳ preictales, paciente a paciente.
 
@@ -26,6 +26,7 @@ def emparejar_por_posicion(ventanas, ancho_min=1.0, ratio=1.0, semilla=42,
         ancho_min: anchura de las franjas (min). Más estrecha = emparejado más fino, pero menos ventanas.
         ratio: 💤 interictales por cada ⏳ preictal en cada franja.
         semilla: para que el sorteo salga siempre igual.
+        clase_positiva: la clase con la que se empareja el 💤 ('preictal' en predicción, 'ictal' en F02.04.TUSZ).
 
     Devuelve:
         (mascara, cumplido): Serie verdadero/falso con el índice de `ventanas`, y la fracción de 💤 interictales
@@ -36,7 +37,7 @@ def emparejar_por_posicion(ventanas, ancho_min=1.0, ratio=1.0, semilla=42,
     rng = np.random.default_rng(semilla)
     franja = np.floor(ventanas[columna_minuto] / ancho_min).astype(int)
     clave = [ventanas[columna_paciente], franja]
-    n_pre = ventanas.clase.eq('preictal').groupby(clave).sum()                     # ⏳ preictales por (paciente, franja)
+    n_pre = ventanas.clase.eq(clase_positiva).groupby(clave).sum()                     # ⏳ preictales por (paciente, franja)
     candidatas = ventanas.index[ventanas.clase == 'interictal'].to_series() \
         .groupby([c[ventanas.clase == 'interictal'] for c in clave]).apply(lambda s: np.sort(s.to_numpy()))
     elegidas, pedidas, conseguidas = [], 0, 0
@@ -48,5 +49,5 @@ def emparejar_por_posicion(ventanas, ancho_min=1.0, ratio=1.0, semilla=42,
         conseguidas += k
         if k:
             elegidas.extend(rng.choice(disponibles, size=k, replace=False))
-    mascara = (ventanas.clase == 'preictal') | ventanas.index.isin(elegidas)
+    mascara = (ventanas.clase == clase_positiva) | ventanas.index.isin(elegidas)
     return mascara, (conseguidas / pedidas if pedidas else np.nan)

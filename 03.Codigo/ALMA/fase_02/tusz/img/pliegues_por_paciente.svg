@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="fN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="fR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9b1b1e"/></marker><marker id="fG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+<rect x="0" y="0" width="1400" height="760" fill="#ffffff"/>
+<text x="700.0" y="50" font-size="30" text-anchor="middle" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="2">PLIEGUES POR PACIENTE</text>
+<text x="700.0" y="80" font-size="17" text-anchor="middle" fill="#8a8a8a" font-weight="normal" font-style="italic" letter-spacing="0">pacientes inventados (A, B, C...) de 🔵 train + 🟡 dev, con sus tipos de crisis; cada uno entero en un pliegue</text>
+<rect x="40" y="112" width="236" height="40" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="40" y="148" width="236" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="158.0" y="138.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">PLIEGUE 0</text>
+<rect x="40" y="158" width="236" height="176" rx="0" fill="#f2f2f2" stroke="#d0d0d0" stroke-width="1" />
+<rect x="56" y="172" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="68" y="198" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">A</text>
+<text x="250" y="198" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz · 🟩 absz</text>
+<rect x="56" y="224" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="68" y="250" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">F</text>
+<text x="250" y="250" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz</text>
+<rect x="56" y="276" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="68" y="302" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">K</text>
+<text x="250" y="302" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟦 gnsz</text>
+<rect x="311" y="112" width="236" height="40" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="311" y="148" width="236" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="429.0" y="138.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">PLIEGUE 1</text>
+<rect x="311" y="158" width="236" height="176" rx="0" fill="#f2f2f2" stroke="#d0d0d0" stroke-width="1" />
+<rect x="327" y="172" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="339" y="198" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">B</text>
+<text x="521" y="198" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz · 🟪 tcsz</text>
+<rect x="327" y="224" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="339" y="250" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">G</text>
+<text x="521" y="250" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟦 gnsz</text>
+<rect x="327" y="276" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="339" y="302" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">L</text>
+<text x="521" y="302" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz</text>
+<rect x="582" y="112" width="236" height="40" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="582" y="148" width="236" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="700.0" y="138.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">PLIEGUE 2</text>
+<rect x="582" y="158" width="236" height="176" rx="0" fill="#f2f2f2" stroke="#d0d0d0" stroke-width="1" />
+<rect x="598" y="172" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="610" y="198" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">C</text>
+<text x="792" y="198" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟩 absz</text>
+<rect x="598" y="224" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="610" y="250" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">H</text>
+<text x="792" y="250" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz</text>
+<rect x="598" y="276" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="610" y="302" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">M</text>
+<text x="792" y="302" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟧 cpsz</text>
+<rect x="853" y="112" width="236" height="40" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="853" y="148" width="236" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="971.0" y="138.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">PLIEGUE 3</text>
+<rect x="853" y="158" width="236" height="176" rx="0" fill="#f2f2f2" stroke="#d0d0d0" stroke-width="1" />
+<rect x="869" y="172" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="881" y="198" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">D</text>
+<text x="1063" y="198" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟩 absz · 🟦 gnsz</text>
+<rect x="869" y="224" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="881" y="250" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">I</text>
+<text x="1063" y="250" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz</text>
+<rect x="869" y="276" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="881" y="302" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">N</text>
+<text x="1063" y="302" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟥 fnsz</text>
+<rect x="1124" y="112" width="236" height="40" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="1124" y="148" width="236" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="1242.0" y="138.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">PLIEGUE 4</text>
+<rect x="1124" y="158" width="236" height="176" rx="0" fill="#f2f2f2" stroke="#d0d0d0" stroke-width="1" />
+<rect x="1140" y="172" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="1152" y="198" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">E</text>
+<text x="1334" y="198" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟪 tcsz</text>
+<rect x="1140" y="224" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="1152" y="250" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">J</text>
+<text x="1334" y="250" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟧 cpsz · 🟥 fnsz</text>
+<rect x="1140" y="276" width="204" height="40" rx="0" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+<text x="1152" y="302" font-size="16" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">O</text>
+<text x="1334" y="302" font-size="14" text-anchor="end" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">🟦 gnsz</text>
+<text x="40" y="380" font-size="15" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="1.5">RONDAS</text>
+<rect x="40" y="388" width="1320" height="3" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<rect x="40" y="404" width="236" height="36" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="158.0" y="428" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="0">examen · ronda 1</text>
+<rect x="311" y="404" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="429.0" y="428" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 1</text>
+<rect x="582" y="404" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="700.0" y="428" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 1</text>
+<rect x="853" y="404" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="971.0" y="428" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 1</text>
+<rect x="1124" y="404" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="1242.0" y="428" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 1</text>
+<rect x="40" y="450" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="158.0" y="474" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 2</text>
+<rect x="311" y="450" width="236" height="36" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="429.0" y="474" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="0">examen · ronda 2</text>
+<rect x="582" y="450" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="700.0" y="474" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 2</text>
+<rect x="853" y="450" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="971.0" y="474" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 2</text>
+<rect x="1124" y="450" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="1242.0" y="474" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 2</text>
+<rect x="40" y="496" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="158.0" y="520" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 3</text>
+<rect x="311" y="496" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="429.0" y="520" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 3</text>
+<rect x="582" y="496" width="236" height="36" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="700.0" y="520" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="0">examen · ronda 3</text>
+<rect x="853" y="496" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="971.0" y="520" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 3</text>
+<rect x="1124" y="496" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="1242.0" y="520" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 3</text>
+<rect x="40" y="542" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="158.0" y="566" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 4</text>
+<rect x="311" y="542" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="429.0" y="566" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 4</text>
+<rect x="582" y="542" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="700.0" y="566" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 4</text>
+<rect x="853" y="542" width="236" height="36" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="971.0" y="566" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="0">examen · ronda 4</text>
+<rect x="1124" y="542" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="1242.0" y="566" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 4</text>
+<rect x="40" y="588" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="158.0" y="612" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 5</text>
+<rect x="311" y="588" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="429.0" y="612" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 5</text>
+<rect x="582" y="588" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="700.0" y="612" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 5</text>
+<rect x="853" y="588" width="236" height="36" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<text x="971.0" y="612" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="normal" font-style="normal" letter-spacing="0">entrenar · ronda 5</text>
+<rect x="1124" y="588" width="236" height="36" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="1242.0" y="612" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="0">examen · ronda 5</text>
+<text x="700" y="660" font-size="16" text-anchor="middle" fill="#141414" font-weight="normal" font-style="italic" letter-spacing="0">Los tipos raros, como 🟩 absz (🔹) o 🟪 tcsz (🔷), se colocan primero, uno en cada pliegue. 🟢 eval no entra: es el examen final.</text>
+<rect x="40" y="682" width="1320" height="66" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="40" y="744" width="1320" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="700.0" y="722.0" font-size="20" text-anchor="middle" xml:space="preserve"><tspan fill="#e8a0a2" font-weight="bold">EN UNA FRASE: </tspan><tspan fill="#ffffff" font-weight="normal">cada paciente sale una vez en el examen, y la nota no depende de una sola persona.</tspan></text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5YTQzNzVjMi1mMDQ5LTQzYWQtOWRkNy0yYWY0ZmJiOTc4ZTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaA2rXzkDQNCRyu2dooWwu10AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNjYwN2Y0ZS0wNjMyLTQyMTgtOGIxOS1lMmYwNTczOTNlNzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoiXRY/+Zb762FGMqncZv0vQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggex8cWVEr7L4+sAZJLfdsHAu0y29ijB29zElW39yeaoqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIgkLtIdyI+yOk/k+NvDELAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOXDd/I0+E/gp9BWmCubISLx3/VPrGzQdY9z5DdB9YaxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GULIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlhNDM3NWMyLWYwNDktNDNhZC05ZGQ3LTJhZjRmYmI5NzhlNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVhYzNkOTlmLTNhNjEtNDc1NS04Mjg5LWJkNjY4ZGY0MDk3M3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB7HxxZUSvsvj6wBkkt92wcC7TLb2KMHb3MSVbf3J5qiqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggohDaALJDJTZebTAuqedUjPWK+AAJPoW4aTwHVzwKvO+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg6Yya1QRmsoRO9ToUC4B3G8p38W0Lq6yy9m3SyNKVPOJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPxQqzbOFLla9+7PP7GSu+MrS34fuxzad+gduf8hxjRBXBY046aMjhNSuUiH1S/112PrAERPD66MAs/Vq3/W53w=</c2pa:manifest></metadata></svg>

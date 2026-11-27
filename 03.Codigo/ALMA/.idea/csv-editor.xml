@@ -66,6 +66,27 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\outputs\fase_02\chbmit\05_adaptador\progreso_chbmit.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\outputs\fase_02\comun\05_lanzador\comparacion_corpus.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\outputs\fase_02\comun\05_lanzador\resumen_ejecuciones.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\outputs\fase_03\01_datos_red\paquetes\general\dev_indice.csv">
           <value>
             <Attribute>

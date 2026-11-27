@@ -1,5 +1,5 @@
 """
-Iconos para textos, tablas y leyendas: etiquetas, grupos de inicio, particiones, clases, tipos de canal y regiones.
+Iconos para textos, tablas y leyendas: corpus, etiquetas, grupos de inicio, particiones, clases, tipos de canal y regiones.
 
 Motivo para cambiar: que cambie la convención de iconos del TFM.
 Si se cambia un icono, se cambia solo aquí.
@@ -8,6 +8,16 @@ Cada tipo de crisis lleva detrás, entre paréntesis, el icono de su grupo de in
 """
 
 from tfm_comun.dataset.tipos_crisis import grupo
+
+# Iconos de los corpus. Norma: el icono va SIEMPRE con el nombre del corpus al lado ('🏥 TUSZ'), nunca solo
+ICONO_CORPUS = {'tusz': '🏥', 'chbmit': '🧒'}          # hospital (adultos) · niños (pediátrico)
+NOMBRE_CORPUS = {'tusz': 'TUSZ', 'chbmit': 'CHB-MIT'}
+
+
+def con_corpus(corpus):
+    """Nombre de un corpus con su icono: 'tusz' -> '🏥 TUSZ' · 'chbmit' -> '🧒 CHB-MIT'."""
+    return f'{ICONO_CORPUS[corpus]} {NOMBRE_CORPUS[corpus]}'
+
 
 # Iconos de las etiquetas de TUSZ
 ICONO_ETIQUETA = {
@@ -80,6 +90,7 @@ def con_icono(texto):
     """Añade el icono que le toca a cualquier texto del TFM; si no reconoce el texto, lo devuelve igual.
 
     Mira, por este orden:
+        0. ¿Es un corpus?                'chbmit'     -> '🧒 CHB-MIT'
         1. ¿Es una etiqueta de crisis?   'absz'       -> '🟩 absz (🔹)'
         2. ¿Es un grupo, clase, tipo de canal o región?  'focal' -> '♦️ focal' · 'preictal' -> '⏳ preictal' ·
            'eeg' -> '🧠 eeg' · 'temporal' -> '🟧 temporal'
@@ -87,6 +98,8 @@ def con_icono(texto):
     Acepta cualquier valor (lo pasa a texto), así que se puede usar con df.rename(index=con_icono).
     """
     texto = str(texto)
+    if texto in ICONO_CORPUS:
+        return con_corpus(texto)
     if texto in ICONO_ETIQUETA:
         return icono_etiqueta(texto)
     if texto in _ICONO_TEXTO:

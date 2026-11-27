@@ -1,0 +1,74 @@
+Modo: APLICANDO
+ALMA: D:\Dani\TFM IA\03.Codigo\ALMA
+
+=== 1. Código y texto que cambia ===
+   celda   0 (markdown): | **F01.03** · `03_ejecutar_visualizaciones_tusz` + **F01.03v** · `03v_visualizacion_crisis_tusz` | Visualizan una crisis real de cada tipo | `outputs
+-> fase_01\tusz\01_inventario_tusz.ipynb: 3 cambios
+
+   celda   2 (markdown): Ejecuta **F01.03v** **una vez por cada tipo de crisis** y guarda cada ejecución en su carpeta de `outputs/fase_01/tusz/03_visualizacion/<tipo>/`:
+   celda   9 (code): NOTEBOOK = RUTA_FASE_01_TUSZ / '03v_visualizacion_crisis_tusz.ipynb'
+   celda  12 (code): salida = carpeta / f'03v_visualizacion_{tipo}_{nombre_para_fichero(tipo)}_tusz.ipynb'
+   celda  13 (markdown): Una fila por tipo, ordenadas por grupo de inicio: el fichero de ejemplo que eligió el notebook, si terminó bien y cuántas figuras generó. Para ver los
+   celda  15 (markdown): 👀 **Cómo leer la tabla.** Una fila por tipo. `estado` ✅ = el **F01.03v** terminó bien; 🔴 = falló en la celda indicada (abre su copia en `outputs/fase_
+   celda  16 (markdown): ## 5. Galería de espectrogramas → `fase_01/tusz/img/galeria_espectrogramas_tusz.png`
+   celda  18 (code): ruta_galeria = RUTA_FASE_01_TUSZ / 'img' / 'galeria_espectrogramas_tusz.png'
+-> fase_01\tusz\03_ejecutar_visualizaciones.ipynb: 8 cambios
+
+   celda   0 (code): # Papermill sustituye esta celda (etiqueta 'parameters') al lanzarlo desde 03_ejecutar_visualizaciones_tusz.ipynb
+   celda   2 (markdown): > - **Entra:** un EDF de 🔵 train (elegido solo) + `crisis_tusz.csv` → **Sale:** unas 22 figuras y `crisis_ejemplo_tusz.csv` en `outputs/fase_01/tusz/0
+   celda   6 (markdown): | **F01.03** · `03_ejecutar_visualizaciones_tusz` | Lanzador: ejecuta el **F01.03v** para cada tipo de crisis | `outputs/fase_01/tusz/03_visualizacion
+   celda   6 (markdown): | **F01.03v** · `03v_visualizacion_crisis_tusz` | Abre un EDF y visualiza una crisis (este notebook) | `outputs/fase_01/tusz/03_visualizacion/<tipo>/`
+   celda   6 (markdown): 2. **Con el lanzador** **F01.03**: ejecuta este notebook con **papermill** para todos los tipos y deja una copia ejecutada en `outputs/fase_01/tusz/03
+   celda  11 (markdown): - **Rutas**: salen de `tfm_comun/entorno/rutas.py`, así que son las mismas en todos los notebooks. Los resultados van a `outputs/fase_01/tusz/03_visua
+   celda 141 (markdown): En `outputs/fase_01/tusz/03_visualizacion/<tipo>/` (una carpeta por tipo de crisis):
+-> fase_01\tusz\03v_visualizacion_crisis.ipynb: 9 cambios
+
+   línea   60: | 3️⃣ | **F01.03** · `03_ejecutar_visualizaciones_tusz` | **Lanzador**: ejecuta el **F01.03v** para 🟩 `absz` (🔹) 🟥 `fnsz` (♦️) 🟦 `gnsz` (🔷) 🟧 `cpsz` (
+   línea   61: | 🔬 | **F01.03v** · `03v_visualizacion_crisis_tusz` | Abre la **señal EEG** de una crisis real (🔵 train, lead-in útil ≥ el umbral de su tipo): montaje
+   línea  123: <img src="img/galeria_espectrogramas_tusz.png" width="100%" alt="Espectrogramas de los 7 tipos de crisis">
+   línea  126: Cada tipo genera **16 figuras** en `outputs/fase_01/tusz/03_visualizacion/<tipo>/figuras/`.
+   línea  153: 3️⃣  F01.03  03_ejecutar_visualizaciones_tusz.ipynb  (≈ 20 s por tipo, 7 tipos)
+   línea  176: ├── 03v_visualizacion_<tipo>_<nombre>_tusz.ipynb   (notebook ejecutado)
+-> fase_01\tusz\README.md: 6 cambios
+
+   línea    8: En fase_01/tusz/03v_visualizacion_crisis_tusz.ipynb:
+   línea   28: Antes de aplicar se guarda una copia: fase_01/tusz/03v_visualizacion_crisis_tusz.antes_de_extraer.ipynb
+   línea   39: NOTEBOOK = RUTA_ALMA / 'fase_01' / 'tusz' / '03v_visualizacion_crisis_tusz.ipynb'
+   línea   40: COPIA = NOTEBOOK.with_name('03v_visualizacion_crisis_tusz.antes_de_extraer.ipynb')
+-> herramientas\extraer_funciones_03v.py: 4 cambios
+
+Código y texto: 30 cambios.
+
+=== 2. Ficheros que se renombran ===
+   fase_01\tusz\03_ejecutar_visualizaciones.ipynb
+      -> 03_ejecutar_visualizaciones_tusz.ipynb
+   fase_01\tusz\03v_visualizacion_crisis.ipynb
+      -> 03v_visualizacion_crisis_tusz.ipynb
+   fase_01\tusz\img\galeria_espectrogramas.png
+      -> galeria_espectrogramas_tusz.png
+   outputs\fase_01\tusz\03_visualizacion\absz\03v_visualizacion_absz_ausencia.ipynb
+      -> 03v_visualizacion_absz_ausencia_tusz.ipynb
+   outputs\fase_01\tusz\03_visualizacion\cpsz\03v_visualizacion_cpsz_parcial_compleja.ipynb
+      -> 03v_visualizacion_cpsz_parcial_compleja_tusz.ipynb
+   outputs\fase_01\tusz\03_visualizacion\fnsz\03v_visualizacion_fnsz_focal_no_especifica.ipynb
+      -> 03v_visualizacion_fnsz_focal_no_especifica_tusz.ipynb
+   outputs\fase_01\tusz\03_visualizacion\gnsz\03v_visualizacion_gnsz_generalizada_no_especifica.ipynb
+      -> 03v_visualizacion_gnsz_generalizada_no_especifica_tusz.ipynb
+   outputs\fase_01\tusz\03_visualizacion\spsz\03v_visualizacion_spsz_parcial_simple.ipynb
+      -> 03v_visualizacion_spsz_parcial_simple_tusz.ipynb
+   outputs\fase_01\tusz\03_visualizacion\tcsz\03v_visualizacion_tcsz_tonico_clonica.ipynb
+      -> 03v_visualizacion_tcsz_tonico_clonica_tusz.ipynb
+   outputs\fase_01\tusz\03_visualizacion\tnsz\03v_visualizacion_tnsz_tonica.ipynb
+      -> 03v_visualizacion_tnsz_tonica_tusz.ipynb
+
+Ficheros renombrados: 10
+
+=== 3. [AVISO] Restos que el F01.03v ya no genera (no se tocan; se pueden borrar a mano) ===
+   outputs\fase_01\tusz\03_visualizacion\absz\figuras\esquema_periodos.png
+   outputs\fase_01\tusz\03_visualizacion\cpsz\figuras\esquema_periodos.png
+   outputs\fase_01\tusz\03_visualizacion\fnsz\figuras\esquema_periodos.png
+   outputs\fase_01\tusz\03_visualizacion\gnsz\figuras\esquema_periodos.png
+   outputs\fase_01\tusz\03_visualizacion\spsz\figuras\esquema_periodos.png
+   outputs\fase_01\tusz\03_visualizacion\tcsz\figuras\esquema_periodos.png
+   outputs\fase_01\tusz\03_visualizacion\tnsz\figuras\esquema_periodos.png
+

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="fN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="fR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9b1b1e"/></marker><marker id="fG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+<rect x="0" y="0" width="1400" height="640" fill="#ffffff"/>
+<text x="700.0" y="50" font-size="30" text-anchor="middle" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="2">ENTRENAR EQUILIBRADO, EXAMINAR COMPLETO</text>
+<text x="700.0" y="80" font-size="17" text-anchor="middle" fill="#8a8a8a" font-weight="normal" font-style="italic" letter-spacing="0">tres pacientes inventados; cada cuadrito de 💤 es una pieza de 1 minuto</text>
+<rect x="40" y="112" width="640" height="44" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="40" y="152" width="640" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="360.0" y="140.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">ENTRENAR · 🔵 train</text>
+<rect x="720" y="112" width="640" height="44" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="720" y="152" width="640" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="1040.0" y="140.0" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" font-style="normal" letter-spacing="2">EXAMINAR · 🟡 dev y 🟢 eval</text>
+<text x="50" y="216" font-size="18" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">P1</text>
+<rect x="90" y="198" width="72" height="26" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<rect x="174" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="207" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="240" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="273" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="306" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="339" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="372" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="405" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="438" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="471" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="504" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="537" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="570" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="603" y="198" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<text x="90" y="248" font-size="14" text-anchor="start" fill="#4d4d4d" font-weight="normal" font-style="italic" letter-spacing="0">3 min de ⚡ ictal → se eligen al azar 3 min de 💤</text>
+<text x="730" y="216" font-size="18" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">P1</text>
+<rect x="770" y="198" width="72" height="26" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<rect x="854" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="887" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="920" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="953" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="986" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1019" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1052" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1085" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1118" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1151" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1184" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1217" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1250" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1283" y="198" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<text x="770" y="248" font-size="14" text-anchor="start" fill="#4d4d4d" font-weight="normal" font-style="italic" letter-spacing="0">todo: 3 min de ⚡ y 14 min de 💤</text>
+<text x="50" y="316" font-size="18" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">P2</text>
+<rect x="90" y="298" width="24" height="26" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<rect x="126" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="159" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="192" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="225" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="258" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="291" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="324" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="357" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="390" y="298" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<text x="90" y="348" font-size="14" text-anchor="start" fill="#4d4d4d" font-weight="normal" font-style="italic" letter-spacing="0">1 min de ⚡ ictal → se eligen al azar 1 min de 💤</text>
+<text x="730" y="316" font-size="18" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">P2</text>
+<rect x="770" y="298" width="24" height="26" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<rect x="806" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="839" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="872" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="905" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="938" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="971" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1004" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1037" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1070" y="298" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<text x="770" y="348" font-size="14" text-anchor="start" fill="#4d4d4d" font-weight="normal" font-style="italic" letter-spacing="0">todo: 1 min de ⚡ y 9 min de 💤</text>
+<text x="50" y="416" font-size="18" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">P3</text>
+<rect x="90" y="398" width="48" height="26" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<rect x="150" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="183" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="216" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="249" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="282" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="315" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="348" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="381" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="414" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="447" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="480" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="513" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="546" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="579" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="612" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<rect x="645" y="398" width="26" height="26" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1" />
+<text x="90" y="448" font-size="14" text-anchor="start" fill="#4d4d4d" font-weight="normal" font-style="italic" letter-spacing="0">2 min de ⚡ ictal → se eligen al azar 2 min de 💤</text>
+<text x="730" y="416" font-size="18" text-anchor="start" fill="#141414" font-weight="bold" font-style="normal" letter-spacing="0">P3</text>
+<rect x="770" y="398" width="48" height="26" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<rect x="830" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="863" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="896" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="929" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="962" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="995" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1028" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1061" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1094" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1127" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1160" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1193" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1226" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1259" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1292" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<rect x="1325" y="398" width="26" height="26" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<text x="770" y="448" font-size="14" text-anchor="start" fill="#4d4d4d" font-weight="normal" font-style="italic" letter-spacing="0">todo: 2 min de ⚡ y 16 min de 💤</text>
+<rect x="50" y="488" width="22" height="22" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<text x="80" y="505" font-size="15" text-anchor="start" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">⚡ ictal (entra entero)</text>
+<rect x="265" y="488" width="22" height="22" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<text x="295" y="505" font-size="15" text-anchor="start" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">💤 elegido</text>
+<rect x="480" y="488" width="22" height="22" rx="0" fill="#ececec" stroke="#bdbdbd" stroke-width="1.5" />
+<text x="510" y="505" font-size="15" text-anchor="start" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">💤 que no se usa</text>
+<rect x="730" y="488" width="22" height="22" rx="0" fill="#F29AC9" stroke="#B8327F" stroke-width="1.5" />
+<text x="760" y="505" font-size="15" text-anchor="start" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">⚡ ictal</text>
+<rect x="945" y="488" width="22" height="22" rx="0" fill="#8FD3C8" stroke="#2E8B7E" stroke-width="1.5" />
+<text x="975" y="505" font-size="15" text-anchor="start" fill="#141414" font-weight="normal" font-style="normal" letter-spacing="0">💤 interictal: todo</text>
+<rect x="40" y="540" width="1320" height="72" rx="0" fill="#141414" stroke="none" stroke-width="0" />
+<rect x="40" y="608" width="1320" height="4" rx="0" fill="#9b1b1e" stroke="none" stroke-width="0" />
+<text x="700.0" y="583.0" font-size="20" text-anchor="middle" xml:space="preserve"><tspan fill="#e8a0a2" font-weight="bold">POR QUÉ: </tspan><tspan fill="#ffffff" font-weight="normal">al estudiar, mitad y mitad; en el examen, la vida real: casi todo es señal normal.</tspan></text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMDYzZWI5Yy1kMjE4LTQ3YzMtOTFjOC1mMjAyZThmNjJhMGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaO6xLG5Kws1a90wUYXttN68AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4MTI3YzBhZC03MzliLTRlZGMtOGZiZC00NmJmZmM5NGYwNTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNokqIzSMfNLRVFXNfhX9FqxgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggr3wPoUFpQUfq0XF7lOXQLvWGL7RDu9BK0L8iqYz/4JSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAgFA5xrVEwl4obZ5tflRDkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILX5x/NCSQHVKk2/aTqQtSzjYpsL4o9EEwcrYo/o/ZNoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTjaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmEwNjNlYjljLWQyMTgtNDdjMy05MWM4LWYyMDJlOGY2MmEwYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBjNTk5MmVlLTU1N2UtNDkzMy04M2UwLTQ5YzViMjBmYWZkMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCvfA+hQWlBR+rRcXuU5dAu9YYvtEO70ErQvyKpjP/glKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggaK8S7lrpV72WcRiigbRFpqA14TTeMH1tjdziZXEjv1yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggsTPqzuqf4oK8DNX9m0FyeFOyB53ZHsETy+7AMlxzB9J0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIXgb+ElQgl1xxgcLm6rNxDlAu3+JuKo1S5wmLd8eWMe/2SGuvTKkF+a95cDgm4i2+dKOdFUFjH7eF6h1bgbObI=</c2pa:manifest></metadata></svg>

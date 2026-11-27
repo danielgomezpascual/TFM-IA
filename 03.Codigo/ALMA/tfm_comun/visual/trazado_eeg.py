@@ -2,7 +2,9 @@
 Dibujo de un trozo de EEG como en un electroencefalógrafo: un canal debajo de otro, con las crisis sombreadas.
 
 Motivo para cambiar: que cambie cómo se ve el trazado del EEG.
-Solo dibuja: no lee ficheros ni filtra (eso es de dataset/ y senal/). Lo usa el visor (visual/visor_eeg.py).
+Solo dibuja: no lee ficheros ni filtra (eso es de dataset/ y senal/).
+    - dibujar_trazado(): figura completa con las crisis sombreadas; la usa el visor (visual/visor_eeg.py).
+    - dibujar_canales_apilados(): dibuja dentro de un eje ya creado; la usan los F01.03v de los dos corpus.
 """
 
 import matplotlib.pyplot as plt
@@ -79,3 +81,36 @@ def _barra_escala(ax, fin_s, n_canales, escala_uv):
     ax.text(x - 0.08, y + escala_uv / 2, f'{escala_uv} µV', ha='right', va='center', fontsize=9,
             color=COLORES_ESQUEMA['rojo'])
     ax.text(x + 0.5, y - 0.08 * escala_uv, '1 s', ha='center', va='top', fontsize=9, color=COLORES_ESQUEMA['rojo'])
+
+
+def dibujar_canales_apilados(ax, senal_uv, tiempos, nombres, t_ini, t_fin, separacion_uv, t_cero=0, canales=None):
+    """Dibuja canales apilados en un eje ya creado, como en los visores clínicos (para figuras de los notebooks).
+
+    A diferencia de dibujar_trazado() (que crea su propia figura para el visor), esta dibuja dentro de un eje
+    que ya existe, así se puede combinar con otros paneles. Cada canal se recorta a ±separacion_uv para que
+    no pise a sus vecinos, y el tiempo se escribe respecto a t_cero (p. ej. el inicio de la crisis).
+
+    Parámetros:
+        ax: eje de matplotlib donde dibujar.
+        senal_uv: matriz (canales x muestras) en µV.
+        tiempos: tiempo de cada muestra (s).
+        nombres: nombre de cada fila de senal_uv ('FP1-F7'...).
+        t_ini, t_fin: tramo a dibujar (s, en la escala de tiempos).
+        separacion_uv: alto del carril de cada canal (µV).
+        t_cero: instante que se dibuja como 0 en el eje X (s).
+        canales: lista de canales a dibujar (None = todos, en el orden de nombres).
+
+    Devuelve:
+        La lista de canales dibujados, de arriba abajo.
+    """
+    canales = canales or list(nombres)
+    filas = [list(nombres).index(c) for c in canales]
+    tramo = (tiempos >= t_ini) & (tiempos <= t_fin)
+    for posicion, fila in enumerate(filas):
+        recortada = np.clip(senal_uv[fila, tramo], -separacion_uv, separacion_uv)
+        ax.plot(tiempos[tramo] - t_cero, recortada - posicion * separacion_uv, color='black', linewidth=0.6)
+    ax.set_yticks([-posicion * separacion_uv for posicion in range(len(filas))])
+    ax.set_yticklabels(canales, fontsize=8)
+    ax.set_ylim(-(len(filas) - 0.2) * separacion_uv, separacion_uv * 1.2)
+    ax.set_xlim(t_ini - t_cero, t_fin - t_cero)
+    return canales

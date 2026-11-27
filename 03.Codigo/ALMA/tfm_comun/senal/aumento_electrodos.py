@@ -35,7 +35,7 @@ def aumento_por_electrodo(raw, tramo_basal, tramo_inicio, excluir=()):
            +10 dB = 10 veces más potencia que en el basal; 0 dB = sin cambio.
 
     Parámetros:
-        raw: Raw REFERENCIAL (de leer_edf_tusz, sin montaje TCP). Los tramos, en segundos de raw.times.
+        raw: Raw REFERENCIAL (de leer_edf, sin montaje TCP). Los tramos, en segundos de raw.times.
         excluir: electrodos que no se usan (p. ej. los de electrodos_planos()).
 
     Devuelve:

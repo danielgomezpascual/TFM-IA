@@ -1,35 +1,19 @@
 """
-Catálogo de canales de TUSZ: qué es cada señal del EDF.
+Canales del EEG comunes a los dos corpus: qué es cada electrodo del sistema 10-20.
 
 Motivo para cambiar: que aparezcan canales nuevos o cambie cómo se clasifican.
 Es el equivalente, para los canales, de lo que son las etiquetas de crisis:
-aquí se decide el TIPO de cada canal y la REGIÓN de cada electrodo; sus
+aquí se decide el TIPO de cada canal y la REGIÓN y el LADO de cada electrodo; sus
 iconos están en iconos.py y sus colores en colores.py.
 
-Nombres en el EDF: 'EEG FP1-LE', 'EEG T3-REF', 'PHOTIC PH', 'DC1-DC'...
-    - prefijo 'EEG ': lo pone el equipo a casi todo, aunque no sea EEG (p. ej. 'EEG EKG-LE').
-    - sufijo: la referencia con la que se midió (ver REFERENCIAS).
+Lo propio de cada corpus (montajes, referencias, cómo vienen escritos los nombres en el EDF)
+está en su paquete: tfm_comun/dataset/tusz/canales.py (🏥 TUSZ), tfm_comun/dataset/chbmit/ (🧒 CHB-MIT).
+Los nombres que se usan aquí ya están limpios: 'FP1', 'T3', 'EKG1'...
 
 Imagen: tfm_comun/imagenes/canales_region_lado.png (región y lado de cada electrodo 10-20)
 """
 
-import re
-
-# Referencias: respecto a qué se mide cada electrodo (sufijo del nombre en el EDF)
-REFERENCIAS = {
-    'LE': 'orejas unidas (linked ears): media de A1 y A2',
-    'REF': 'referencia promedio (AR, averaged reference): media de todos los electrodos',
-}
-
-# Montajes de TUSZ (nombre de la carpeta del EDF)
-MONTAJES_TUSZ = {
-    '01_tcp_ar': 'referencia promedio (sufijo -REF), TCP de 22 canales',
-    '02_tcp_le': 'orejas unidas (sufijo -LE), TCP de 22 canales',
-    '03_tcp_ar_a': 'referencia promedio sin A1/A2, TCP de 20 canales',
-    '04_tcp_le_a': 'orejas unidas sin A1/A2 (documentado, no aparece en v2.0.6)',
-}
-
-# Electrodos del sistema 10-20 que aparecen en TUSZ y región de la cabeza de cada uno
+# Electrodos del sistema 10-20 (los de TUSZ y CHB-MIT) y región de la cabeza de cada uno
 REGION_ELECTRODO = {
     'FP1': 'frontopolar', 'FP2': 'frontopolar',
     'F7': 'frontal', 'F3': 'frontal', 'FZ': 'frontal', 'F4': 'frontal', 'F8': 'frontal',
@@ -43,7 +27,7 @@ REGION_ELECTRODO = {
 ELECTRODOS_1020 = set(REGION_ELECTRODO)
 REGIONES = ['frontopolar', 'frontal', 'central', 'temporal', 'parietal', 'occipital', 'auricular']
 
-# Tipos de canal (los de MNE) y qué son en TUSZ
+# Tipos de canal (los de MNE) y qué son
 DESCRIPCION_TIPO = {
     'eeg': 'electrodo de cuero cabelludo del sistema 10-20',
     'ecg': 'electrocardiograma (actividad del corazón)',
@@ -63,28 +47,6 @@ DESCRIPCION_MISC = {
     'BURSTS': 'calculado por el equipo (ráfagas)',
     'SUPPR': 'calculado por el equipo (supresión)',
 }
-
-
-def referencia_canal(nombre_original):
-    """Referencia con la que se midió un canal, leída del final de su nombre original en el EDF.
-
-    'LE' = orejas unidas (linked ears); 'REF' = referencia promedio. Ver REFERENCIAS.
-    Ejemplos: 'EEG FP1-LE' -> 'LE' · 'EEG T3-REF' -> 'REF' · 'PHOTIC PH' -> None.
-    """
-    encontrado = re.search(r'-(LE|REF)$', nombre_original.strip())
-    return encontrado.group(1) if encontrado else None
-
-
-def limpiar_nombre_canal(nombre):
-    """Nombre corto y limpio de un canal: quita el prefijo 'EEG ' y el sufijo de referencia, y pasa a mayúsculas.
-
-    Así todos los ficheros usan los mismos nombres, sea cual sea su referencia, y se pueden buscar
-    los electrodos por nombre ('FP1', 'A1'...). Lo usa leer_edf_tusz() (edf.py) para renombrar el Raw.
-    Ejemplos: 'EEG FP1-LE' -> 'FP1' · 'EEG T3-REF' -> 'T3' · 'PHOTIC PH' -> 'PHOTIC' · 'DC1-DC' -> 'DC1'.
-    """
-    nombre = re.sub(r'^EEG\s+', '', nombre.strip())
-    nombre = re.sub(r'(-LE|-REF|-DC|\s+PH)$', '', nombre)
-    return nombre.upper()
 
 
 def tipo_canal(nombre):
@@ -154,3 +116,16 @@ def lado_electrodo(nombre):
     if nombre.endswith('Z'):
         return 'línea media'
     return 'izquierdo' if int(nombre[-1]) % 2 else 'derecho'
+
+
+# Los 16 canales bipolares que tienen a la vez 🏥 TUSZ (montaje TCP) y 🧒 CHB-MIT (doble banana), con los nombres
+# antiguos del 10-20 (los de TUSZ). Son la entrada común de los dos corpus a partir de la Fase 2:
+# las cuatro cadenas temporales (izquierda y derecha) y las cuatro parasagitales.
+# CHB-MIT los escribe con los nombres modernos de cuatro electrodos (T7 = T3, T8 = T4, P7 = T5, P8 = T6):
+# ver tfm_comun/dataset/chbmit/canales.py.
+CANALES_BIPOLARES_COMUNES = [
+    'FP1-F7', 'F7-T3', 'T3-T5', 'T5-O1',      # temporal izquierda
+    'FP2-F8', 'F8-T4', 'T4-T6', 'T6-O2',      # temporal derecha
+    'FP1-F3', 'F3-C3', 'C3-P3', 'P3-O1',      # parasagital izquierda
+    'FP2-F4', 'F4-C4', 'C4-P4', 'P4-O2',      # parasagital derecha
+]

@@ -1,0 +1,294 @@
+Paso C: Rutas por corpus: constantes de TUSZ con _TUSZ y rutas "fase_0X/..." -> "fase_0X/tusz/..."
+Modo: SIMULACIÓN (no se escribe nada; añade --aplicar)
+ALMA: D:\Dani\TFM IA\03.Codigo\ALMA
+
+=== Código ===
+
+fase_01\tusz\01_inventario_tusz.ipynb  (2 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_TUSZ, RUTA_EDF, RUTA_OUTPUTS_FASE_01\n",
+   + "from tfm_comun.entorno.rutas import RUTA_TUSZ, RUTA_EDF, RUTA_OUTPUTS_FASE_01_TUSZ\n",
+   - "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_01 / '01_inventario'\n",
+   + "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario'\n",
+
+fase_01\tusz\02_eda_tusz.ipynb  (3 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ\n",
+   - "RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01 / '01_inventario'\n",
+   + "RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario'\n",
+   - "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_01 / '02_eda'\n",
+   + "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_01_TUSZ / '02_eda'\n",
+
+fase_01\tusz\03_ejecutar_visualizaciones.ipynb  (9 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_ALMA, RUTA_FASE_01, RUTA_OUTPUTS_FASE_01\n",
+   + "from tfm_comun.entorno.rutas import RUTA_ALMA, RUTA_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_01_TUSZ\n",
+   - "NOTEBOOK = RUTA_FASE_01 / '03v_visualizacion_crisis.ipynb'\n",
+   + "NOTEBOOK = RUTA_FASE_01_TUSZ / '03v_visualizacion_crisis.ipynb'\n",
+   - "    carpeta = RUTA_OUTPUTS_FASE_01 / '03_visualizacion' / tipo\n",
+   + "    carpeta = RUTA_OUTPUTS_FASE_01_TUSZ / '03_visualizacion' / tipo\n",
+   - "                            cwd=str(RUTA_FASE_01), progress_bar=True)\n",
+   + "                            cwd=str(RUTA_FASE_01_TUSZ), progress_bar=True)\n",
+   ... y 329 líneas más
+
+fase_01\tusz\03v_visualizacion_crisis.ipynb  (3 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_EDF, RUTA_OUTPUTS_FASE_01, carpeta_resultados, buscar_edf\n",
+   + "from tfm_comun.entorno.rutas import RUTA_EDF, RUTA_OUTPUTS_FASE_01_TUSZ, carpeta_resultados, buscar_edf\n",
+   - "RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01 / '01_inventario'\n",
+   + "RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario'\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_01/03_visualizacion/{TIPO_CRISIS}')\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_01/tusz/03_visualizacion/{TIPO_CRISIS}')\n",
+
+fase_02\tusz\01_seleccion_crisis.ipynb  (4 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01, RUTA_OUTPUTS_FASE_02\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_02_TUSZ\n",
+   - "RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01 / '01_inventario'\n",
+   + "RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario'\n",
+   - "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02 / '01_seleccion'\n",
+   + "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02_TUSZ / '01_seleccion'\n",
+
+fase_02\tusz\02_preprocesado.ipynb  (16 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02, RUTA_SENALES, indice_edf\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ, RUTA_SENALES_TUSZ, indice_edf\n",
+   - "RUTA_SELECCION = RUTA_OUTPUTS_FASE_02 / '01_seleccion'\n",
+   + "RUTA_SELECCION = RUTA_OUTPUTS_FASE_02_TUSZ / '01_seleccion'\n",
+   - "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02 / '02_preprocesado'\n",
+   + "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02_TUSZ / '02_preprocesado'\n",
+   - "RUTA_SENALES.mkdir(parents=True, exist_ok=True)\n",
+   + "RUTA_SENALES_TUSZ.mkdir(parents=True, exist_ok=True)\n",
+   ... y 2143 líneas más
+
+fase_02\tusz\03_ventanas.ipynb  (6 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02, RUTA_SENALES\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ, RUTA_SENALES_TUSZ\n",
+   - "RUTA_PREPROCESADO = RUTA_OUTPUTS_FASE_02 / '02_preprocesado'\n",
+   + "RUTA_PREPROCESADO = RUTA_OUTPUTS_FASE_02_TUSZ / '02_preprocesado'\n",
+   - "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02 / '03_ventanas'\n",
+   + "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02_TUSZ / '03_ventanas'\n",
+   - "source": "filas = []\ninicio_corte = time.time()\nfor t in tqdm(tramos.itertuples(), total=len(tramos), desc=
+   + "source": [
+   ... y 2523 líneas más
+
+fase_02\tusz\04_particiones_y_balanceo.ipynb  (3 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ\n",
+   - "RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02 / '03_ventanas'\n",
+   + "RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02_TUSZ / '03_ventanas'\n",
+   - "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02 / '04_particiones_y_balanceo'\n",
+   + "RUTA_RESULTADOS = RUTA_OUTPUTS_FASE_02_TUSZ / '04_particiones_y_balanceo'\n",
+
+fase_02\tusz\05_auditoria_atajos.ipynb  (14 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01, RUTA_OUTPUTS_FASE_02\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_02_TUSZ\n",
+   - "RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02 / '03_ventanas'\n",
+   + "RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02_TUSZ / '03_ventanas'\n",
+   - "RUTA_CONJUNTOS_04 = RUTA_OUTPUTS_FASE_02 / '04_particiones_y_balanceo'\n",
+   + "RUTA_CONJUNTOS_04 = RUTA_OUTPUTS_FASE_02_TUSZ / '04_particiones_y_balanceo'\n",
+   - "RUTA_SENALES_CSV = RUTA_OUTPUTS_FASE_02 / '02_preprocesado' / 'senales.csv'\n",
+   + "RUTA_SENALES_CSV = RUTA_OUTPUTS_FASE_02_TUSZ / '02_preprocesado' / 'senales.csv'\n",
+   ... y 8 líneas más
+
+fase_03\tusz\01_datos_red.ipynb  (9 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS, RUTA_OUTPUTS_FASE_02, RUTA_OUTPUTS_FASE_03, RUTA_SENALES, c
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS, RUTA_OUTPUTS_FASE_02_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ, RUTA_
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/01_datos_red')\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/01_datos_red')\n",
+   - "config_03 = leer_json(RUTA_OUTPUTS_FASE_02 / '03_ventanas' / 'configuracion.json', '03_ventanas')\n",
+   + "config_03 = leer_json(RUTA_OUTPUTS_FASE_02_TUSZ / '03_ventanas' / 'configuracion.json', '03_ventanas')\n",
+   - "config_04 = leer_json(RUTA_OUTPUTS_FASE_02 / '04_particiones_y_balanceo' / 'configuracion.json', '04_particio
+   + "config_04 = leer_json(RUTA_OUTPUTS_FASE_02_TUSZ / '04_particiones_y_balanceo' / 'configuracion.json', '04_par
+   ... y 3 líneas más
+
+fase_03\tusz\02_linea_base.ipynb  (5 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS, RUTA_OUTPUTS_FASE_02, RUTA_OUTPUTS_FASE_03, carpeta_resulta
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS, RUTA_OUTPUTS_FASE_02_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ, carpe
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/02_linea_base')\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/02_linea_base')\n",
+   - "ruta_config_01 = RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json'\n",
+   + "ruta_config_01 = RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json'\n",
+   - "ruta_clasificacion = RUTA_OUTPUTS_FASE_02 / '04_particiones_y_balanceo' / 'conjuntos' / 'clasificacion.csv'\n
+   + "ruta_clasificacion = RUTA_OUTPUTS_FASE_02_TUSZ / '04_particiones_y_balanceo' / 'conjuntos' / 'clasificacion.c
+
+fase_03\tusz\03_contexto_y_paciente.ipynb  (7 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, RUTA_SENALES, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, RUTA_SENALES_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/03_contexto_y_paciente')\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/03_contexto_y_paciente')\n",
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_02 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '02_linea_base' / 'configuracion.json', 'F03.02 (fa
+   + "config_02 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '02_linea_base' / 'configuracion.json', 'F03.0
+   ... y 2 líneas más
+
+fase_03\tusz\03b_atajo_grabacion.ipynb  (8 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, RUTA_SENALES, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, RUTA_SENALES_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/{NOMBRE_CARPETA_03B}')\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/{NOMBRE_CARPETA_03B}')\n",
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_03 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json', 'F
+   + "config_03 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json
+   ... y 3 líneas más
+
+fase_03\tusz\03c_por_paciente.ipynb  (5 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, RUTA_SENALES, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, RUTA_SENALES_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/03c_por_paciente')\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/03c_por_paciente')\n",
+   - "config_01 = leer_configuracion(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.
+   + "config_01 = leer_configuracion(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 
+   - "    valores = caracteristicas_de_inicios(necesarias, RUTA_SENALES, FS, MUESTRAS,\n",
+   + "    valores = caracteristicas_de_inicios(necesarias, RUTA_SENALES_TUSZ, FS, MUESTRAS,\n",
+
+fase_03\tusz\04_red_prediccion.ipynb  (9 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, RUTA_SENALES, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, RUTA_SENALES_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/04_red_prediccion' + SUFIJO)\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/04_red_prediccion' + SUFIJO)\n",
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_02 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '02_linea_base' / 'configuracion.json', 'F03.02 (fa
+   + "config_02 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '02_linea_base' / 'configuracion.json', 'F03.0
+   ... y 4 líneas más
+
+fase_03\tusz\05_mejoras_red.ipynb  (7 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/05_mejoras_red' + SUFIJO)\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/05_mejoras_red' + SUFIJO)\n",
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_03 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json', 'F
+   + "config_03 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json
+   ... y 3 líneas más
+
+fase_03\tusz\06_red_tang.ipynb  (8 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/{CARPETA[ENTRADA]}' + SUFIJO)\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/{CARPETA[ENTRADA]}' + SUFIJO)\n"
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_03 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json', 'F
+   + "config_03 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json
+   ... y 4 líneas más
+
+fase_03\tusz\07_preentreno.ipynb  (10 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01, RUTA_OUTPUTS_FASE_03, carpeta_resultados, indice_ed
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ, carpeta_resultados,
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/07_preentreno' + SUFIJO)\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/07_preentreno' + SUFIJO)\n",
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_03 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json', 'F
+   + "config_03 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json
+   ... y 5 líneas más
+
+fase_03\tusz\08_red_grafo.ipynb  (8 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03, carpeta_resultados\n",
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ, carpeta_resultados\n",
+   - "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/{CONJUNTO}/08_red_grafo' + SUFIJO)\n",
+   + "RUTA_RESULTADOS, RUTA_FIGURAS = carpeta_resultados(f'fase_03/tusz/{CONJUNTO}/08_red_grafo' + SUFIJO)\n",
+   - "config_01 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01 (fas
+   + "config_01 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json', 'F03.01
+   - "config_03 = leer_config(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json', 'F
+   + "config_03 = leer_config(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '03_contexto_y_paciente' / 'configuracion.json
+   ... y 4 líneas más
+
+tfm_comun\dataset\catalogo.py  (2 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01
+   + from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ
+   - RUTA_INVENTARIO_EDFS = RUTA_OUTPUTS_FASE_01 / '01_inventario' / 'edfs.csv'
+   + RUTA_INVENTARIO_EDFS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario' / 'edfs.csv'
+
+tfm_comun\entorno\configuracion.py  (1 cambios)
+   - config_01 = leer_configuracion(RUTA_OUTPUTS_FASE_03 / CONJUNTO / '01_datos_red' / 'configuracion.json',
+   + config_01 = leer_configuracion(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json',
+
+tfm_comun\prediccion\almacen_caracteristicas.py  (4 cambios)
+   - RUTA_CARACTERISTICAS/<conjunto>/<split>.npy        (ventanas x características), float32 (o float16 si llegan 
+   + RUTA_CARACTERISTICAS_TUSZ/<conjunto>/<split>.npy        (ventanas x características), float32 (o float16 si ll
+   - RUTA_CARACTERISTICAS/<conjunto>/<split>_ids.csv    id_ventana de cada fila, en el mismo orden
+   + RUTA_CARACTERISTICAS_TUSZ/<conjunto>/<split>_ids.csv    id_ventana de cada fila, en el mismo orden
+   - from tfm_comun.entorno.rutas import RUTA_CARACTERISTICAS
+   + from tfm_comun.entorno.rutas import RUTA_CARACTERISTICAS_TUSZ
+   - carpeta = RUTA_CARACTERISTICAS / conjunto
+   + carpeta = RUTA_CARACTERISTICAS_TUSZ / conjunto
+
+tfm_comun\prediccion\atajo_grabacion.py  (5 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01, RUTA_OUTPUTS_FASE_03
+   + from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ
+   - RUTA_CRISIS = RUTA_OUTPUTS_FASE_01 / '01_inventario' / 'crisis.csv'
+   + RUTA_CRISIS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario' / 'crisis.csv'
+   - RUTA_EDFS = RUTA_OUTPUTS_FASE_01 / '01_inventario' / 'edfs.csv'
+   + RUTA_EDFS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario' / 'edfs.csv'
+   - ruta = RUTA_OUTPUTS_FASE_03 / conjunto / (NOMBRE_CARPETA_03B + sufijo) / 'configuracion.json'
+   + ruta = RUTA_OUTPUTS_FASE_03_TUSZ / conjunto / (NOMBRE_CARPETA_03B + sufijo) / 'configuracion.json'
+
+tfm_comun\prediccion\contextos\calculo.py  (1 cambios)
+   - tabla: de inicios_necesarios() (columnas ruta e inicio).  rutas_senales: carpeta de la señal (RUTA_SENALES).
+   + tabla: de inicios_necesarios() (columnas ruta e inicio).  rutas_senales: carpeta de la señal (RUTA_SENALES_TUS
+
+tfm_comun\prediccion\por_paciente.py  (2 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02
+   + from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ
+   - RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02 / '03_ventanas' / 'ventanas.csv'
+   + RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02_TUSZ / '03_ventanas' / 'ventanas.csv'
+
+tfm_comun\prediccion\tokens_vecinos.py  (2 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01
+   + from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ
+   - RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01 / '01_inventario'
+   + RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario'
+
+tfm_comun\prediccion\vistas.py  (3 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02
+   + from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ
+   - RUTA_CONJUNTOS = RUTA_OUTPUTS_FASE_02 / '04_particiones_y_balanceo' / 'conjuntos'
+   + RUTA_CONJUNTOS = RUTA_OUTPUTS_FASE_02_TUSZ / '04_particiones_y_balanceo' / 'conjuntos'
+   - RUTA_CONTROLES = RUTA_OUTPUTS_FASE_02 / '05_auditoria_atajos' / 'conjuntos_control'
+   + RUTA_CONTROLES = RUTA_OUTPUTS_FASE_02_TUSZ / '05_auditoria_atajos' / 'conjuntos_control'
+
+tfm_comun\red\autosupervisado\corpus_construccion.py  (2 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03
+   + from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ
+   - RUTA_CORPUS = RUTA_OUTPUTS_FASE_03 / 'comun' / 'preentreno' / 'corpus_logfft'
+   + RUTA_CORPUS = RUTA_OUTPUTS_FASE_03_TUSZ / 'comun' / 'preentreno' / 'corpus_logfft'
+
+tfm_comun\red\paquetes.py  (6 cambios)
+   - RUTA_PAQUETES/<conjunto>/<split>.npy          (ventanas x 22 canales x 1.024 muestras), float16, µV, sin norma
+   + RUTA_PAQUETES_TUSZ/<conjunto>/<split>.npy          (ventanas x 22 canales x 1.024 muestras), float16, µV, sin 
+   - RUTA_PAQUETES/<conjunto>/<split>_indice.csv   una fila por ventana, en el mismo orden: id, paciente, clase,
+   + RUTA_PAQUETES_TUSZ/<conjunto>/<split>_indice.csv   una fila por ventana, en el mismo orden: id, paciente, clas
+   - from tfm_comun.entorno.rutas import RUTA_PAQUETES, RUTA_SENALES
+   + from tfm_comun.entorno.rutas import RUTA_PAQUETES_TUSZ, RUTA_SENALES_TUSZ
+   - carpeta = RUTA_PAQUETES / conjunto
+   + carpeta = RUTA_PAQUETES_TUSZ / conjunto
+   ... y 1 líneas más
+
+tfm_comun\red\preparacion.py  (2 cambios)
+   - from tfm_comun.entorno.rutas import RUTA_SENALES
+   + from tfm_comun.entorno.rutas import RUTA_SENALES_TUSZ
+   - valores = caracteristicas_de_inicios(necesarias, RUTA_SENALES, fs, muestras, calcular=calcular, progreso=progr
+   + valores = caracteristicas_de_inicios(necesarias, RUTA_SENALES_TUSZ, fs, muestras, calcular=calcular, progreso=
+
+tfm_comun\senal\senales.py  (2 cambios)
+   - RUTA_SENALES/<split>/<clase>/<id_tramo>.npy      matriz (22 canales x muestras), float16, en µV
+   + RUTA_SENALES_TUSZ/<split>/<clase>/<id_tramo>.npy      matriz (22 canales x muestras), float16, en µV
+   - """Dónde se guarda el .npy de un tramo, relativo a RUTA_SENALES: '<split>/<clase>/<identificador>.npy'.
+   + """Dónde se guarda el .npy de un tramo, relativo a RUTA_SENALES_TUSZ: '<split>/<clase>/<identificador>.npy'.
+
+Código: 168 cambios en 31 ficheros.
+
+=== Salidas (.json en outputs/) ===
+outputs\fase_01\tusz\01_inventario\configuracion.json  (1 rutas)
+outputs\fase_01\tusz\02_eda\configuracion.json  (1 rutas)
+outputs\fase_02\tusz\01_seleccion\configuracion.json  (1 rutas)
+outputs\fase_02\tusz\02_preprocesado\configuracion.json  (2 rutas)
+outputs\fase_02\tusz\03_ventanas\configuracion.json  (1 rutas)
+outputs\fase_02\tusz\04_particiones_y_balanceo\configuracion.json  (1 rutas)
+outputs\fase_03\tusz\01_datos_red\configuracion.json  (3 rutas)
+outputs\fase_03\tusz\general\01_datos_red\configuracion.json  (3 rutas)
+
+Salidas: 8 ficheros .json con rutas actualizadas.
+
+Nada escrito. Si todo cuadra, repite con --aplicar.

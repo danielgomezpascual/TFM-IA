@@ -13,13 +13,18 @@ entorno/      dónde están las cosas, con qué versiones y en qué máquina
     gpu_nvidia.py     -> ¿hay tarjeta NVIDIA?, ¿qué CUDA admite su driver?, ¿la ve PyTorch?
     dispositivo.py    -> dónde se hacen las cuentas de la red (GPU NVIDIA, GPU de Apple o procesador).
 
-dataset/      leer y entender TUSZ
-    particiones.py    -> qué particiones tiene el dataset (train, dev, eval).
-    edf.py            -> lectura de un EDF de TUSZ con MNE (entero o un trozo).
-    anotaciones.py    -> lectura de las anotaciones .csv/.csv_bi y crisis de un fichero.
-    canales.py        -> qué es cada canal del EDF (tipo, región, referencia).
-    tipos_crisis.py   -> cada tipo de crisis: ficha clínica y grupo de inicio (ILAE).
+dataset/      leer y entender cada corpus
+    tipos_crisis.py   -> cada tipo de crisis: ficha clínica y grupo de inicio (ILAE). Común a los dos corpus.
     regiones_cerebro.py -> regiones de la corteza (atlas Desikan-Killiany): nombre en español y lóbulo.
+    canales.py        -> qué es cada electrodo 10-20 (tipo, región, lado). Común a los dos corpus.
+    tusz/             -> 🏥 TUSZ:
+        edf.py            -> leer_edf(): lectura de un EDF con MNE (entero o un trozo).
+        anotaciones.py    -> lectura de las anotaciones .csv/.csv_bi y crisis de un fichero.
+        canales.py        -> montajes y referencias de TUSZ y limpieza de los nombres de canal.
+        ficheros.py       -> buscar_edf() e indice_edf(): dónde está cada EDF.
+        particiones.py    -> qué particiones tiene TUSZ (train, dev, eval).
+        catalogo.py       -> pacientes y ficheros del inventario de F01.01.TUSZ (lo usa el visor de EEG).
+    chbmit/           -> 🧒 CHB-MIT (se rellena en la Fase 1 de CHB-MIT, con las mismas funciones que tusz/).
 
 senal/        transformar y guardar la señal (lo que se reutiliza en la demo)
     montaje.py        -> montaje bipolar TCP de 22 canales y canales de las figuras.

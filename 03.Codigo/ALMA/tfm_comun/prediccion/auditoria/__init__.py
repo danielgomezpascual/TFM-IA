@@ -1,5 +1,6 @@
 """Auditoría de atajos: pistas que no son el EEG preictal pero que podrían delatar la clase de una ventana.
-Lo usa fase_02/05_auditoria_atajos (y servirá en la Fase 3 para el experimento de control).
+Lo usa F02.04.TUSZ (fase_02/tusz/04_auditoria_tusz, con ⚡ ictal frente a 💤 interictal y las pistas de
+dataset/tusz/pistas.py); fuerza_auroc y emparejar_por_posicion reciben la clase positiva como parámetro.
 
 Qué es un atajo (shortcut learning, Geirhos et al. 2020)
 =========================================================

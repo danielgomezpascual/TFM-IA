@@ -11,8 +11,8 @@ La señal preprocesada está en miles de .npy (uno por tramo, F02.02) y cada ven
 uno de ellos (ruta + muestra_inicio). Entrenar es leer las mismas ventanas muchas veces (una por época):
 abrir miles de ficheros en cada época es lento. Un paquete las junta en UNA matriz, en el orden del índice:
 
-    RUTA_PAQUETES/<conjunto>/<split>.npy          (ventanas x 22 canales x 1.024 muestras), float16, µV, sin normalizar
-    RUTA_PAQUETES/<conjunto>/<split>_indice.csv   una fila por ventana, en el mismo orden: id, paciente, clase,
+    RUTA_PAQUETES_TUSZ/<conjunto>/<split>.npy          (ventanas x 22 canales x 1.024 muestras), float16, µV, sin normalizar
+    RUTA_PAQUETES_TUSZ/<conjunto>/<split>_indice.csv   una fila por ventana, en el mismo orden: id, paciente, clase,
                                                   etiqueta... y a qué vistas pertenece (en_entrenamiento, en_evaluacion...)
 
 Se guarda SIN normalizar (como en F02.02): la normalización se hace al vuelo, en cada lote (red/ventanas/preparar_lote.py), para
@@ -24,14 +24,14 @@ import os
 import numpy as np
 import pandas as pd
 
-from tfm_comun.entorno.rutas import RUTA_PAQUETES, RUTA_SENALES
+from tfm_comun.entorno.rutas import RUTA_PAQUETES_TUSZ, RUTA_SENALES_TUSZ
 from tfm_comun.prediccion.ventanas import muestras_por_ventana, ventanas_de_senal
 from tfm_comun.senal.senales import TIPO_DATO, cargar_tramo
 
 
 def rutas_paquete(conjunto, split):
     """(ruta del .npy, ruta del índice .csv) del paquete de un conjunto y una partición."""
-    carpeta = RUTA_PAQUETES / conjunto
+    carpeta = RUTA_PAQUETES_TUSZ / conjunto
     return carpeta / f'{split}.npy', carpeta / f'{split}_indice.csv'
 
 
@@ -78,7 +78,7 @@ def crear_paquete(conjunto, split, indice, n_canales=22, tamano=None, progreso=N
     grupos = indice.groupby('ruta', sort=False).indices          # {ruta: posiciones en el índice}
     recorrido = progreso(grupos.items(), total=len(grupos)) if progreso else grupos.items()
     for ruta, posiciones in recorrido:
-        senal = cargar_tramo(RUTA_SENALES / ruta)               # mmap: no lee el tramo entero
+        senal = cargar_tramo(RUTA_SENALES_TUSZ / ruta)               # mmap: no lee el tramo entero
         inicios = indice.muestra_inicio.to_numpy()[posiciones]
         assert inicios.max() + tamano <= senal.shape[-1], f'Ventana fuera del tramo en {ruta}.'
         salida[posiciones] = ventanas_de_senal(senal, tamano, inicios)

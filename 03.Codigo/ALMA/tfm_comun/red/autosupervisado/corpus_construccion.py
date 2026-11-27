@@ -32,14 +32,14 @@ import time
 import numpy as np
 import pandas as pd
 
-from tfm_comun.dataset.edf import leer_edf_tusz
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03
+from tfm_comun.dataset.tusz.edf import leer_edf
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ
 from tfm_comun.red.entradas.log_fft_segundos import log_fft_por_segundo
 from tfm_comun.senal.preprocesado import preprocesar_raw
 from tfm_comun.senal.remuestreo import FS_OBJETIVO
 
 
-RUTA_CORPUS = RUTA_OUTPUTS_FASE_03 / 'comun' / 'preentreno' / 'corpus_logfft'
+RUTA_CORPUS = RUTA_OUTPUTS_FASE_03_TUSZ / 'comun' / 'preentreno' / 'corpus_logfft'
 
 
 HORAS_MAX_PACIENTE = 2.0        # tope de señal por paciente
@@ -98,7 +98,7 @@ def construir_corpus(plan, edf_de, progreso=None, ruta=RUTA_CORPUS):
     """Lee, preprocesa y convierte cada EDF del plan. Se puede interrumpir: al volver, sigue donde lo dejó.
 
     Parámetros:
-        plan: de plan_corpus().  edf_de: {fichero: ruta del EDF} (entorno/rutas.py: indice_edf()).
+        plan: de plan_corpus().  edf_de: {fichero: ruta del EDF} (dataset/tusz/ficheros.py: indice_edf()).
         progreso: función tipo tqdm (opcional).
 
     Devuelve:
@@ -113,7 +113,7 @@ def construir_corpus(plan, edf_de, progreso=None, ruta=RUTA_CORPUS):
     for f in recorrido:
         inicio = time.time()
         try:
-            raw = leer_edf_tusz(edf_de[f.file], fin_s=float(f.segundos))
+            raw = leer_edf(edf_de[f.file], fin_s=float(f.segundos))
             senal, _ = preprocesar_raw(raw)
             valores = ventanas_log_fft(senal)
             tmp = ruta / 'corpus' / f'{f.file}_tmp.npy'

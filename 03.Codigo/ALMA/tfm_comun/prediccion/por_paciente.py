@@ -41,11 +41,11 @@ import pandas as pd
 from scipy.stats import binomtest
 from sklearn.metrics import roc_auc_score
 
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ
 from tfm_comun.prediccion.linea_base import MODELOS, crear_modelo
 from tfm_comun.prediccion.tokens_vecinos import linea_de_tiempo
 
-RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02 / '03_ventanas' / 'ventanas.csv'
+RUTA_VENTANAS = RUTA_OUTPUTS_FASE_02_TUSZ / '03_ventanas' / 'ventanas_tusz.csv'
 COLUMNAS_VENTANAS = ['clase', 'split', 'patient', 'file', 'tipo', 'grupo', 'crisis_id', 'id_tramo', 'ruta', 'muestra_inicio',
                      'inicio_s', 'fin_s', 'segundos_hasta_crisis', 'en_general', 'rechazada']
 

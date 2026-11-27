@@ -24,6 +24,7 @@ Estructura:
             outputs\\fase_0X\\<corpus>\\         <- carpeta_corpus(X, corpus): resultados de la fase para ese corpus
                 <notebook>\\figuras\\           <- carpeta_resultados('fase_0X/<corpus>/<notebook>')
             outputs\\fase_02\\<corpus>\\02_preprocesado\\senales\\        <- ruta_senales(corpus) (~36 GB en TUSZ, no subir a GitHub)
+            outputs\\fase_02\\<corpus>\\05_adaptador\\clips\\         <- ruta_clips(corpus): clips de F02.05 (~GB, no subir a GitHub)
             outputs\\fase_03\\<corpus>\\01_datos_red\\paquetes\\          <- ruta_paquetes(corpus) (~GB, no subir a GitHub)
             outputs\\fase_03\\<corpus>\\02_linea_base\\caracteristicas\\  <- ruta_caracteristicas(corpus)
             outputs\\comun\\modelos_cabeza\\     <- RUTA_MODELOS_CABEZA: modelos directos guardados (senal/fuentes.py)
@@ -77,8 +78,13 @@ def carpeta_corpus(fase, corpus):
 
 
 def ruta_senales(corpus):
-    """Señal preprocesada (F02.02): un .npy por tramo, en <split>/<clase>/."""
+    """Señal preprocesada (F02.02): un .npy por tramo, en <split>/<clase>/ (TUSZ) o <paciente>/<clase>/ (CHB-MIT)."""
     return carpeta_corpus(2, corpus) / '02_preprocesado' / 'senales'
+
+
+def ruta_clips(corpus):
+    """Clips del adaptador (F02.05): un .npy por tramo (clips, pasos, 16, 40), con la misma ruta que su señal de F02.02."""
+    return carpeta_corpus(2, corpus) / '05_adaptador' / 'clips'
 
 
 def ruta_paquetes(corpus):
@@ -130,28 +136,4 @@ def carpeta_resultados(nombre):
     return carpeta, figuras
 
 
-def buscar_edf(fichero):
-    """Encuentra la ruta de UN EDF de 🏥 TUSZ a partir de su nombre ('aaaaacrb_s001_t001').
-
-    Qué hace:
-        El nombre empieza por el paciente ('aaaaacrb'), así que solo busca dentro de su carpeta, en todas
-        las particiones y sesiones: edf/<split>/<paciente>/<sesión>/<montaje>/<fichero>.edf.
-        Si no hay exactamente uno, para con un error que dice cuántos ha encontrado.
-
-    Para localizar miles de ficheros es mejor indice_edf(), que recorre el dataset una sola vez.
-    (Pasará al lector de TUSZ, tfm_comun/dataset/tusz/, en el paso D de la reorganización.)
-    """
-    paciente = fichero.split('_')[0]
-    encontrados = list(RUTA_EDF.glob(f'*/{paciente}/*/*/{fichero}.edf'))
-    assert len(encontrados) == 1, f'Se esperaba 1 EDF llamado {fichero}, hay {len(encontrados)}.'
-    return encontrados[0]
-
-
-def indice_edf():
-    """Diccionario {nombre del fichero: ruta del EDF} de TODO 🏥 TUSZ.
-
-    Recorre las carpetas una sola vez (unos segundos) y después cada búsqueda es instantánea.
-    Mucho más rápido que llamar miles de veces a buscar_edf(). Lo usa F02.02.TUSZ (fase_02/tusz/02_preprocesado).
-    Ejemplo: edf_de = indice_edf();  ruta = edf_de['aaaaacrb_s001_t001']
-    """
-    return {ruta.stem: ruta for ruta in RUTA_EDF.glob('*/*/*/*/*.edf')}
+# buscar_edf() e indice_edf() están en tfm_comun/dataset/tusz/ficheros.py (son de TUSZ, no rutas generales)

@@ -26,18 +26,18 @@ Lo usa fase_02/03_ventanas (sección 5): las ventanas marcadas se descartan, com
 import numpy as np
 import pandas as pd
 
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ
 from tfm_comun.prediccion.umbrales import margen_postictal_s, UMBRALES_LEADIN_COMPARACION_MIN
 
-RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01 / '01_inventario'
+RUTA_INVENTARIO = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario'
 MARGEN_PREVIO_S = max(UMBRALES_LEADIN_COMPARACION_MIN) * 60   # el mismo que usa F02.01 para el 💤 (15 min)
 TOLERANCIA_BORDE_S = 2.0                                       # "llega al final" / "empieza al principio" del token
 
 
 def leer_inventario(ruta=RUTA_INVENTARIO):
-    """edfs.csv y crisis.csv de F01.01 (todas las crisis, también las que F02.01 descarta)."""
-    edfs = pd.read_csv(ruta / 'edfs.csv')
-    crisis = pd.read_csv(ruta / 'crisis.csv')
+    """edfs_tusz.csv y crisis_tusz.csv de F01.01 (todas las crisis, también las que F02.01 descarta)."""
+    edfs = pd.read_csv(ruta / 'edfs_tusz.csv')
+    crisis = pd.read_csv(ruta / 'crisis_tusz.csv')
     return edfs, crisis
 
 

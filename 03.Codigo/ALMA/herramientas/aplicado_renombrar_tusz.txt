@@ -1,0 +1,420 @@
+Modo: APLICANDO
+ALMA: D:\Dani\TFM IA\03.Codigo\ALMA
+
+Salidas de TUSZ sin "_tusz": 11203 ficheros, 10820 nombres distintos.
+
+=== 1. Salidas que se renombran ===
+analisis_umbral_leadin.csv                    -> analisis_umbral_leadin_tusz.csv                    (1 fichero)
+analisis_umbral_leadin.png                    -> analisis_umbral_leadin_tusz.png                    (1 fichero)
+anotaciones_linea_tiempo.png                  -> anotaciones_linea_tiempo_tusz.png                  (7 ficheros)
+antes_despues_senal.png                       -> antes_despues_senal_tusz.png                       (1 fichero)
+auc_por_grupo_dev.csv                         -> auc_por_grupo_dev_tusz.csv                         (2 ficheros)
+auc_por_grupo_y_contexto.csv                  -> auc_por_grupo_y_contexto_tusz.csv                  (2 ficheros)
+auc_por_grupo_y_contexto.png                  -> auc_por_grupo_y_contexto_tusz.png                  (2 ficheros)
+auc_por_montaje.csv                           -> auc_por_montaje_tusz.csv                           (1 fichero)
+auc_por_paciente.csv                          -> auc_por_paciente_tusz.csv                          (10 ficheros)
+auc_por_paciente.png                          -> auc_por_paciente_tusz.png                          (4 ficheros)
+auc_por_paciente_dev.csv                      -> auc_por_paciente_dev_tusz.csv                      (2 ficheros)
+auc_por_paciente_dev.png                      -> auc_por_paciente_dev_tusz.png                      (2 ficheros)
+auc_segun_contexto.png                        -> auc_segun_contexto_tusz.png                        (2 ficheros)
+auditoria_variables.csv                       -> auditoria_variables_tusz.csv                       (1 fichero)
+bandas_preictal_interictal.png                -> bandas_preictal_interictal_tusz.png                (2 ficheros)
+bootstrap_auc_dev.png                         -> bootstrap_auc_dev_tusz.png                         (1 fichero)
+calidad_senal.png                             -> calidad_senal_tusz.png                             (1 fichero)
+combinaciones_control_estricto.png            -> combinaciones_control_estricto_tusz.png            (1 fichero)
+comparacion.csv                               -> comparacion_tusz.csv                               (3 ficheros)
+conclusion_1_del_edf_al_tcp.png               -> conclusion_1_del_edf_al_tcp_tusz.png               (7 ficheros)
+conclusion_2_firma_crisis.png                 -> conclusion_2_firma_crisis_tusz.png                 (7 ficheros)
+conclusion_3_bandas_por_periodo.png           -> conclusion_3_bandas_por_periodo_tusz.png           (7 ficheros)
+conclusion_4_leadin.png                       -> conclusion_4_leadin_tusz.png                       (7 ficheros)
+conclusion_5_duracion_por_tipo.png            -> conclusion_5_duracion_por_tipo_tusz.png            (7 ficheros)
+configuracion.json                            -> configuracion_tusz.json                            (32 ficheros)
+control_posicion.png                          -> control_posicion_tusz.png                          (1 fichero)
+control_sesion.csv                            -> control_sesion_tusz.csv                            (12 ficheros)
+control_sesion.png                            -> control_sesion_tusz.png                            (5 ficheros)
+corte_ventanas.png                            -> corte_ventanas_tusz.png                            (1 fichero)
+crisis.csv                                    -> crisis_tusz.csv                                    (1 fichero)
+crisis_22_canales.png                         -> crisis_22_canales_tusz.png                         (7 ficheros)
+crisis_ejemplo.csv                            -> crisis_ejemplo_tusz.csv                            (7 ficheros)
+crisis_por_grupo.csv                          -> crisis_por_grupo_tusz.csv                          (1 fichero)
+crisis_por_tipo_parametros_propios.csv        -> crisis_por_tipo_parametros_propios_tusz.csv        (1 fichero)
+crisis_por_umbral_leadin.csv                  -> crisis_por_umbral_leadin_tusz.csv                  (1 fichero)
+crisis_por_umbral_tipo.csv                    -> crisis_por_umbral_tipo_tusz.csv                    (1 fichero)
+crisis_y_pacientes_por_tipo.png               -> crisis_y_pacientes_por_tipo_tusz.png               (1 fichero)
+curvas_ajuste_fino.png                        -> curvas_ajuste_fino_tusz.png                        (2 ficheros)
+curvas_aprendizaje.png                        -> curvas_aprendizaje_tusz.png                        (3 ficheros)
+curvas_de_aprendizaje.png                     -> curvas_de_aprendizaje_tusz.png                     (4 ficheros)
+curvas_por_peldano.png                        -> curvas_por_peldano_tusz.png                        (1 fichero)
+curvas_roc_dev.png                            -> curvas_roc_dev_tusz.png                            (5 ficheros)
+decision.csv                                  -> decision_tusz.csv                                  (2 ficheros)
+deteccion_dev.csv                             -> deteccion_dev_tusz.csv                             (2 ficheros)
+deteccion_frente_a_prediccion.png             -> deteccion_frente_a_prediccion_tusz.png             (2 ficheros)
+deteccion_por_paciente.csv                    -> deteccion_por_paciente_tusz.csv                    (1 fichero)
+diagnostico_postictal.csv                     -> diagnostico_postictal_tusz.csv                     (1 fichero)
+distribucion_leadin.png                       -> distribucion_leadin_tusz.png                       (1 fichero)
+dominancia_frecuencias.csv                    -> dominancia_frecuencias_tusz.csv                    (1 fichero)
+dominancia_montajes.csv                       -> dominancia_montajes_tusz.csv                       (1 fichero)
+dominancia_tipos.csv                          -> dominancia_tipos_tusz.csv                          (1 fichero)
+dominancia_tipos_por_split.csv                -> dominancia_tipos_por_split_tusz.csv                (1 fichero)
+edfs.csv                                      -> edfs_tusz.csv                                      (1 fichero)
+ejemplo_tramos_fichero.png                    -> ejemplo_tramos_fichero_tusz.png                    (1 fichero)
+ejemplo_ventanas.png                          -> ejemplo_ventanas_tusz.png                          (1 fichero)
+entrada_media_red.png                         -> entrada_media_red_tusz.png                         (3 ficheros)
+equilibrado_general.png                       -> equilibrado_general_tusz.png                       (1 fichero)
+errores.csv                                   -> errores_tusz.csv                                   (1 fichero)
+escalera.csv                                  -> escalera_tusz.csv                                  (1 fichero)
+escalera.png                                  -> escalera_tusz.png                                  (1 fichero)
+espectro_antes_despues_filtro.png             -> espectro_antes_despues_filtro_tusz.png             (7 ficheros)
+espectro_preictal_interictal.png              -> espectro_preictal_interictal_tusz.png              (3 ficheros)
+espectro_y_filtro.png                         -> espectro_y_filtro_tusz.png                         (1 fichero)
+espectrograma_crisis.png                      -> espectrograma_crisis_tusz.png                      (7 ficheros)
+evolucion_contexto.png                        -> evolucion_contexto_tusz.png                        (2 ficheros)
+grafo_ejemplo.png                             -> grafo_ejemplo_tusz.png                             (1 fichero)
+h3_nivel_senal.png                            -> h3_nivel_senal_tusz.png                            (1 fichero)
+h4_posicion_en_fichero.png                    -> h4_posicion_en_fichero_tusz.png                    (1 fichero)
+h5_tipo_de_fichero.png                        -> h5_tipo_de_fichero_tusz.png                        (1 fichero)
+historial_entrenamiento.csv                   -> historial_entrenamiento_tusz.csv                   (3 ficheros)
+historial_preentrenamiento.csv                -> historial_preentrenamiento_tusz.csv                (2 ficheros)
+horas_por_clase.csv                           -> horas_por_clase_tusz.csv                           (1 fichero)
+horas_por_clase.png                           -> horas_por_clase_tusz.png                           (1 fichero)
+importancia.csv                               -> importancia_tusz.csv                               (2 ficheros)
+mapa_fichero.png                              -> mapa_fichero_tusz.png                              (7 ficheros)
+maximo_por_paciente.png                       -> maximo_por_paciente_tusz.png                       (1 fichero)
+medidas_fase_03.csv                           -> medidas_fase_03_tusz.csv                           (1 fichero)
+modelo_metadatos.csv                          -> modelo_metadatos_tusz.csv                          (1 fichero)
+montaje_canales_vacios.csv                    -> montaje_canales_vacios_tusz.csv                    (1 fichero)
+montaje_por_tipo_de_sesion.csv                -> montaje_por_tipo_de_sesion_tusz.csv                (1 fichero)
+montaje_tcp.png                               -> montaje_tcp_tusz.png                               (7 ficheros)
+montajes_y_frecuencias.png                    -> montajes_y_frecuencias_tusz.png                    (1 fichero)
+normalizacion_artefacto_real.png              -> normalizacion_artefacto_real_tusz.png              (1 fichero)
+normalizacion_comprobacion.png                -> normalizacion_comprobacion_tusz.png                (1 fichero)
+normalizacion_ejemplo.png                     -> normalizacion_ejemplo_tusz.png                     (3 ficheros)
+normalizacion_juguete.png                     -> normalizacion_juguete_tusz.png                     (1 fichero)
+ondas_por_banda.png                           -> ondas_por_banda_tusz.png                           (7 ficheros)
+origen_1_arranque_canales.png                 -> origen_1_arranque_canales_tusz.png                 (7 ficheros)
+origen_2_vista_desde_arriba.png               -> origen_2_vista_desde_arriba_tusz.png               (7 ficheros)
+origen_3_cerebro_3d.png                       -> origen_3_cerebro_3d_tusz.png                       (7 ficheros)
+origen_por_lobulo.csv                         -> origen_por_lobulo_tusz.csv                         (7 ficheros)
+pacientes.csv                                 -> pacientes_tusz.csv                                 (1 fichero)
+pacientes_segun_leadin.png                    -> pacientes_segun_leadin_tusz.png                    (1 fichero)
+potencia_por_bandas.png                       -> potencia_por_bandas_tusz.png                       (7 ficheros)
+preentrenamiento.png                          -> preentrenamiento_tusz.png                          (2 ficheros)
+progreso.csv                                  -> progreso_tusz.csv                                  (1 fichero)
+puntuaciones_dev.png                          -> puntuaciones_dev_tusz.png                          (2 ficheros)
+puntuaciones_principal.csv                    -> puntuaciones_principal_tusz.csv                    (1 fichero)
+puntuaciones_validacion.csv                   -> puntuaciones_validacion_tusz.csv                   (15 ficheros)
+que_ha_aprendido.png                          -> que_ha_aprendido_tusz.png                          (2 ficheros)
+rechazo_ventanas.png                          -> rechazo_ventanas_tusz.png                          (1 fichero)
+recuento_umbral_tipo.png                      -> recuento_umbral_tipo_tusz.png                      (1 fichero)
+regla_auc.png                                 -> regla_auc_tusz.png                                 (1 fichero)
+rejilla.csv                                   -> rejilla_tusz.csv                                   (2 ficheros)
+resultados_combinaciones.csv                  -> resultados_combinaciones_tusz.csv                  (1 fichero)
+resultados_contexto.csv                       -> resultados_contexto_tusz.csv                       (2 ficheros)
+resultados_dev.csv                            -> resultados_dev_tusz.csv                            (11 ficheros)
+resultados_por_paciente.csv                   -> resultados_por_paciente_tusz.csv                   (1 fichero)
+resumen_combinaciones.csv                     -> resumen_combinaciones_tusz.csv                     (1 fichero)
+resumen_conjuntos.csv                         -> resumen_conjuntos_tusz.csv                         (1 fichero)
+resumen_ejecuciones.csv                       -> resumen_ejecuciones_tusz.csv                       (1 fichero)
+semaforo_variables.png                        -> semaforo_variables_tusz.png                        (1 fichero)
+senales.csv                                   -> senales_tusz.csv                                   (1 fichero)
+sistema_10_20.png                             -> sistema_10_20_tusz.png                             (7 ficheros)
+summary.txt                                   -> summary_tusz.txt                                   (24 ficheros)
+techo_del_atajo.png                           -> techo_del_atajo_tusz.png                           (1 fichero)
+tramos.csv                                    -> tramos_tusz.csv                                    (1 fichero)
+umbral_rechazo_por_tipo.csv                   -> umbral_rechazo_por_tipo_tusz.csv                   (1 fichero)
+ventanas.csv                                  -> ventanas_tusz.csv                                  (1 fichero)
+ventanas_por_clase.csv                        -> ventanas_por_clase_tusz.csv                        (1 fichero)
+ventanas_por_clase.png                        -> ventanas_por_clase_tusz.png                        (1 fichero)
+vistas.csv                                    -> vistas_tusz.csv                                    (2 ficheros)
+zoom_y_espectro.png                           -> zoom_y_espectro_tusz.png                           (7 ficheros)
+
+Ficheros renombrados: 387
+
+=== 2. Salidas que se quedan igual (con el motivo) ===
+outputs\fase_01\tusz\03_visualizacion\absz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_01\tusz\03_visualizacion\cpsz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_01\tusz\03_visualizacion\fnsz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_01\tusz\03_visualizacion\gnsz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_01\tusz\03_visualizacion\spsz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_01\tusz\03_visualizacion\tcsz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_01\tusz\03_visualizacion\tnsz\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: esquema_periodos.png
+outputs\fase_02\tusz\02_preprocesado\figuras
+      1 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: explicacion_filtro.png
+outputs\fase_02\tusz\02_preprocesado\senales\dev\ictal
+    492 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaajy_s001_t000_ictal_000014244.npy, aaaaaajy_s001_t000_ictal_000057996.npy, aaaaaajy_s001_t000_ictal_000254013.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\dev\interictal
+   1485 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaajy_s003_t004_interictal_000000000.npy, aaaaaayf_s001_t000_interictal_000000000.npy, aaaaaayf_s001_t001_interictal_000000000.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\dev\preictal
+    206 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaajy_s003_t005_preictal_000000000.npy, aaaaaazz_s001_t001_preictal_000000000.npy, aaaaaazz_s001_t001_preictal_000140130.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\eval\ictal
+    360 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaarq_s014_t009_ictal_000642999.npy, aaaaaarq_s016_t003_ictal_000000006.npy, aaaaaarq_s016_t003_ictal_000074001.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\eval\interictal
+    549 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaarq_s014_t000_interictal_000000000.npy, aaaaaarq_s014_t001_interictal_000000000.npy, aaaaaarq_s014_t002_interictal_000000000.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\eval\preictal
+    115 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaarq_s014_t009_preictal_000000000.npy, aaaaaarq_s017_t001_preictal_000000000.npy, aaaaaarq_s017_t005_preictal_000000000.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\train\ictal
+   1810 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaaac_s001_t000_ictal_000036887.npy, aaaaaaac_s001_t001_ictal_000012076.npy, aaaaaaac_s002_t000_ictal_000016017.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\train\interictal
+   2274 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaaac_s004_t000_interictal_000000000.npy, aaaaaaac_s004_t002_interictal_000000000.npy, aaaaaaac_s005_t000_interictal_000000000.npy ...
+outputs\fase_02\tusz\02_preprocesado\senales\train\preictal
+    374 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaacz_s006_t000_preictal_000409636.npy, aaaaaasy_s001_t001_preictal_000000000.npy, aaaaaasy_s002_t000_preictal_000000000.npy ...
+outputs\fase_02\tusz\04_particiones_y_balanceo
+      1 ficheros · también puede salir de f'pliegues_{g}.csv'
+   p. ej.: pliegues_ausencia.csv
+outputs\fase_02\tusz\04_particiones_y_balanceo\conjuntos
+      2 ficheros · comparte carpeta con nombres construidos (outputs\fase_02\tusz\04_particiones_y_balanceo\conjuntos)
+   p. ej.: clasificacion.csv, general.csv
+outputs\fase_02\tusz\04_particiones_y_balanceo\conjuntos
+     11 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: grupo_ausencia.csv, grupo_focal.csv, grupo_generalizada.csv ...
+outputs\fase_02\tusz\04_particiones_y_balanceo\figuras
+      1 ficheros · también puede salir de f'pliegues_{g}.png'
+   p. ej.: pliegues_ausencia.png
+outputs\fase_02\tusz\05_auditoria_atajos\conjuntos_control
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: general_emparejado_posicion.csv, general_misma_sesion.csv
+outputs\fase_02\tusz\05_auditoria_atajos\figuras
+      4 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: h12_canales_a_cero.png, h12_fs_original_hz.png, h12_montaje.png ...
+outputs\fase_03\tusz\01_datos_red\paquetes\general
+      3 ficheros · comparte carpeta con nombres construidos (outputs\fase_03\tusz\01_datos_red\paquetes\general)
+   p. ej.: dev.npy, eval.npy, train.npy
+outputs\fase_03\tusz\01_datos_red\paquetes\general
+      3 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: dev_indice.csv, eval_indice.csv, train_indice.csv
+outputs\fase_03\tusz\01_datos_red\paquetes\ictal
+      2 ficheros · comparte carpeta con nombres construidos (outputs\fase_03\tusz\01_datos_red\paquetes\general)
+   p. ej.: dev.npy, train.npy
+outputs\fase_03\tusz\01_datos_red\paquetes\ictal
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: dev_indice.csv, train_indice.csv
+outputs\fase_03\tusz\01_datos_red\paquetes\umbral_2min
+      3 ficheros · comparte carpeta con nombres construidos (outputs\fase_03\tusz\01_datos_red\paquetes\general)
+   p. ej.: dev.npy, eval.npy, train.npy
+outputs\fase_03\tusz\01_datos_red\paquetes\umbral_2min
+      3 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: dev_indice.csv, eval_indice.csv, train_indice.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\bandas_segundo_general
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\contexto_general
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\contexto_umbral_2min
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\espectro_general
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\espectro_general_prueba
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\espectro_umbral_2min
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\general
+      2 ficheros · comparte carpeta con nombres construidos (outputs\fase_03\tusz\01_datos_red\paquetes\general)
+   p. ej.: dev.npy, train.npy
+outputs\fase_03\tusz\02_linea_base\caracteristicas\general
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: dev_ids.csv, train_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\ictal
+      2 ficheros · comparte carpeta con nombres construidos (outputs\fase_03\tusz\01_datos_red\paquetes\general)
+   p. ej.: dev.npy, train.npy
+outputs\fase_03\tusz\02_linea_base\caracteristicas\ictal
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: dev_ids.csv, train_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\logfft_segundo_general
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\logfft_segundo_general_prueba
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: train_dev.npy, train_dev_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\por_paciente_general
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: todos.npy, todos_ids.csv
+outputs\fase_03\tusz\02_linea_base\caracteristicas\umbral_2min
+      2 ficheros · comparte carpeta con nombres construidos (outputs\fase_03\tusz\01_datos_red\paquetes\general)
+   p. ej.: dev.npy, train.npy
+outputs\fase_03\tusz\02_linea_base\caracteristicas\umbral_2min
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: dev_ids.csv, train_ids.csv
+outputs\fase_03\tusz\02_linea_base\modelos
+      4 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: general_logistica.joblib, general_xgboost.joblib, umbral_2min_logistica.joblib ...
+outputs\fase_03\tusz\04_red_prediccion\modelos
+     12 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: red_4s_mismo_peso_semilla42_dev.pt, red_4s_mismo_peso_semilla43_dev.pt, red_4s_mismo_peso_semilla44_dev.pt ...
+outputs\fase_03\tusz\04_red_prediccion_prueba\modelos
+      3 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: red_4s_semilla42_dev.pt, red_60s_mismo_peso_semilla42_dev.pt, red_60s_semilla42_dev.pt
+outputs\fase_03\tusz\05_mejoras_red\modelos
+     39 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 28a2a5078a_semilla42_dev.pt, 28a2a5078a_semilla43_dev.pt, 28a2a5078a_semilla44_dev.pt ...
+outputs\fase_03\tusz\05_mejoras_red\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\05_mejoras_red\registro\historial
+     14 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 28a2a5078a.csv, 2c86297660.csv, 32e29eddbe.csv ...
+outputs\fase_03\tusz\05_mejoras_red\registro\puntuaciones
+     14 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 28a2a5078a.npz, 2c86297660.npz, 32e29eddbe.npz ...
+outputs\fase_03\tusz\comun\preentreno\corpus_logfft
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: corpus.csv
+outputs\fase_03\tusz\comun\preentreno\corpus_logfft\corpus
+   2851 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaaac_s001_t000.npy, aaaaaaac_s001_t001.npy, aaaaaaac_s002_t000.npy ...
+outputs\fase_03\tusz\comun\preentreno\corpus_logfft_prueba
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: corpus.csv
+outputs\fase_03\tusz\comun\preentreno\corpus_logfft_prueba\corpus
+     58 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: aaaaaaac_s001_t000.npy, aaaaaaac_s001_t001.npy, aaaaaaac_s002_t000.npy ...
+outputs\fase_03\tusz\comun\preentreno\red_preentrenada
+      3 ficheros · lo usa una función común de tfm_comun
+   p. ej.: historial.csv, mejor.pt, ultimo.pt
+outputs\fase_03\tusz\comun\preentreno\red_preentrenada_prueba
+      3 ficheros · lo usa una función común de tfm_comun
+   p. ej.: historial.csv, mejor.pt, ultimo.pt
+outputs\fase_03\tusz\general\02_linea_base\modelos
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: general_logistica.joblib, general_xgboost.joblib
+outputs\fase_03\tusz\general\04_red_prediccion\modelos
+      6 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: red_4s_mismo_peso_semilla42_dev.pt, red_4s_mismo_peso_semilla43_dev.pt, red_4s_mismo_peso_semilla44_dev.pt ...
+outputs\fase_03\tusz\general\06_red_tang\modelos
+      6 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 818fc81d9e_semilla42_dev.pt, 818fc81d9e_semilla43_dev.pt, 818fc81d9e_semilla44_dev.pt ...
+outputs\fase_03\tusz\general\06_red_tang\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\general\06_red_tang\registro\historial
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 818fc81d9e.csv, af8e6cc0a0.csv
+outputs\fase_03\tusz\general\06_red_tang\registro\puntuaciones
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 818fc81d9e.npz, af8e6cc0a0.npz
+outputs\fase_03\tusz\general\06_red_tang_bandas_segundo\modelos
+      6 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: ab328e9582_semilla42_dev.pt, ab328e9582_semilla43_dev.pt, ab328e9582_semilla44_dev.pt ...
+outputs\fase_03\tusz\general\06_red_tang_bandas_segundo\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\general\06_red_tang_bandas_segundo\registro\historial
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: ab328e9582.csv, dc9131e7e3.csv
+outputs\fase_03\tusz\general\06_red_tang_bandas_segundo\registro\puntuaciones
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: ab328e9582.npz, dc9131e7e3.npz
+outputs\fase_03\tusz\general\06_red_tang_prueba\modelos
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 05d5f05555_semilla42_dev.pt, 0dc2c1698e_semilla42_dev.pt
+outputs\fase_03\tusz\general\06_red_tang_prueba\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\general\06_red_tang_prueba\registro\historial
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 05d5f05555.csv, 0dc2c1698e.csv
+outputs\fase_03\tusz\general\06_red_tang_prueba\registro\puntuaciones
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 05d5f05555.npz, 0dc2c1698e.npz
+outputs\fase_03\tusz\general\07_preentreno\modelos
+      6 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 3314fd5334_semilla42_dev.pt, 3314fd5334_semilla43_dev.pt, 3314fd5334_semilla44_dev.pt ...
+outputs\fase_03\tusz\general\07_preentreno\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\general\07_preentreno\registro\historial
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 3314fd5334.csv, 902429e324.csv
+outputs\fase_03\tusz\general\07_preentreno\registro\puntuaciones
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 3314fd5334.npz, 902429e324.npz
+outputs\fase_03\tusz\general\07_preentreno_prueba\modelos
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 216fce8461_semilla42_dev.pt, 44bc8e0999_semilla42_dev.pt
+outputs\fase_03\tusz\general\07_preentreno_prueba\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\general\07_preentreno_prueba\registro\historial
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 216fce8461.csv, 44bc8e0999.csv
+outputs\fase_03\tusz\general\07_preentreno_prueba\registro\puntuaciones
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 216fce8461.npz, 44bc8e0999.npz
+outputs\fase_03\tusz\general\08_red_grafo\modelos
+      6 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 6da6b45f8a_semilla42_dev.pt, 6da6b45f8a_semilla43_dev.pt, 6da6b45f8a_semilla44_dev.pt ...
+outputs\fase_03\tusz\general\08_red_grafo\registro
+      1 ficheros · lo usa una función común de tfm_comun
+   p. ej.: registro.csv
+outputs\fase_03\tusz\general\08_red_grafo\registro\historial
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 6da6b45f8a.csv, d4083805c3.csv
+outputs\fase_03\tusz\general\08_red_grafo\registro\parciales
+      6 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: d4083805c3_42___dev.csv, d4083805c3_42___dev.npz, d4083805c3_43___dev.csv ...
+outputs\fase_03\tusz\general\08_red_grafo\registro\puntuaciones
+      2 ficheros · el código de TUSZ no lo escribe tal cual (lo construye)
+   p. ej.: 6da6b45f8a.npz, d4083805c3.npz
+
+=== 3. Código que cambia ===
+fase_01\tusz\01_inventario_tusz.ipynb                          26 cambios
+fase_01\tusz\02_eda_tusz.ipynb                                 64 cambios
+fase_01\tusz\03_ejecutar_visualizaciones.ipynb                  5 cambios
+fase_01\tusz\03v_visualizacion_crisis.ipynb                    42 cambios
+fase_02\tusz\01_seleccion_crisis.ipynb                         75 cambios
+fase_02\tusz\02_preprocesado.ipynb                             84 cambios
+fase_02\tusz\03_ventanas.ipynb                                 56 cambios
+fase_02\tusz\04_particiones_y_balanceo.ipynb                   34 cambios
+fase_02\tusz\05_auditoria_atajos.ipynb                         63 cambios
+fase_03\tusz\01_datos_red.ipynb                                30 cambios
+fase_03\tusz\02_linea_base.ipynb                               48 cambios
+fase_03\tusz\03_contexto_y_paciente.ipynb                      37 cambios
+fase_03\tusz\03b_atajo_grabacion.ipynb                         37 cambios
+fase_03\tusz\03c_por_paciente.ipynb                            27 cambios
+fase_03\tusz\04_red_prediccion.ipynb                           52 cambios
+fase_03\tusz\05_mejoras_red.ipynb                              31 cambios
+fase_03\tusz\06_red_tang.ipynb                                 33 cambios
+fase_03\tusz\07_preentreno.ipynb                               39 cambios
+fase_03\tusz\08_red_grafo.ipynb                                36 cambios
+herramientas\visor_eeg.ipynb                                    1 cambios
+tfm_comun\dataset\tusz\catalogo.py                              2 cambios
+tfm_comun\prediccion\atajo_grabacion.py                         4 cambios
+tfm_comun\prediccion\por_paciente.py                            1 cambios
+tfm_comun\prediccion\tokens_vecinos.py                          4 cambios
+
+Código: 831 cambios.
+
+=== 4. .json de outputs/fase_0X/tusz que guardan nombres renombrados ===
+outputs\fase_02\tusz\02_preprocesado\configuracion_tusz.json  (1)
+outputs\fase_02\tusz\03_ventanas\configuracion_tusz.json  (1)
+outputs\fase_02\tusz\04_particiones_y_balanceo\configuracion_tusz.json  (1)
+3 ficheros .json.
+

@@ -28,11 +28,11 @@ Como cada vista (y cada control) tiene una proporción distinta, se comparan con
 
 import pandas as pd
 
-from tfm_comun.dataset.particiones import SPLITS
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02
+from tfm_comun.dataset.tusz.particiones import SPLITS
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ
 
-RUTA_CONJUNTOS = RUTA_OUTPUTS_FASE_02 / '04_particiones_y_balanceo' / 'conjuntos'
-RUTA_CONTROLES = RUTA_OUTPUTS_FASE_02 / '05_auditoria_atajos' / 'conjuntos_control'
+RUTA_CONJUNTOS = RUTA_OUTPUTS_FASE_02_TUSZ / '04_particiones_y_balanceo' / 'conjuntos'
+RUTA_CONTROLES = RUTA_OUTPUTS_FASE_02_TUSZ / '05_auditoria_atajos' / 'conjuntos_control'
 
 # Qué es cada vista y para qué se usa (en este orden salen en todas las tablas)
 DESCRIPCION_VISTAS = {

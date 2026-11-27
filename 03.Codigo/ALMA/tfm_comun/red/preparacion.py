@@ -27,7 +27,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
-from tfm_comun.entorno.rutas import RUTA_SENALES
+from tfm_comun.entorno.rutas import RUTA_SENALES_TUSZ
 from tfm_comun.prediccion.almacen_caracteristicas import caracteristicas_al_dia, cargar_caracteristicas, guardar_caracteristicas
 from tfm_comun.prediccion.contextos.calculo import caracteristicas_de_inicios
 from tfm_comun.prediccion.contextos.disponibilidad import clave, con_contexto_completo, inicios_necesarios
@@ -112,7 +112,7 @@ def preparar_datos_red(conjunto, config_01, config_03, dispositivo, modo_prueba=
         estado = 'ya estaba al día'
     else:
         estado = 'calculado'
-        valores = caracteristicas_de_inicios(necesarias, RUTA_SENALES, fs, muestras, calcular=calcular, progreso=progreso)
+        valores = caracteristicas_de_inicios(necesarias, RUTA_SENALES_TUSZ, fs, muestras, calcular=calcular, progreso=progreso)
         guardar_caracteristicas(nombre_almacen, 'train_dev', claves, valores)
     valores, claves_guardadas = cargar_caracteristicas(nombre_almacen, 'train_dev')
     indices = indices_contexto(filas, k, muestras, claves_guardadas)

@@ -18,7 +18,7 @@ reconociendo la grabación (montaje, equipo, tipo de registro) sin saber nada de
 
 Qué ofrece este módulo
 ======================
-    crisis_de_sesiones()   las crisis de TUSZ (inventario de F01.01: crisis.csv) con su sesión y su orden.
+    crisis_de_sesiones()   las crisis de TUSZ (inventario de F01.01: crisis_tusz.csv) con su sesión y su orden.
     posicion_respecto_crisis()  para cada ventana: su sesión, si la sesión tiene crisis, si es de ANTES de toda
                            crisis de su sesión y los segundos desde el final de la última crisis (si la hubo).
     controles_estrictos()  los controles de sesión de prediccion/control_sesion.py + dos nuevos:
@@ -41,11 +41,11 @@ import json
 import numpy as np
 import pandas as pd
 
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01, RUTA_OUTPUTS_FASE_03
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ
 from tfm_comun.prediccion.contextos.disponibilidad import inicio_tramo_s
 
-RUTA_CRISIS = RUTA_OUTPUTS_FASE_01 / '01_inventario' / 'crisis.csv'
-RUTA_EDFS = RUTA_OUTPUTS_FASE_01 / '01_inventario' / 'edfs.csv'
+RUTA_CRISIS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario' / 'crisis_tusz.csv'
+RUTA_EDFS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario' / 'edfs_tusz.csv'
 MUESTREOS = {
     'todas': 'todas las 💤 de entrenamiento (como hasta ahora)',
     'misma_sesion': 'solo 💤 de sesiones en las que su paciente tiene ⏳',
@@ -201,7 +201,7 @@ def leer_decision_red(conjunto, config_03, sufijo=''):
         dict con contexto_s, normalizacion, muestreo, montaje_entrenamiento, reserva_por_sesion (bool: si las ventanas
         excluyen también la reserva por sesión), origen ('F03.03b' o 'F03.03'), texto y config_03b (o None).
     """
-    ruta = RUTA_OUTPUTS_FASE_03 / conjunto / (NOMBRE_CARPETA_03B + sufijo) / 'configuracion.json'
+    ruta = RUTA_OUTPUTS_FASE_03_TUSZ / conjunto / (NOMBRE_CARPETA_03B + sufijo) / 'configuracion_tusz.json'
     if ruta.exists():
         config_03b = json.loads(ruta.read_text(encoding='utf-8'))
         assert config_03b.get('conjunto') == conjunto, f'{ruta} es de otro conjunto ({config_03b.get("conjunto")}).'

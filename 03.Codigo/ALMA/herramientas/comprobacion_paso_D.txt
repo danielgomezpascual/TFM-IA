@@ -1,0 +1,7 @@
+ALMA: D:\Dani\TFM IA\03.Codigo\ALMA
+
+1) Módulos de tfm_comun: 138 de 138 se importan bien.
+2) Imports de tfm_comun en 20 notebooks: 0 fallos.
+3) Nombres viejos que quedan en el código: 0.
+
+TODO CORRECTO

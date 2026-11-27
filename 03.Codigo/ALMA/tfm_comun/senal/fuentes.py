@@ -118,7 +118,7 @@ def origen_crisis(raw, tramo_basal, tramo_inicio, excluir=(), banda_hz=BANDA_FUE
     de la corteza al inicio de la crisis respecto a un tramo basal.
 
     Parámetros:
-        raw: Raw REFERENCIAL de TUSZ (el de leer_edf_tusz, sin montaje TCP: aquí hace falta un
+        raw: Raw REFERENCIAL de TUSZ (el de leer_edf, sin montaje TCP: aquí hace falta un
             valor por electrodo, no restas de vecinos).
         tramo_basal: (inicio, fin) en segundos de señal normal (interictal). Cuanto más largo, mejor
             se estima el ruido (≥ 30 s recomendable).

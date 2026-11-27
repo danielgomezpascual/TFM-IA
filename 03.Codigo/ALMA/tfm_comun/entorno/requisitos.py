@@ -45,6 +45,15 @@ REQUISITOS_05_ATAJOS = {
 }
 
 
+# F02.04.TUSZ (auditoría de atajos de 🏥 TUSZ): solo tablas, AUROC y modelos sencillos con metadatos
+REQUISITOS_FASE_02_AUDITORIA_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    'pandas': ('pandas', 'tablas', True),
+    'matplotlib': ('matplotlib', 'figuras', True),
+    'sklearn': ('scikit-learn', 'AUROC y modelos sencillos (regresión logística y árboles) con solo metadatos', True),
+}
+
+
 REQUISITOS_FASE_03_DATOS = {
     'numpy': ('numpy', 'cálculo con matrices', True),
     'pandas': ('pandas', 'tablas', True),
@@ -119,11 +128,37 @@ REQUISITOS_FASE_02_PREPROCESADO = {
     'tqdm': ('tqdm', 'barra de progreso del bucle de ficheros', True),
 }
 
+# F02.04.CHB (auditoría de atajos): lee los .npy de F02.02.CHB para medir los pitidos
+REQUISITOS_FASE_02_AUDITORIA = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'scipy': ('scipy', 'espectro (Welch) de cada trozo, para medir los pitidos', True),
+    'tqdm': ('tqdm', 'barra de progreso al leer la señal', True),
+}
+
 # F02.03 (ventanas): lee los .npy de F02.02
 REQUISITOS_FASE_02_VENTANAS = {
     'numpy': ('numpy', 'cálculo con matrices', True),
     **_BASICAS,
     'tqdm': ('tqdm', 'barra de progreso al cortar los tramos', True),
+}
+
+
+# F02.05 (adaptador común): lee los .npy de F02.02 y los convierte en clips para la red
+REQUISITOS_FASE_02_ADAPTADOR = {
+    'numpy': ('numpy', 'cálculo con matrices y la FFT de cada segundo', True),
+    **_BASICAS,
+    'scipy': ('scipy', 'filtro de muesca para quitar las agujas (pitidos)', True),
+    'sklearn': ('scikit-learn', 'AUROC: si el relleno o una aguja delatan la clase', True),
+    'mne': ('mne', 'nombres de los 22 canales TCP de F02.02.TUSZ (de dónde se sacan los 16 comunes)', True),
+    'tqdm': ('tqdm', 'barra de progreso al adaptar los tramos', True),
+}
+
+
+# F02.05 · lanzador: ejecuta el adaptador una vez por corpus con papermill y compara los resultados
+REQUISITOS_FASE_02_LANZADOR = {
+    **_BASICAS,
+    'papermill': ('papermill', 'ejecutar el F02.05 una vez por corpus, con parámetros', True),
 }
 
 
@@ -173,3 +208,23 @@ def comprobar_requisitos(requisitos, instalar_faltan=True):
         print('Todo lo necesario está instalado.' + ('' if all(antes.values()) else
               ' Si una recién instalada diera error al importarla, reinicia el kernel.'))
     return disponibles
+
+
+# ---- 🧒 CHB-MIT ----
+# F01.01.CHB (inventario): tablas, figura de la línea de tiempo y cabeceras de los EDF con MNE
+REQUISITOS_FASE_01_INVENTARIO_CHBMIT = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'mne': ('mne', 'leer la cabecera de los EDF (fecha, duración y canales)', True),
+}
+
+# F01.02.CHB (EDA): tablas y figuras
+REQUISITOS_FASE_01_EDA_CHBMIT = {'numpy': ('numpy', 'cálculo con matrices', True), **_BASICAS}
+
+# F01.03v.CHB (ver una crisis): leer los EDF con MNE, filtros y espectros
+REQUISITOS_FASE_01_VISUALIZACION_CHBMIT = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'scipy': ('scipy', 'espectros (Welch) y espectrogramas', True),
+    'mne': ('mne', 'leer los EDF y filtrar la señal', True),
+}

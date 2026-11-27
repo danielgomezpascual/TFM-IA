@@ -18,9 +18,10 @@ from tfm_comun.visual.colores import COLOR_DESTACADO, FONDO_DESTACADO
 TEXTO_DESTACADO = '#1a1a1a'   # negro: se lee sobre el fondo dorado aunque el notebook use el tema oscuro
 
 SEPARADOR = '2px solid #888'
+AZUL_NUEVAS = '#1f5fbf'       # color de las columnas nuevas (con_columnas_nuevas): se lee bien sobre fondo blanco
 
 
-PARTICION = re.compile(r'\b(train|dev|eval|todas|total)\b')   # columnas de partición, con o sin icono ('🔵 train'), y sus totales
+PARTICION = re.compile(r'\b(train|dev|eval|todas|total)\b|TUSZ|CHB-MIT')   # columnas de partición o de corpus, con o sin icono ('🔵 train', '🏥 TUSZ'), y sus totales
 
 
 def _cambios(etiquetas):
@@ -38,7 +39,8 @@ def _separadores(df):
 
     Reglas (las mismas para con_separadores() y para las tablas de mostrar_destacado()):
         - Columnas de varios niveles: donde cambia el primer nivel (train | dev | eval).
-        - Columnas de un nivel: entre las columnas que son particiones o totales (🔵 train | 🟡 dev | 🟢 eval | ⚪ todas).
+        - Columnas de un nivel: entre las columnas que son particiones, totales o corpus (🔵 train | 🟡 dev | 🟢 eval | ⚪ todas;
+          🏥 TUSZ | 🧒 CHB-MIT).
         - Filas de varios niveles: donde cambia el primer nivel.
         - Filas de un nivel con valores seguidos repetidos (p. ej. 3 filas de ejemplo de cada clase):
           donde cambia el valor (preictal | interictal | ictal).
@@ -115,6 +117,8 @@ def _html_negro(tabla):
     """
     df = tabla.data if isinstance(tabla, Styler) else tabla   # de una tabla con estilo se usan solo los datos
     columnas, filas = _separadores(df)                         # las mismas líneas que con_separadores()
+    marcadas = set(df.attrs.get('columnas_nuevas', []))        # marcadas con con_columnas_nuevas(): van en azul
+    azules = {j for j, c in enumerate(df.columns) if c in marcadas}
     df = df.astype(object)                                     # copia en la que caben los números ya escritos
     for j, tipo in enumerate(tabla.data.dtypes if isinstance(tabla, Styler) else tabla.dtypes):
         if pd.api.types.is_numeric_dtype(tipo) and not pd.api.types.is_bool_dtype(tipo):
@@ -130,7 +134,8 @@ def _html_negro(tabla):
         for c in reversed(celdas):
             ancho = int(re.search(r'colspan="(\d+)"', c).group(1)) if 'colspan' in c else 1
             posicion -= ancho
-            nuevas.append(f'<th{_spans(c)} style="{celda}; font-weight:700{vertical if posicion in columnas else ""}">'
+            color = f'; color:{AZUL_NUEVAS}' if ancho == 1 and posicion in azules else ''
+            nuevas.append(f'<th{_spans(c)} style="{celda}; font-weight:700{vertical if posicion in columnas else ""}{color}">'
                           + re.sub(r'^<th[^>]*>', '', c))
         return '<tr>' + ''.join(reversed(nuevas)) + '</tr>'
 
@@ -139,7 +144,10 @@ def _html_negro(tabla):
         arriba = horizontal if i in filas else ''
         fila = re.sub(r'<th[^>]*>', lambda m: f'<th{_spans(m.group(0))} style="{celda}; font-weight:700{arriba}">', fila)
         contador = iter(range(len(df.columns)))
-        return re.sub(r'<td[^>]*>', lambda m: f'<td style="{celda}{arriba}{vertical if next(contador) in columnas else ""}">', fila)
+
+        def estilo(j):
+            return f'{celda}{arriba}{vertical if j in columnas else ""}' + (f'; color:{AZUL_NUEVAS}' if j in azules else '')
+        return re.sub(r'<td[^>]*>', lambda m: f'<td style="{estilo(next(contador))}">', fila)
 
     html = df.to_html(border=0, na_rep='—')
     html = re.sub(r'<table[^>]*>', f'<table style="border-collapse:collapse; margin:4px 0 10px; color:{TEXTO_DESTACADO}">', html)
@@ -152,9 +160,30 @@ def _html_negro(tabla):
     return html
 
 
+def con_columnas_nuevas(df, columnas):
+    """Marca qué columnas de una tabla son nuevas, para que mostrar_destacado() las pinte en azul.
+
+    Para qué: en las filas de ejemplo de una tabla que guarda el notebook, ver de un vistazo qué columnas ha
+    añadido el notebook (azul) y cuáles venían de antes (negro).
+
+    Parámetros:
+        df: la tabla (DataFrame). columnas: nombres de las columnas nuevas.
+
+    Devuelve:
+        Una copia de la tabla con la marca puesta (no cambia los datos).
+
+    Ejemplo:
+        mostrar_destacado('senales.csv', ..., con_columnas_nuevas(ejemplo, ['ruta', 'n_muestras']))
+    """
+    df = df.copy()
+    df.attrs['columnas_nuevas'] = list(columnas)
+    return df
+
+
 def mostrar_destacado(titulo, *contenidos):
     """Muestra el resultado más importante de un notebook dentro de un recuadro dorado.
     contenidos: tablas (DataFrame o tabla con estilo) o textos, en el orden en que se muestran.
+    Las columnas marcadas con con_columnas_nuevas() salen en azul.
     Todo va en negro sobre fondo claro, con el estilo en cada elemento, para que se lea también con el tema oscuro.
 
     Parámetros:

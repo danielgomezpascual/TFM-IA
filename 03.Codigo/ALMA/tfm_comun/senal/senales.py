@@ -3,7 +3,7 @@ Cómo se guarda y se carga la señal preprocesada: un fichero .npy por tramo, en
 
 Motivo para cambiar: que cambie el formato o la organización de los ficheros de señal.
 
-    RUTA_SENALES/<split>/<clase>/<id_tramo>.npy      matriz (22 canales x muestras), float16, en µV
+    RUTA_SENALES_TUSZ/<split>/<clase>/<id_tramo>.npy      matriz (22 canales x muestras), float16, en µV
 
 float16 ocupa la mitad que float32. En µV y ya filtrada, la señal cabe de sobra (hasta ±65.504)
 y el error de redondeo es de milésimas de µV (señal pequeña) a décimas (picos grandes), muy por
@@ -39,7 +39,7 @@ def id_tramo(fichero, clase, inicio_s):
 
 
 def ruta_relativa(split, clase, identificador):
-    """Dónde se guarda el .npy de un tramo, relativo a RUTA_SENALES: '<split>/<clase>/<identificador>.npy'.
+    """Dónde se guarda el .npy de un tramo, relativo a RUTA_SENALES_TUSZ: '<split>/<clase>/<identificador>.npy'.
 
     Usa '/' para que la misma ruta valga en Windows y en Linux (pathlib la entiende en los dos).
     Ejemplo: ruta_relativa('train', 'ictal', 'aaaaacrb_s001_t001_ictal_000097397') ->

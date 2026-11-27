@@ -4,8 +4,8 @@ Almacén de características: guardar en disco las de cada paquete y reutilizarl
 Motivo para cambiar: que cambie dónde o cómo se guardan las características.
 Qué se mide está en caracteristicas.py; aquí solo se guarda y se lee.
 
-    RUTA_CARACTERISTICAS/<conjunto>/<split>.npy        (ventanas x características), float32 (o float16 si llegan así)
-    RUTA_CARACTERISTICAS/<conjunto>/<split>_ids.csv    id_ventana de cada fila, en el mismo orden
+    RUTA_CARACTERISTICAS_TUSZ/<conjunto>/<split>.npy        (ventanas x características), float32 (o float16 si llegan así)
+    RUTA_CARACTERISTICAS_TUSZ/<conjunto>/<split>_ids.csv    id_ventana de cada fila, en el mismo orden
 
 Calcularlas lleva unos minutos (hay que leer todo el paquete); guardarlas hace que la segunda vez tarde segundos.
 Si el paquete de F03.01 cambia (otras ventanas), los id_ventana ya no coinciden y se vuelven a calcular.
@@ -14,12 +14,12 @@ Si el paquete de F03.01 cambia (otras ventanas), los id_ventana ya no coinciden 
 import numpy as np
 import pandas as pd
 
-from tfm_comun.entorno.rutas import RUTA_CARACTERISTICAS
+from tfm_comun.entorno.rutas import RUTA_CARACTERISTICAS_TUSZ
 
 
 def rutas_caracteristicas(conjunto, split):
     """(ruta del .npy, ruta del .csv de ids) de las características de un conjunto y una partición."""
-    carpeta = RUTA_CARACTERISTICAS / conjunto
+    carpeta = RUTA_CARACTERISTICAS_TUSZ / conjunto
     return carpeta / f'{split}.npy', carpeta / f'{split}_ids.csv'
 
 

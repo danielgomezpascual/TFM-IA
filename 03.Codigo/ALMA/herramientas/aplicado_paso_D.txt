@@ -1,0 +1,100 @@
+Paso D: Módulos de TUSZ a tfm_comun/dataset/tusz/ y leer_edf_tusz() -> leer_edf()
+Modo: APLICANDO
+ALMA: D:\Dani\TFM IA\03.Codigo\ALMA
+
+=== Código ===
+
+fase_01\tusz\01_inventario_tusz.ipynb  (1 cambios)
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+
+fase_01\tusz\02_eda_tusz.ipynb  (1 cambios)
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+
+fase_01\tusz\03v_visualizacion_crisis.ipynb  (12 cambios)
+   - "  - `dataset/edf.py`, `dataset/anotaciones.py`, `senal/montaje.py`: leer el EDF, leer las crisis y construir 
+   - "from tfm_comun.entorno.rutas import RUTA_EDF, RUTA_OUTPUTS_FASE_01_TUSZ, carpeta_resultados, buscar_edf\n",
+   - "from tfm_comun.dataset.canales import (REFERENCIAS, MONTAJES_TUSZ, REGIONES, DESCRIPCION_TIPO,\n",
+   - "                               referencia_canal, region_electrodo, lado_electrodo, descripcion_canal)\n",
+   + "  - `dataset/tusz/edf.py`, `dataset/tusz/anotaciones.py`, `senal/montaje.py`: leer el EDF, leer las crisis y 
+   + "from tfm_comun.entorno.rutas import RUTA_EDF, RUTA_OUTPUTS_FASE_01_TUSZ, carpeta_resultados\n",
+   + "from tfm_comun.dataset.tusz.ficheros import buscar_edf\n",
+   + "from tfm_comun.dataset.tusz.canales import REFERENCIAS, MONTAJES_TUSZ, referencia_canal\n",
+   ... y 9 líneas más
+
+fase_02\tusz\01_seleccion_crisis.ipynb  (1 cambios)
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+
+fase_02\tusz\02_preprocesado.ipynb  (6 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ, RUTA_SENALES_TUSZ, indice_edf\n",
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   - "from tfm_comun.dataset.edf import leer_edf_tusz\n",
+   - "source": "# Lectura y preprocesado del fichero completo (la misma función que en la sección 5)\nraw_ejemplo =
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_02_TUSZ, RUTA_SENALES_TUSZ\n",
+   + "from tfm_comun.dataset.tusz.ficheros import indice_edf\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.edf import leer_edf\n",
+   ... y 31 líneas más
+
+fase_02\tusz\03_ventanas.ipynb  (1 cambios)
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+
+fase_02\tusz\04_particiones_y_balanceo.ipynb  (1 cambios)
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+
+fase_02\tusz\05_auditoria_atajos.ipynb  (1 cambios)
+   - "from tfm_comun.dataset.particiones import SPLITS\n",
+   + "from tfm_comun.dataset.tusz.particiones import SPLITS\n",
+
+fase_03\tusz\07_preentreno.ipynb  (1 cambios)
+   - "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ, carpeta_resultados,
+   + "from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ, carpeta_resultados\
+   + "from tfm_comun.dataset.tusz.ficheros import indice_edf\n",
+
+herramientas\visor_eeg.ipynb  (2 cambios)
+   - "- **Zona sombreada**: crisis según el `.csv_bi`; el color y el texto son su **tipo dominante** (`crisis_del_f
+   - "Primero se comprueba que están las librerías (y se instalan solas si falta alguna). El visor está en `tfm_com
+   + "- **Zona sombreada**: crisis según el `.csv_bi`; el color y el texto son su **tipo dominante** (`crisis_del_f
+   + "Primero se comprueba que están las librerías (y se instalan solas si falta alguna). El visor está en `tfm_com
+
+tfm_comun\prediccion\vistas.py  (1 cambios)
+   - from tfm_comun.dataset.particiones import SPLITS
+   + from tfm_comun.dataset.tusz.particiones import SPLITS
+
+tfm_comun\red\autosupervisado\corpus_construccion.py  (4 cambios)
+   - from tfm_comun.dataset.edf import leer_edf_tusz
+   - plan: de plan_corpus().  edf_de: {fichero: ruta del EDF} (entorno/rutas.py: indice_edf()).
+   - raw = leer_edf_tusz(edf_de[f.file], fin_s=float(f.segundos))
+   + from tfm_comun.dataset.tusz.edf import leer_edf
+   + plan: de plan_corpus().  edf_de: {fichero: ruta del EDF} (dataset/tusz/ficheros.py: indice_edf()).
+   + raw = leer_edf(edf_de[f.file], fin_s=float(f.segundos))
+
+tfm_comun\senal\aumento_electrodos.py  (1 cambios)
+   - raw: Raw REFERENCIAL (de leer_edf_tusz, sin montaje TCP). Los tramos, en segundos de raw.times.
+   + raw: Raw REFERENCIAL (de leer_edf, sin montaje TCP). Los tramos, en segundos de raw.times.
+
+tfm_comun\senal\fuentes.py  (1 cambios)
+   - raw: Raw REFERENCIAL de TUSZ (el de leer_edf_tusz, sin montaje TCP: aquí hace falta un
+   + raw: Raw REFERENCIAL de TUSZ (el de leer_edf, sin montaje TCP: aquí hace falta un
+
+tfm_comun\senal\preprocesado.py  (2 cambios)
+   - raw: mne.io.Raw referencial de TUSZ, leído con leer_edf_tusz() (dataset/edf.py).
+   + raw: mne.io.Raw referencial de TUSZ, leído con leer_edf() (dataset/tusz/edf.py).
+
+tfm_comun\visual\visor_eeg.py  (11 cambios)
+   - Cada pieza viene de su módulo: la lista de pacientes de dataset/catalogo.py, la lectura de dataset/edf.py
+   - y dataset/anotaciones.py, el montaje de senal/montaje.py, el filtro de senal/filtrado.py y el dibujo de
+   - from tfm_comun.dataset.anotaciones import crisis_del_fichero
+   - from tfm_comun.dataset.catalogo import ficheros_paciente, leer_inventario, resumen_pacientes
+   + Cada pieza viene de su módulo: la lista de pacientes de dataset/tusz/catalogo.py, la lectura de dataset/tusz/e
+   + y dataset/tusz/anotaciones.py, el montaje de senal/montaje.py, el filtro de senal/filtrado.py y el dibujo de
+   + from tfm_comun.dataset.tusz.anotaciones import crisis_del_fichero
+   + from tfm_comun.dataset.tusz.catalogo import ficheros_paciente, leer_inventario, resumen_pacientes
+   ... y 6 líneas más
+
+Código: 47 cambios en 16 ficheros.
+

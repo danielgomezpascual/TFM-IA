@@ -55,7 +55,7 @@ def preprocesar_raw(raw):
         Es la función que usa fase_02/02_preprocesado para cada fichero.
 
     Parámetros:
-        raw: mne.io.Raw referencial de TUSZ, leído con leer_edf_tusz() (dataset/edf.py).
+        raw: mne.io.Raw referencial de TUSZ, leído con leer_edf() (dataset/tusz/edf.py).
 
     Devuelve:
         (senal, canales_validos): matriz (22 x muestras a 256 Hz) en µV y 22 booleanos.

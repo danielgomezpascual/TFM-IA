@@ -1,4 +1,0 @@
-split,interictal,preictal (modelo general),preictal (modelo de grupo),ictal,interictal por preictal (general)
-train,291254,15980,15744,56320,18.2
-dev,279091,8041,8199,12535,34.7
-eval,53464,5386,5374,11368,9.9

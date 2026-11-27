@@ -20,7 +20,7 @@ def caracteristicas_de_inicios(tabla, rutas_senales, fs, tamano, progreso=None, 
     """Lo que se mide de cada ventana de la tabla (por defecto, las 110 características), leyéndola de la señal de F02.02.
 
     Parámetros:
-        tabla: de inicios_necesarios() (columnas ruta e inicio).  rutas_senales: carpeta de la señal (RUTA_SENALES).
+        tabla: de inicios_necesarios() (columnas ruta e inicio).  rutas_senales: carpeta de la señal (RUTA_SENALES_TUSZ).
         fs: muestras por segundo.  tamano: muestras por ventana.  progreso: función tipo tqdm (opcional).
         calcular: función (ventanas, fs) -> (ventanas, números). Por defecto calcular_caracteristicas (F03.02/F03.03);
             la red de F03.04 pasa red/entradas/espectro_relativo.py (el espectro entero, no 5 bandas).
