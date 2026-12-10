@@ -3,6 +3,13 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
+        <entry key="\outputs\comparativa\01_comparativa\comparativa_tusz_chbmit.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\outputs\fase_01\01_inventario\crisis.csv">
           <value>
             <Attribute>
@@ -81,6 +88,13 @@
           </value>
         </entry>
         <entry key="\outputs\fase_02\comun\05_lanzador\resumen_ejecuciones.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\outputs\fase_02\tusz\04_auditoria\medidas_tusz.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />

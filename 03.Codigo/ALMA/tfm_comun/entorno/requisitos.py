@@ -162,6 +162,86 @@ REQUISITOS_FASE_02_LANZADOR = {
 }
 
 
+# F02.06 (listo para la red, de cada corpus): solo tablas, pesos y AUROC; no lee la señal
+REQUISITOS_FASE_02_LISTO_RED = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'sklearn': ('scikit-learn', 'AUROC con pesos: si el paciente o el relleno delatan la clase', True),
+}
+
+
+# F03.01 (cargar los clips, común): tablas, tensores y comprobaciones; la GPU si la hay
+REQUISITOS_FASE_03_CLIPS = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'tqdm': ('tqdm', 'barra de progreso al leer los clips', True),
+    'torch': ('torch', 'tensores y lotes para la red (PyTorch), en la GPU si la hay', True),
+}
+
+
+# F03.02.CHB (línea base por niño en 🧒 CHB-MIT): medidas de los clips, XGBoost por ronda y figuras. Sin PyTorch
+REQUISITOS_FASE_03_LINEA_BASE_CHBMIT = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'xgboost': ('xgboost', 'XGBoost: árboles de decisión encadenados (un modelo por ronda)', True),
+    'tqdm': ('tqdm', 'barra de progreso al medir los clips y entrenar las rondas', True),
+}
+
+# F03.02.TUSZ (línea base de la detección en 🏥 TUSZ): medidas de los clips, un XGBoost general y figuras. Sin PyTorch
+REQUISITOS_FASE_03_LINEA_BASE_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'xgboost': ('xgboost', 'XGBoost: árboles de decisión encadenados (un modelo general para todos los pacientes)', True),
+    'tqdm': ('tqdm', 'barra de progreso al medir los clips y entrenar los modelos', True),
+}
+
+# F03.03.TUSZ (red general de detección en 🏥 TUSZ): PyTorch para la red; scikit-learn para la AUC de validación;
+# xgboost porque se reutiliza deteccion/ (lo importa la línea base de F03.02.TUSZ)
+REQUISITOS_FASE_03_RED_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'torch': ('torch', 'la red neuronal (PyTorch), en la GPU si la hay', True),
+    'sklearn': ('scikit-learn', 'AUC de validación para saber cuándo parar', True),
+    'xgboost': ('xgboost', 'lo importa deteccion/ (las notas de la línea base de F03.02.TUSZ)', True),
+    'tqdm': ('tqdm', 'barra de progreso al entrenar y al poner nota', True),
+}
+
+# F03.04.CHB (red general por niño en 🧒 CHB-MIT): PyTorch para la red; scikit-learn para la AUC de validación;
+# xgboost porque se reutilizan las columnas de notas de la línea base (linea_base/)
+# F03.06.TUSZ (examen en continuo): lo de la red general + leer los EDF enteros y preprocesarlos como F02.02
+REQUISITOS_FASE_03_CONTINUO_TUSZ = {
+    **REQUISITOS_FASE_03_RED_TUSZ,
+    'mne': ('mne', 'leer los EDF enteros de 🏥 TUSZ', True),
+    'scipy': ('scipy', 'remuestrear y filtrar la señal (como F02.02)', True),
+}
+
+# F03.07.TUSZ (alarmas): solo tablas, cuentas y figuras (no entrena ni lee clips)
+REQUISITOS_FASE_03_ALARMAS_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'xgboost': ('xgboost', 'lo importa deteccion/', True),
+}
+
+
+REQUISITOS_FASE_03_RED_CHBMIT = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'torch': ('torch', 'la red neuronal (PyTorch), en la GPU si la hay', True),
+    'sklearn': ('scikit-learn', 'AUC de validación para saber cuándo parar', True),
+    'xgboost': ('xgboost', 'lo importa linea_base/ (columnas de las notas de F03.02.CHB)', True),
+    'tqdm': ('tqdm', 'barra de progreso al entrenar las redes', True),
+}
+
+
+# F03.06 (preentreno sin etiquetas de la DCRNN, común): PyTorch y tablas
+REQUISITOS_FASE_03_PREENTRENO = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'torch': ('torch', 'la red de grafos y su preentreno (PyTorch), en la GPU si la hay', True),
+    'tqdm': ('tqdm', 'barra de progreso al leer los clips y entrenar', True),
+}
+
+
 def comprobar_requisitos(requisitos, instalar_faltan=True):
     """Comprueba que están instaladas las librerías del notebook, instala las que falten y lo enseña en una tabla.
 
@@ -210,6 +290,37 @@ def comprobar_requisitos(requisitos, instalar_faltan=True):
     return disponibles
 
 
+# F03.14.TUSZ (datos de la rama de las ausencias): leer los EDF enteros de los pacientes con ausencias y limpiarlos como
+# F02.02, cortar clips cortos y la auditoría corta de atajos (AUROC). Sin PyTorch ni XGBoost
+REQUISITOS_FASE_03_AUSENCIAS_DATOS_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices y la FFT de cada segundo', True),
+    **_BASICAS,
+    'mne': ('mne', 'leer los EDF enteros de los pacientes con ausencias', True),
+    'scipy': ('scipy', 'remuestrear y filtrar la señal (como F02.02)', True),
+    'sklearn': ('scikit-learn', 'AUROC de la auditoría de atajos', True),
+    'tqdm': ('tqdm', 'barra de progreso al leer los EDF y cortar los clips', True),
+}
+
+# F03.15.TUSZ (línea base de la rama de las ausencias): medidas de los clips, un XGBoost por pliegue y figuras. Sin PyTorch
+REQUISITOS_FASE_03_AUSENCIAS_LINEA_BASE_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'xgboost': ('xgboost', 'XGBoost: un modelo por pliegue (dejando fuera un paciente con ausencias)', True),
+    'sklearn': ('scikit-learn', 'lo necesita XGBoost para funcionar como modelo de scikit-learn', True),
+    'tqdm': ('tqdm', 'barra de progreso al medir los clips y entrenar los pliegues', True),
+}
+
+# F03.16.TUSZ (examen en continuo de las ausencias): los XGBoost de la rama por pliegues y el detector general oficial
+# por pliegues (la DCRNN con casi crisis se entrena con PyTorch, en la GPU si la hay)
+REQUISITOS_FASE_03_AUSENCIAS_CONTINUO_TUSZ = {
+    **REQUISITOS_FASE_03_RED_TUSZ,
+    'xgboost': ('xgboost', 'los XGBoost de las dos ramas (ausencias y general), uno por pliegue', True),
+}
+
+# F03.17.TUSZ (red de la rama de las ausencias): la DCRNN de F03.05.TUSZ sobre los clips de 4 s (PyTorch, GPU si la hay)
+REQUISITOS_FASE_03_AUSENCIAS_RED_TUSZ = dict(REQUISITOS_FASE_03_AUSENCIAS_CONTINUO_TUSZ)
+
+
 # ---- 🧒 CHB-MIT ----
 # F01.01.CHB (inventario): tablas, figura de la línea de tiempo y cabeceras de los EDF con MNE
 REQUISITOS_FASE_01_INVENTARIO_CHBMIT = {
@@ -227,4 +338,37 @@ REQUISITOS_FASE_01_VISUALIZACION_CHBMIT = {
     **_BASICAS,
     'scipy': ('scipy', 'espectros (Welch) y espectrogramas', True),
     'mne': ('mne', 'leer los EDF y filtrar la señal', True),
+}
+
+
+# F04.04.TUSZ (frecuencias altas en la clasificación): volver a leer del EDF el clip de cada crisis con un filtro
+# ancho, medir 40-100 Hz y repetir el XGBoost de F04.02. Sin PyTorch (la red no se entrena: se reutilizan sus notas)
+REQUISITOS_FASE_04_FRECUENCIAS_ALTAS = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'mne': ('mne', 'leer el EDF de cada crisis', True),
+    'scipy': ('scipy', 'remuestrear y filtrar la señal con el filtro ancho', True),
+    'sklearn': ('scikit-learn', 'F1, AUC y matriz de confusión', True),
+    'xgboost': ('xgboost', 'XGBoost: el mismo modelo de F04.02.TUSZ, con y sin las medidas nuevas', True),
+    'tqdm': ('tqdm', 'barra de progreso al leer los clips y entrenar los pliegues', True),
+}
+
+
+# F04.07.TUSZ (clasificar desde el detector) y F04.08.TUSZ (examen final de la clasificación en 🟢 eval): la red y
+# XGBoost de la clasificación, y las alarmas del detector de la Fase 3 (sin leer EDF: los clips en continuo ya están)
+REQUISITOS_FASE_04_DESDE_DETECTOR_TUSZ = {
+    'numpy': ('numpy', 'cálculo con matrices', True),
+    **_BASICAS,
+    'torch': ('torch', 'la red de clasificación (PyTorch), en la GPU si la hay', True),
+    'sklearn': ('scikit-learn', 'F1, AUC y matriz de confusión', True),
+    'xgboost': ('xgboost', 'XGBoost: el de F04.05.TUSZ, vuelto a entrenar igual en cada pliegue', True),
+    'tqdm': ('tqdm', 'barra de progreso al entrenar los pliegues y al leer clips', True),
+}
+REQUISITOS_FASE_04_EXAMEN_FINAL_TUSZ = REQUISITOS_FASE_04_DESDE_DETECTOR_TUSZ
+
+# F04.08.TUSZ (clips realistas): lo de F04.07 y además leer los EDF de cada crisis y preprocesarlos como F02.02
+REQUISITOS_FASE_04_CLIPS_REALISTAS_TUSZ = {
+    **REQUISITOS_FASE_04_DESDE_DETECTOR_TUSZ,
+    'mne': ('mne', 'leer el EDF de cada crisis', True),
+    'scipy': ('scipy', 'remuestrear y filtrar la señal (como F02.02)', True),
 }

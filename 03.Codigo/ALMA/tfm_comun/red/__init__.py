@@ -12,4 +12,7 @@ Carpetas (cada fichero con una sola responsabilidad):
     experimentos/    huella y registro de experimentos (terminados y parciales).
     autosupervisado/ F03.07: corpus sin etiquetas y preentrenamiento.
     redes/           cada red y cada pieza de red en su fichero.
+    clips/           F03.01: del reparto final de F02.06 a los lotes de la red (común a los dos corpus).
+    por_nino/        F03.04-F03.05.CHB y F03.07.CHB: redes de 🧒 CHB-MIT (general, ajustada, desde cero, DCRNN) y sus notas.
+    preentreno_clips/ F03.06: preentreno sin etiquetas de la DCRNN con clips de 🏥 TUSZ 🔵 train.
 """
