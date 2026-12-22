@@ -4,7 +4,7 @@ esa misma red ajustada a cada niño.
 
 Motivo para cambiar: que cambie cómo se entrenan, se guardan o se puntúan las redes de 🧒 CHB-MIT.
 
-Imagen: fase_03/chbmit/img/una_red_por_nino.png
+Imagen: fase_03_prediccion/chbmit/img/una_red_por_nino.png
 
     reparto_final_chbmit.csv (F02.06.CHB)
         ──► datos.py: el estudio de todos los niños, cada clip una vez, con pesos (cada niño igual) y validación

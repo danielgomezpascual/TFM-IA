@@ -1,5 +1,5 @@
 """
-El detector general OFICIAL (mezcla DCRNN + XGBoost reentrenados con casi crisis, F03.10.TUSZ) en los pliegues de
+El detector general OFICIAL (mezcla DCRNN + XGBoost reentrenados con casi crisis, F04.10.TUSZ) en los pliegues de
 F02.03.TUSZ: los casi crisis que puede usar cada pliegue y cuánto pesan.
 
 Motivo para cambiar: que cambie cómo se adapta la receta de los casi crisis a un pliegue.
@@ -10,7 +10,7 @@ cada pliegue de F02.03.TUSZ (aprende con los otros 4 pliegues de 🔵 train + �
 
     - Los casi crisis de los pacientes del propio pliegue no entran (eso ya lo hace deteccion/conjuntos.py: las filas
       nuevas llevan el pliegue de su paciente, y el pliegue k no entrena en el examen 'pliegue_k').
-    - La receta de F03.10.TUSZ dice qué PARTE del peso se llevan los casi crisis (p. ej. el 10 %). En cada pliegue esa
+    - La receta de F04.10.TUSZ dice qué PARTE del peso se llevan los casi crisis (p. ej. el 10 %). En cada pliegue esa
       parte se calcula con SU entrenamiento: "los ejercicios trampa valen el 10 % del examen", sea cual sea el examen.
 """
 

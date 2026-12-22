@@ -3,7 +3,7 @@ Minirrondas: notas DENTRO del estudio de cada ronda, para elegir la forma de ala
 
 Motivo para cambiar: que cambie cómo se parte el estudio o cómo se entrena en cada minirronda.
 
-Imagen: fase_03/chbmit/img/minirrondas_eleccion.png
+Imagen: fase_03_prediccion/chbmit/img/minirrondas_eleccion.png
 
 En sencillo: el estudio de una ronda tiene varias crisis (cada una con su ⏳ y sus piezas de 💤: su "pliegue").
 Como en un examen de prueba, se deja fuera una crisis del estudio, se entrena un XGBoost con las demás y se pone nota

@@ -7,7 +7,7 @@ pista separa ⚡ ictal de 💤 interictal, la red podría acertar mirándola a e
 
 Todo trabaja con tablas (no se lee la señal): tarda segundos.
 
-Imagen: fase_02/tusz/img/que_es_un_atajo.png
+Imagen: fase_02_preparacion/tusz/img/que_es_un_atajo.png
 """
 
 import numpy as np

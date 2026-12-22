@@ -65,7 +65,7 @@ def metadatos_de_ventanas(conjunto, senales, edfs, fs=FS_OBJETIVO):
         conjunto: tabla de 04_particiones_y_balanceo/conjuntos/<modelo>.csv.
         senales: tabla de 02_preprocesado/senales.csv, leída con dtype={'mascara_canales': str} (si no, pandas
             la lee como un número de 22 cifras y pierde los ceros).
-        edfs: tabla de fase_01/01_inventario/edfs.csv.
+        edfs: tabla de fase_01_exploracion/01_inventario/edfs.csv.
         fs: frecuencia de la señal guardada (256 Hz), para pasar muestras a segundos.
 
     Devuelve:

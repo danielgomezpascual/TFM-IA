@@ -1,5 +1,5 @@
 """
-Qué clips de 🏥 TUSZ se usan en el preentreno y qué pacientes validan (F03.06).
+Qué clips de 🏥 TUSZ se usan en el preentreno y qué pacientes validan (F02.08).
 
 Motivo para cambiar: que cambie cómo se eligen los clips o la validación.
 

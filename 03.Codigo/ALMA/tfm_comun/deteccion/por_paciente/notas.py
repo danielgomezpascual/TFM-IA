@@ -8,7 +8,7 @@ Por qué caché: afinar son decenas de entrenamientos pequeños por receta. Se g
 (parciales/<receta>/<modo>/<paciente>.npz, con su huella). Si se para el notebook, al volver a lanzarlo se sigue
 donde se quedó; si cambia algo (parámetros, datos, planes), la huella no coincide y se vuelve a calcular.
 
-Versión que no se puede afinar (añadido el 2026-12-06, al abrir 🟢 eval en F03.12.TUSZ): si en las sesiones con las que
+Versión que no se puede afinar (añadido el 2026-12-06, al abrir 🟢 eval en F04.12.TUSZ): si en las sesiones con las que
 aprende una versión no hay clips de las DOS clases (p. ej. solo crisis, sin EEG normal a más de MARGEN_CRISIS_S), no se
 puede afinar nada. Entonces esas sesiones usan el detector GENERAL, como haría la app ("aún no hay con qué aprender").
 Es una regla técnica fijada SIN mirar resultados (en 🟡 dev no ocurrió nunca: sus notas no cambian) y se apunta en
@@ -38,12 +38,12 @@ class Contexto:
     """Todo lo que hace falta para poner las notas de una receta (se monta una vez en el notebook, §3-§4)."""
     clips: pd.DataFrame                  # continuo de 🟡 dev (pacientes aptos), ordenado, con distancia_crisis_s
     crisis: pd.DataFrame
-    ruta_continuo: object                # carpeta clips/ de F03.06.TUSZ
+    ruta_continuo: object                # carpeta clips/ de F04.06.TUSZ
     dispositivo: object
     redes_generales: list                # DCRNN general (una por semilla)
     semillas: tuple
     globales: tuple                      # (media, desviacion) de la DCRNN general
-    nota_dcrnn: np.ndarray               # notas generales (F03.10.TUSZ), en el orden de clips
+    nota_dcrnn: np.ndarray               # notas generales (F04.10.TUSZ), en el orden de clips
     nota_xgb: np.ndarray
     nota_mezcla: np.ndarray
     carpeta_cache: object

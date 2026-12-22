@@ -1,9 +1,9 @@
-"""Volver a leer del EDF el clip de una crisis con un filtro ANCHO (0,5-100 Hz), que deja pasar el músculo (F04.04.TUSZ).
+"""Volver a leer del EDF el clip de una crisis con un filtro ANCHO (0,5-100 Hz), que deja pasar el músculo (F05.04.TUSZ).
 
 Motivo para cambiar: que cambie cómo se lee o se filtra el clip ancho.
 
 Por qué hace falta: la señal guardada en F02.02.TUSZ está filtrada a 0,5-40 Hz y lo que había por encima ya no existe.
-Para ver las frecuencias altas hay que volver al EDF. Solo se lee el clip de 12 s de cada crisis (el mismo de F04.01),
+Para ver las frecuencias altas hay que volver al EDF. Solo se lee el clip de 12 s de cada crisis (el mismo de F05.01),
 con 10 s antes para que el filtro arranque "caliente".
 
 La cadena es la de F02.02 (senal/preprocesado.py) con otro filtro:
@@ -57,7 +57,7 @@ def leer_clip_ancho(ruta_edf, inicio_s, clip_s, segundos_validos):
 
     Parámetros:
         ruta_edf: el EDF de la crisis. inicio_s: segundo del EDF en el que empieza el clip (inicio_en_edf()).
-        clip_s: duración del clip (12). segundos_validos: segundos reales del clip (F04.01; menos de 12 si la crisis es corta).
+        clip_s: duración del clip (12). segundos_validos: segundos reales del clip (F05.01; menos de 12 si la crisis es corta).
 
     Devuelve:
         (clip, ficha):

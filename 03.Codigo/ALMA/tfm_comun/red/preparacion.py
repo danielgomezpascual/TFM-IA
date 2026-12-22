@@ -1,5 +1,5 @@
 """
-Preparación de los datos de la red: de los paquetes de F03.01 a las secuencias listas para entrenar.
+Preparación de los datos de la red: de los paquetes de F02.07 a las secuencias listas para entrenar.
 
 Motivo para cambiar: que cambie qué filas entran en la red o cómo se monta su entrada.
 
@@ -59,7 +59,7 @@ def preparar_datos_red(conjunto, config_01, config_03, dispositivo, modo_prueba=
     """Todo lo que necesita la red para entrenar y medirse, en un solo objeto.
 
     Parámetros:
-        conjunto: 'general', 'grupo_ausencia'...  config_01, config_03: los configuracion.json de F03.01 y F03.03.
+        conjunto: 'general', 'grupo_ausencia'...  config_01, config_03: los configuracion.json de F02.07 y F03.03.
         dispositivo: torch.device.  modo_prueba: True = un 10 % de las filas (las mismas que F03.04 en modo prueba).
         progreso: función tipo tqdm para la lectura de la señal (solo la primera vez).
         entrada: qué ve la red de cada ventana (ENTRADAS): 'espectro_relativo' (por defecto), 'log_fft_segundo' o 'bandas_segundo'.
@@ -138,7 +138,7 @@ def preparar_datos_red(conjunto, config_01, config_03, dispositivo, modo_prueba=
     mismas_filas_que_f0303 = k_max == ventanas_por_contexto(max(config_03['contextos_s']), ventana_s)   # con más contexto, hay menos filas
     if not modo_prueba and mismas_filas_que_f0303 and len(filas) != config_ref.get('ventanas_estudiadas', len(filas)):
         warnings.warn(f"🔴 {decision['origen']} estudió {config_ref['ventanas_estudiadas']} ventanas y aquí hay {len(filas)}: "
-                      '¿se volvió a ejecutar F03.01 después?')
+                      '¿se volvió a ejecutar F02.07 después?')
 
     # 5. Las secuencias
     datos = SecuenciasEspectro(valores, indices, y, grupo, medianas, escalas, n_canales, dispositivo)

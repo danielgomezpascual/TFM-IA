@@ -1,15 +1,15 @@
 """
-Cómo se recuperan las redes elegidas en 🏥 TUSZ (la GRU de F03.04.TUSZ y la DCRNN de F03.05.TUSZ): su carpeta, sus notas
-guardadas, su normalización y sus ajustes. Es lo que hacía F03.06.TUSZ dentro del notebook; aquí, una sola vez.
+Cómo se recuperan las redes elegidas en 🏥 TUSZ (la GRU de F04.04.TUSZ y la DCRNN de F04.05.TUSZ): su carpeta, sus notas
+guardadas, su normalización y sus ajustes. Es lo que hacía F04.06.TUSZ dentro del notebook; aquí, una sola vez.
 
-Motivo para cambiar: que cambie dónde se guardan las redes de F03.03-F03.05.TUSZ o cómo se identifican (huella).
+Motivo para cambiar: que cambie dónde se guardan las redes de F04.03-F04.05.TUSZ o cómo se identifican (huella).
 """
 
 from tfm_comun.red.general.parametros import ARQUITECTURA, ARQUITECTURA_DCRNN, PELDANOS_DCRNN, PELDANOS_GRU
 
 
 def receta_gru(peldano, ruta_f0303, ruta_f0304, corpus='tusz'):
-    """Todo lo que pide redes_de_examen() para la GRU de un peldaño de F03.04.TUSZ (p0_base es la de F03.03.TUSZ)."""
+    """Todo lo que pide redes_de_examen() para la GRU de un peldaño de F04.04.TUSZ (p0_base es la de F04.03.TUSZ)."""
     r = PELDANOS_GRU[peldano]
     base = peldano == 'p0_base'
     return {'arquitectura': ARQUITECTURA,
@@ -21,7 +21,7 @@ def receta_gru(peldano, ruta_f0303, ruta_f0304, corpus='tusz'):
 
 
 def receta_dcrnn(peldano, ruta_f0305, corpus='tusz'):
-    """Lo mismo para la DCRNN de un peldaño de F03.05.TUSZ (con la huella del preentreno, si empezó preentrenada)."""
+    """Lo mismo para la DCRNN de un peldaño de F04.05.TUSZ (con la huella del preentreno, si empezó preentrenada)."""
     r = PELDANOS_DCRNN[peldano]
     etiqueta = None
     if r['preentreno'] is not None:

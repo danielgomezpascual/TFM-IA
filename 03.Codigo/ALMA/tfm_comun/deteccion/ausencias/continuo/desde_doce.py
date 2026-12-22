@@ -4,7 +4,7 @@ Los clips de 4 s del detector de ausencias SIN volver a leer los EDF: se sacan d
 Motivo para cambiar: que cambie cómo se reconstruyen los clips de 4 s a partir de los de 12 s.
 
 En sencillo: la log-FFT se calcula SEGUNDO A SEGUNDO (adaptador/log_fft.py: una FFT por cada segundo, sin mirar los
-vecinos). Los clips de 12 s del continuo (F03.06 y F03.09.TUSZ) son 12 segundos seguidos de esa log-FFT, uno detrás de
+vecinos). Los clips de 12 s del continuo (F04.06 y F04.09.TUSZ) son 12 segundos seguidos de esa log-FFT, uno detrás de
 otro desde el segundo 10. Si se ponen todos en fila, sale la log-FFT de cada segundo del fichero; y un clip de 4 s que
 empieza en t son los segundos t, t+1, t+2 y t+3. Es como un libro en capítulos de 12 páginas: para leer de 4 en 4 no
 hace falta volver a imprimirlo.
@@ -15,7 +15,7 @@ Dos diferencias pequeñas:
     - Los clips de 12 s empiezan en el segundo 12 (los cortes van de 12 en 12 desde 0, y el de 0 cae en el arranque del
       filtro). Así que falta el primer clip de 4 s (el del segundo 10): se empieza en el 12. Son 2 s por fichero.
     - Un canal "sin señal" se decide con la energía del clip (12 s o 4 s). Solo afecta a canales casi planos.
-F03.18.TUSZ comprueba con los ficheros de F03.16.TUSZ que las notas salen iguales en los mismos clips.
+F04.18.TUSZ comprueba con los ficheros de F04.16.TUSZ que las notas salen iguales en los mismos clips.
 """
 
 import numpy as np

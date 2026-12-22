@@ -5,7 +5,7 @@ Imagen: fase_03/img/contexto_ventanas.png (la ventana actual, las anteriores y s
 
 Qué es el contexto
 ==================
-La ventana sigue siendo de 4 s (las ausencias y la Fase 4 la necesitan así). El contexto son los C segundos
+La ventana sigue siendo de 4 s (las ausencias y la Fase 5 la necesitan así). El contexto son los C segundos
 que ACABAN donde acaba la ventana, cortados en trozos de 4 s seguidos y sin solape:
 
     contexto de 16 s = la ventana actual + las 3 de 4 s justo antes (4 ventanas)

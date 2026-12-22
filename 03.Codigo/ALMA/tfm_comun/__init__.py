@@ -65,7 +65,7 @@ red/          PyTorch: cómo le llegan los datos a la red, las redes y su entren
     preparacion.py    -> de los paquetes a las secuencias listas para entrenar (una sola función para F03.05-F03.08).
     grafo.py          -> el grafo de correlación de un clip (F03.08).
     modelo.py         -> catálogo de redes y crear_red (elige la red por su 'tipo').
-    ventanas/         -> ventanas sueltas en bruto para PyTorch (F03.01): dataset_ventanas.py, preparar_lote.py, cargador.py.
+    ventanas/         -> ventanas sueltas en bruto para PyTorch (F02.07): dataset_ventanas.py, preparar_lote.py, cargador.py.
     entradas/         -> qué números recibe la red: rango_frecuencias.py, espectro_relativo.py, log_fft_segundos.py, bandas_segundos.py.
     aumentos/         -> aumento de datos: reflejo_hemisferios.py, enmascarado.py.
     lotes/            -> secuencias_espectro.py (SecuenciasEspectro) y orden_epoca.py (qué filas entran en cada época).

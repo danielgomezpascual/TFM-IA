@@ -1,5 +1,5 @@
 """
-Regla de seguridad del detector por paciente (p7, F03.11.TUSZ): cada paciente usa su detector propio SOLO si, en sus
+Regla de seguridad del detector por paciente (p7, F04.11.TUSZ): cada paciente usa su detector propio SOLO si, en sus
 sesiones de examen ANTERIORES, ha separado mejor sus crisis que el detector general.
 
 Motivo para cambiar: que cambie cómo se decide, sesión a sesión, entre el detector propio y el general.

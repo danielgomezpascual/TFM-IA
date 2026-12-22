@@ -3,7 +3,7 @@ Grupos de niños para las redes generales: qué niños examina cada red y con cu
 
 Motivo para cambiar: que cambie cómo se reparten los niños entre las redes generales.
 
-Imagen: fase_03/chbmit/img/una_red_por_nino.png
+Imagen: fase_03_prediccion/chbmit/img/una_red_por_nino.png
 
 En sencillo: la red que pone nota a un niño NO puede haber visto nunca a ese niño. Por eso los niños se reparten en
 grupos: la red de un grupo aprende con todos los niños de los OTROS grupos y solo examina a los de su grupo.

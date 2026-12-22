@@ -1,5 +1,5 @@
 """
-Clips para la red (F03.01): del reparto final de F02.06 a los lotes que entran en la red. Común a 🏥 TUSZ y 🧒 CHB-MIT.
+Clips para la red (F02.07): del reparto final de F02.06 a los lotes que entran en la red. Común a 🏥 TUSZ y 🧒 CHB-MIT.
 
 Motivo para cambiar: que cambie cómo se cargan los clips o cómo se monta un lote.
 
@@ -14,6 +14,8 @@ Módulos (uno por responsabilidad):
     espejo.py        -> el reflejo izquierda <-> derecha de los 16 canales comunes.
     normalizar.py    -> las cuatro formas de normalizar de F02.05, pero en PyTorch y lote a lote.
     en_memoria.py    -> ClipsEnMemoria: guarda los clips de un conjunto y sirve sus lotes (y el orden de cada época).
+                        Opcional (🏥 TUSZ): segunda entrada con lo normal del paciente y copias debilitadas
+                        (tfm_comun/fondo_paciente/, F02.05.TUSZ).
 
 Los clips están en disco SIN normalizar (F02.05): la normalización se elige aquí, al servir cada lote.
 """

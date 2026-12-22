@@ -11,7 +11,7 @@ En sencillo:
     Exactitud equilibrada  la media de las sensibilidades de las 4 clases (azar = 0,25).
     AUC de una clase  ¿pone más probabilidad de esa clase a sus crisis que a las demás? (0,5 = azar, 1 = perfecto).
                       No depende de qué clase "gana" en cada crisis: sirve aunque el modelo nunca la elija.
-Con 3 clases (CT dentro de GN, F04.05) todo funciona igual: las clases se leen de las columnas prob_<clase> de las notas.
+Con 3 clases (CT dentro de GN, F05.05) todo funciona igual: las clases se leen de las columnas prob_<clase> de las notas.
 Intervalos: se sortean pacientes con reemplazo (no crisis), porque las crisis de un mismo paciente se parecen entre sí.
 En los sorteos las cifras se calculan con numpy (_cifras_rapidas): dan lo mismo que cifras() y van decenas de veces más rápido.
 """

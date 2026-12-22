@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se comprueba que la muesca de F02.05 ha quitado el pitido.
 
-Imagen: fase_02/chbmit/img/agujas_con_control.png
+Imagen: fase_02_preparacion/chbmit/img/agujas_con_control.png
 
 En sencillo. F02.05 midió el pitido así: cuánto sobresale la frecuencia de la aguja (p. ej. 32 Hz) de sus vecinas
 (±2 y ±3 Hz). Antes de la muesca, eso es el pitido. DESPUÉS de la muesca, a 32 Hz queda un "agujero", y lo que se

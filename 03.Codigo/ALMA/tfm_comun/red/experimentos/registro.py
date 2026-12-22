@@ -53,7 +53,7 @@ class Registro:
             return None
         guardado = np.load(ruta_npz, allow_pickle=False)
         if len(guardado['ids']) != len(ids_validacion) or not (guardado['ids'] == np.asarray(ids_validacion).astype(str)).all():
-            return None                                   # otras ventanas (ha cambiado la Fase 2 o F03.01): hay que repetirlo
+            return None                                   # otras ventanas (ha cambiado la Fase 2 o F02.07): hay que repetirlo
         return guardado['puntuaciones'], pd.read_csv(ruta_hist)
 
     def guardar(self, h, fila, puntuaciones, ids_validacion, historial):

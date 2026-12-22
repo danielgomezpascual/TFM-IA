@@ -2,7 +2,7 @@
 Validación: con qué ventanas se entrena y con cuáles se mide en cada ronda, sin tocar nunca 🟢 eval.
 
 Motivo para cambiar: que cambie cómo se reparten las ventanas entre entrenar y validar.
-Solo trabaja con tablas (las vistas de F03.01, prediccion/vistas.py); no sabe nada de modelos.
+Solo trabaja con tablas (las vistas de F02.07, prediccion/vistas.py); no sabe nada de modelos.
 
 Dos casos (lo decide F02.04 para cada conjunto)
 ===============================================
@@ -25,7 +25,7 @@ def rondas_validacion(filas):
 
     Parámetros:
         filas: tabla con una fila por ventana (las de los paquetes de 🔵 train y 🟡 dev juntas) y las columnas
-            en_entrenamiento y en_validacion, o en_validacion_cruzada + pliegue (las deja F03.01).
+            en_entrenamiento y en_validacion, o en_validacion_cruzada + pliegue (las deja F02.07).
 
     Devuelve:
         [(nombre, entrenar, validar)], con entrenar y validar arrays de True/False del largo de filas.
@@ -35,7 +35,7 @@ def rondas_validacion(filas):
     if 'en_validacion' in filas and filas.en_validacion.any():
         return [('🟡 dev', entrena, filas.en_validacion.to_numpy(dtype=bool))]
     assert 'en_validacion_cruzada' in filas and 'pliegue' in filas, \
-        'Las vistas no tienen ni validacion ni validacion_cruzada: revisa F03.01.'
+        'Las vistas no tienen ni validacion ni validacion_cruzada: revisa F02.07.'
     valida = filas.en_validacion_cruzada.to_numpy(dtype=bool)
     pliegue = filas.pliegue.to_numpy()
     rondas = []

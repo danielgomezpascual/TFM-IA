@@ -3,7 +3,7 @@ Alarmas MÁS EXIGENTES y ABSTENCIÓN por niño (F03.11.CHB), para bajar las fals
 
 Motivo para cambiar: que cambien las formas nuevas, sus valores o la regla de abstención (siempre ANTES de mirar).
 
-Imágenes: fase_03/chbmit/img/alarma_persistente.png y abstencion_por_nino.png
+Imágenes: fase_03_prediccion/chbmit/img/alarma_persistente.png y abstencion_por_nino.png
 
 1. FORMAS NUEVAS, que se añaden al menú A-D de F03.03.CHB (formas_alarma.py). Todas fijadas antes de mirar:
        E · persistente            -> pita si al menos 3 de los últimos 5 minutos tienen nota ≥ 0,5 ("firing power")

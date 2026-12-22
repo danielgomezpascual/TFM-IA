@@ -1,4 +1,4 @@
-"""Validación cruzada de la DCRNN de clasificación: los mismos 5 pliegues que la línea base (F04.02.TUSZ).
+"""Validación cruzada de la DCRNN de clasificación: los mismos 5 pliegues que la línea base (F05.02.TUSZ).
 
 Motivo para cambiar: que cambie cómo se reparten pliegues, validación y semillas en la red de clasificación.
 
@@ -48,7 +48,7 @@ def huella(*partes):
 def huella_pliegue(crisis, k, nombre, receta, arquitectura, ajustes, semillas, fraccion, base_huella):
     """La huella de las redes de un pliegue: la misma receta y los mismos datos dan siempre el mismo código.
 
-    La usan validacion_cruzada_red() (notas guardadas de F04.03-F04.06) y modelos_pliegue.py (redes guardadas de F04.07):
+    La usan validacion_cruzada_red() (notas guardadas de F05.03-F05.06) y modelos_pliegue.py (redes guardadas de F05.07):
     si las dos huellas coinciden, las redes guardadas son exactamente las de la validación cruzada de su notebook.
     """
     return huella(base_huella, nombre, receta, arquitectura, ajustes, list(semillas), fraccion, int(k),
@@ -59,7 +59,7 @@ def redes_pliegue(crisis, lfft, k, receta, arquitectura, ajustes, semillas, frac
     """Las redes del pliegue k (una por semilla), entrenadas con los OTROS pliegues. No pone notas.
 
     Devuelve: (redes, globales, historial). globales = (media, desviación) del entrenamiento de este pliegue: hacen falta
-    para normalizar cualquier clip que se le dé después a estas redes (F04.07 y F04.08.TUSZ).
+    para normalizar cualquier clip que se le dé después a estas redes (F05.07 y F05.08.TUSZ).
     """
     examen = (crisis.pliegue == k).to_numpy()
     entreno = crisis[~examen].reset_index(drop=True)
@@ -101,7 +101,7 @@ def validacion_cruzada_red(nombre, crisis, lfft, receta, arquitectura, ajustes, 
     Parámetros:
         nombre: el peldaño. crisis: las de 🔵 train + 🟡 dev (con 'pliegue'). lfft: sus clips, en el mismo orden.
         receta: la de PELDANOS_CLASIFICACION. carpeta: dónde se guardan las notas de cada pliegue.
-        base_huella: lo que define los datos (p. ej. fechas de F04.01 y F02.05). codificador: estado del preentreno.
+        base_huella: lo que define los datos (p. ej. fechas de F05.01 y F02.05). codificador: estado del preentreno.
     Devuelve: (notas, historial, leidos): leidos = cuántos pliegues se leyeron de disco.
     """
     crisis = crisis.reset_index(drop=True)

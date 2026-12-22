@@ -3,7 +3,7 @@ Un modelo por ronda de cada niño (🧒 CHB-MIT): aprende con el ESTUDIO y pone 
 
 Motivo para cambiar: que cambie cómo se entrena o se puntúa cada ronda.
 
-Imagen: fase_03/chbmit/img/un_modelo_por_ronda.png
+Imagen: fase_03_prediccion/chbmit/img/un_modelo_por_ronda.png
 
 En sencillo: cada ronda es un examen distinto (F02.03.CHB). Se entrena un XGBoost NUEVO solo con el estudio de esa
 ronda (con los pesos de F02.06, que igualan ⏳ y 💤) y se le pide una nota de 0 a 1 para cada clip del examen:

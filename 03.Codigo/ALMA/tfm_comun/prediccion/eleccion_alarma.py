@@ -3,7 +3,7 @@ Elegir la forma de alarmar de cada ronda SOLO con su estudio, y medir el resulta
 
 Motivo para cambiar: que cambie cómo se elige la forma (la métrica, las minirrondas) o cómo se junta el resultado.
 
-Imágenes: fase_03/chbmit/img/minirrondas_eleccion.png y ganancia_sobre_azar.png
+Imágenes: fase_03_prediccion/chbmit/img/minirrondas_eleccion.png y ganancia_sobre_azar.png
 
 En sencillo (validación anidada):
     1. Minirrondas (linea_base/minirrondas.py): dentro del ESTUDIO de una ronda se deja fuera una crisis cada vez

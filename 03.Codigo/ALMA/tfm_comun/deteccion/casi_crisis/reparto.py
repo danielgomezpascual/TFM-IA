@@ -1,5 +1,5 @@
 """
-Añadir los casi crisis al reparto de F02.06.TUSZ como 💤 que ENTRENAN (F03.10.TUSZ).
+Añadir los casi crisis al reparto de F02.06.TUSZ como 💤 que ENTRENAN (F04.10.TUSZ).
 
 Motivo para cambiar: que cambie cómo entran los casi crisis en el entrenamiento (su peso, su partición...).
 
@@ -15,7 +15,7 @@ que son justo los que más falsas alarmas daban).
 import numpy as np
 import pandas as pd
 
-MOTIVO_CASI = 'casi crisis (F03.09.TUSZ)'
+MOTIVO_CASI = 'casi crisis (F04.09.TUSZ)'
 
 
 def filas_casi(reparto, casi, peso):

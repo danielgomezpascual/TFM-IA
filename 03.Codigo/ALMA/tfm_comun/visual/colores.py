@@ -40,7 +40,7 @@ ESTILO_PAPEL = {'estudio': {'alpha': 1.0, 'hatch': None}, 'examen': {'alpha': 0.
 COLOR_DESTACADO = '#d4a017'
 FONDO_DESTACADO = '#fff6d8'
 
-# Esquemas descriptivos (diagramas, no datos): rojo y negro, como fase_02/img/flujo_notebooks.png.
+# Esquemas descriptivos (diagramas, no datos): rojo y negro, como fase_02_preparacion/img/flujo_notebooks.png.
 # Cabeceras negras con línea roja debajo, rojo oscuro de acento y fondo rosado para lo importante.
 COLORES_ESQUEMA = {'negro': '#141414', 'rojo': '#9b1b1e', 'fondo_rojo': '#f7e8e8', 'gris': '#8a8a8a',
                    'fondo_gris': '#f2f2f2'}

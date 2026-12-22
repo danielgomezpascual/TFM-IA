@@ -13,7 +13,7 @@ Conjuntos (los crea F02.04):
     'grupo_focal', 'grupo_generalizada', 'grupo_ausencia'   un modelo por grupo de inicio
 
 Los resultados de cada conjunto se guardan aparte (outputs/fase_03/<conjunto>/<notebook>/), así que estudiar
-otro conjunto no borra lo del anterior. Los paquetes (F03.01) y las características (F03.02) ya iban por conjunto.
+otro conjunto no borra lo del anterior. Los paquetes (F02.07) y las características (F03.02) ya iban por conjunto.
 """
 
 CONJUNTO_ESTUDIO = 'general'

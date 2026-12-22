@@ -3,7 +3,7 @@ Ajustar la red general a cada niño, ronda a ronda, y ponerle nota (🧒 CHB-MIT
 
 Motivo para cambiar: que cambie cómo se ajusta la red a un niño o cómo se sacan sus notas de prueba.
 
-Imagen: fase_03/chbmit/img/ajustar_al_nino.png
+Imagen: fase_03_prediccion/chbmit/img/ajustar_al_nino.png
 
 En cada ronda de un niño (como XGBoost en F03.02.CHB):
     1. La media para normalizar sale SOLO de su estudio de esa ronda (sin etiquetas y sin el examen).

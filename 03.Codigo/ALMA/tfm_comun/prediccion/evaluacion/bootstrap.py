@@ -9,7 +9,7 @@ independientes, son más bien 30. Si el intervalo se calcula sorteando ventanas,
 sortean PACIENTES (bootstrap por paciente): cada repetición elige pacientes al azar, con repetición, y recalcula la
 nota con todas sus ventanas. El intervalo dice cuánto cambiaría la cifra con otros pacientes parecidos.
 
-Imagen: fase_02/img/bootstrap_por_paciente.png
+Imagen: fase_02_preparacion/img/bootstrap_por_paciente.png
 """
 
 

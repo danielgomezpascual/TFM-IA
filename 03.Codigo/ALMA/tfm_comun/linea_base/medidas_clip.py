@@ -3,7 +3,7 @@ De los clips a la tabla de medidas: 160 números por clip (nivel y variación de
 
 Motivo para cambiar: que cambie qué se mide de cada clip.
 
-Imagen: fase_03/chbmit/img/de_clip_a_medidas.png
+Imagen: fase_03_prediccion/chbmit/img/de_clip_a_medidas.png
 
 En sencillo, con un clip de 🧒 CHB-MIT (60 segundos × 16 canales × 40 frecuencias):
     1. En cada segundo y canal, se juntan las frecuencias de cada banda (delta, theta, alfa, beta, gamma) en un

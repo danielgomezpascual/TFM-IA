@@ -1,16 +1,16 @@
 """
-Repetir el preentreno de F03.06 con OTRA normalización (F03.05.TUSZ: la global) y guardarlo aparte.
+Repetir el preentreno de F02.08 con OTRA normalización (F04.05.TUSZ: la global) y guardarlo aparte.
 
 Motivo para cambiar: que cambie cómo se repite el preentreno con otra normalización o dónde se guarda.
 
-Por qué existe: el preentreno de F03.06 se hizo con normalización POR PACIENTE (la que usa 🧒 CHB-MIT). En 🏥 TUSZ,
-la prueba rápida de F03.05.TUSZ mostró que esa normalización hunde a la DCRNN y que la global va mucho mejor. Para
+Por qué existe: el preentreno de F02.08 se hizo con normalización POR PACIENTE (la que usa 🧒 CHB-MIT). En 🏥 TUSZ,
+la prueba rápida de F04.05.TUSZ mostró que esa normalización hunde a la DCRNN y que la global va mucho mejor. Para
 probar el preentreno en igualdad de condiciones, aquí se repite TAL CUAL (los mismos clips, la misma red, el mismo
 entrenamiento, la misma semilla) cambiando solo la normalización.
 
     - Los mismos clips que F03.06 (muestra.elegir_clips con la misma semilla): mismos pacientes vistos, misma fuga.
     - Normalización 'global': la media y la desviación salen de los clips que APRENDEN (no de los de validación).
-    - Se guarda en otro fichero: el codificador de F03.06 (el que usa F03.07.CHB) no se toca.
+    - Se guarda en otro fichero: el codificador de F02.08 (el que usa F03.07.CHB) no se toca.
     - Si ya existe uno con la misma huella, se lee y no se repite.
 """
 
@@ -39,7 +39,7 @@ def preentreno_con_normalizacion(reparto, ruta_clips, dispositivo, carpeta, norm
 
     Parámetros:
         reparto: el de F02.06.TUSZ (sin filtrar por examen). carpeta: dónde se guarda (codificador_dcrnn_<norm>.pt,
-            historial_preentreno_<norm>.csv). normalizacion: 'global' (la que se prueba en F03.05.TUSZ).
+            historial_preentreno_<norm>.csv). normalizacion: 'global' (la que se prueba en F04.05.TUSZ).
         base_huella: lo que define los datos (fechas de F02.05/F02.06).
     guardado: lo mismo que leer_codificador() (estado, arquitectura, origen). resumen: clips, pacientes, errores.
     """
@@ -64,7 +64,7 @@ def preentreno_con_normalizacion(reparto, ruta_clips, dispositivo, carpeta, norm
     valida = np.flatnonzero(muestra.papel_preentreno.eq('valida').to_numpy())
     datos = ClipsEnMemoria(lfft, muestra, 'ictal', normalizacion, dispositivo,
                            globales=estadisticos_globales(lfft[aprende]))
-    # 4) Preentrenar igual que F03.06
+    # 4) Preentrenar igual que F02.08
     inicio = time.perf_counter()
     fijar_semillas(SEMILLA_PREENTRENO)
     red = crear_red(16, 40, ARQUITECTURA).to(dispositivo)

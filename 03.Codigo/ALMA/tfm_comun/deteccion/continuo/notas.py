@@ -3,10 +3,10 @@ Poner nota a los clips del examen en continuo con los modelos YA ELEGIDOS (no se
 
 Motivo para cambiar: que cambie cómo se recuperan los modelos o cómo se puntúan los clips en continuo.
 
-    - Redes (GRU de F03.04.TUSZ, DCRNN de F03.05.TUSZ): se leen las redes guardadas del examen 'dev' (aprendieron con
+    - Redes (GRU de F04.04.TUSZ, DCRNN de F04.05.TUSZ): se leen las redes guardadas del examen 'dev' (aprendieron con
       🔵 train) con red/general/examen.redes_de_examen(), y puntúan igual que en su notebook (red/general/puntuar.py).
-    - XGBoost (F03.02.TUSZ): no se guardó el modelo, pero es determinista (semilla 42): se vuelve a entrenar IGUAL
-      (mismas filas de 🔵 train, mismas medidas, mismos ajustes) y se comprueba que da las mismas notas que en F03.02.
+    - XGBoost (F04.02.TUSZ): no se guardó el modelo, pero es determinista (semilla 42): se vuelve a entrenar IGUAL
+      (mismas filas de 🔵 train, mismas medidas, mismos ajustes) y se comprueba que da las mismas notas que en F04.02.
 """
 
 import numpy as np
@@ -33,20 +33,20 @@ def notas_red(redes, globales, clips, ruta_clips, normalizacion, dispositivo, pr
 
 
 def xgboost_de_examen(reparto, examen, ruta_medidas, ruta_clips_f0205, normalizacion, ajustes, origen, extra=None):
-    """Vuelve a entrenar el XGBoost de un examen de F03.02.TUSZ, igual que allí. Devuelve (modelo, notas del examen).
+    """Vuelve a entrenar el XGBoost de un examen de F04.02.TUSZ, igual que allí. Devuelve (modelo, notas del examen).
 
     Parámetros:
-        ruta_medidas: carpeta medidas/ de F03.02.TUSZ. origen: el mismo diccionario con el que se guardaron las medidas
-            (fechas de F02.05/F02.06 y formato de los clips): si no coincide, para (habría que repetir F03.02.TUSZ).
-        ajustes: los elegidos en F03.02.TUSZ (configuracion_tusz.json, 'ajustes_elegidos').
-    Las notas del examen sirven para comprobar que el modelo es el mismo (se comparan con notas_tusz.csv de F03.02).
-        extra: opcional, (x, peso) de clips 💤 que se AÑADEN al entrenamiento (los casi crisis de F03.10.TUSZ):
-            x (n, 160) con las mismas medidas y peso (n,). None = exactamente el modelo de F03.02.TUSZ.
+        ruta_medidas: carpeta medidas/ de F04.02.TUSZ. origen: el mismo diccionario con el que se guardaron las medidas
+            (fechas de F02.05/F02.06 y formato de los clips): si no coincide, para (habría que repetir F04.02.TUSZ).
+        ajustes: los elegidos en F04.02.TUSZ (configuracion_tusz.json, 'ajustes_elegidos').
+    Las notas del examen sirven para comprobar que el modelo es el mismo (se comparan con notas_tusz.csv de F04.02).
+        extra: opcional, (x, peso) de clips 💤 que se AÑADEN al entrenamiento (los casi crisis de F04.10.TUSZ):
+            x (n, 160) con las mismas medidas y peso (n,). None = exactamente el modelo de F04.02.TUSZ.
     """
     entreno, examinar = conjunto(reparto, examen)
     clips = clips_distintos(reparto[reparto.usar])
     medidas = leer_medidas(ruta_medidas, 'tusz', clips, (normalizacion,), origen)
-    assert medidas is not None, 'Las medidas de F03.02.TUSZ no valen para este reparto: ejecuta antes F03.02.TUSZ.'
+    assert medidas is not None, 'Las medidas de F04.02.TUSZ no valen para este reparto: ejecuta antes F04.02.TUSZ.'
     posicion = pd.Series(np.arange(len(clips)), index=clips.id_clip)
     recortadas = tabla_recortadas(entreno, ruta_clips_f0205, normalizacion)
     x, _ = matriz_entreno(entreno, medidas[normalizacion], posicion, ruta_clips_f0205, normalizacion, recortadas)

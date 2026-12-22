@@ -3,7 +3,7 @@ DIRECCIÓN POR NIÑO (F03.10.CHB): dar la vuelta a las notas de una ronda si en 
 
 Motivo para cambiar: que cambie la regla o su umbral (siempre ANTES de mirar el examen).
 
-Imagen: fase_03/chbmit/img/direccion_por_nino.png
+Imagen: fase_03_prediccion/chbmit/img/direccion_por_nino.png
 
 La regla, fijada antes de mirar:
     en cada ronda, AUC de las notas de prueba del estudio (internas: minirrondas, o las notas de la red general

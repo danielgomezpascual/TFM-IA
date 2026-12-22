@@ -1,5 +1,5 @@
 """
-¿De dónde salen las falsas alarmas? (F03.08.TUSZ): amplitud y espectro medio de los clips que las provocan, frente a
+¿De dónde salen las falsas alarmas? (F04.08.TUSZ): amplitud y espectro medio de los clips que las provocan, frente a
 los de crisis y los normales.
 
 Motivo para cambiar: que cambie cómo se describen los clips de las falsas alarmas.

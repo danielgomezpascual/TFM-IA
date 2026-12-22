@@ -1,5 +1,5 @@
 """
-La red de la rama de las ausencias (F03.17.TUSZ): la DCRNN del detector general, pero sobre los clips de 4 s.
+La red de la rama de las ausencias (F04.17.TUSZ): la DCRNN del detector general, pero sobre los clips de 4 s.
 
 Motivo para cambiar: que cambie cómo se organiza la red de la rama (cada parte está en su módulo).
 

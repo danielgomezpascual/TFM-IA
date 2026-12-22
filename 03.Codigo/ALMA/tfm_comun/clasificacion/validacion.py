@@ -22,7 +22,7 @@ def validacion_cruzada(nombre, crisis, medidas, ajustes, progreso=None):
     """Notas de un modelo para todas las crisis con pliegue.
 
     Parámetros:
-        nombre: el modelo (modelos.py). crisis: crisis_clasificacion_tusz.csv (F04.01), solo las de 🔵 train + 🟡 dev.
+        nombre: el modelo (modelos.py). crisis: crisis_clasificacion_tusz.csv (F05.01), solo las de 🔵 train + 🟡 dev.
         medidas: array (crisis, 160) en el mismo orden que crisis. ajustes: los de XGBoost.
     Devuelve: (notas, info). notas: una fila por crisis con la probabilidad de cada clase y la clase elegida.
         info: por pliegue, con qué se entrenó (para las comprobaciones) y la importancia de cada medida.

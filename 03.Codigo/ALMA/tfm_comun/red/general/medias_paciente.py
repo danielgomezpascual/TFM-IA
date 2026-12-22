@@ -1,5 +1,5 @@
 """
-Las medias de cada paciente para la normalización 'paciente' de la red general de 🏥 TUSZ (F03.05.TUSZ).
+Las medias de cada paciente para la normalización 'paciente' de la red general de 🏥 TUSZ (F04.05.TUSZ).
 
 Motivo para cambiar: que cambie de qué clips sale la media de cada paciente.
 

@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se mide la fuerza o los cortes del semáforo.
 
-Imagen: fase_02/img/auroc_y_fuerza.png (la AUROC, la fuerza y la dirección)
+Imagen: fase_02_preparacion/img/auroc_y_fuerza.png (la AUROC, la fuerza y la dirección)
 
 Como una pista puede separar "al revés" (p. ej. las ⏳ salen ANTES en el fichero, AUROC < 0,5), se usa la
 FUERZA = max(AUROC, 1 - AUROC) y, aparte, la dirección.

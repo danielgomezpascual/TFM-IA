@@ -1,5 +1,5 @@
 """
-Comparar dos detectores con los MISMOS clips (p. ej. XGBoost de F03.02.TUSZ frente a la GRU de F03.03.TUSZ).
+Comparar dos detectores con los MISMOS clips (p. ej. XGBoost de F04.02.TUSZ frente a la GRU de F04.03.TUSZ).
 
 Motivo para cambiar: que cambie cómo se decide si un modelo es mejor que otro.
 

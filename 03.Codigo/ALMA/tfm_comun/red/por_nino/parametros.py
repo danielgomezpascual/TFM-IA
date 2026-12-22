@@ -23,7 +23,7 @@ N_GRUPOS = None
 # Normalización de los clips (red/clips/normalizar.py). 'paciente': a cada canal y frecuencia se le resta la media
 # de SU niño. En una red general hace falta: cada niño tiene su "volumen" (edad, electrodos, cráneo) y, sin
 # restarlo, la red aprendería a distinguir niños en vez de momentos. La media del niño del examen sale SOLO de su
-# estudio de cada ronda (sin etiquetas y sin el examen), como dice F03.01.
+# estudio de cada ronda (sin etiquetas y sin el examen), como dice F02.07.
 NORMALIZACION_RED = 'paciente'
 
 # Entrenamiento de cada red general
@@ -61,7 +61,7 @@ DESDE_CERO = {'epocas': 15, 'lr': 1e-3, 'weight_decay': 1e-2, 'tamano_lote': 64,
 # ---- DCRNN por niño (F03.07.CHB) ----
 # La red de grafos (red/redes/dcrnn_clip.py), entrenada en cada ronda con el estudio del niño, de dos formas:
 #   desde cero      -> como la GRU desde cero (F03.05.CHB): 15 épocas, pasos de 0,001.
-#   preentrenada    -> el codificador preentrenado sin etiquetas (F03.06) + una capa final nueva. La capa final parte
+#   preentrenada    -> el codificador preentrenado sin etiquetas (F02.08) + una capa final nueva. La capa final parte
 #                      de cero, así que necesita algo más que el ajuste de la GRU: 10 épocas, pasos de 0,0005.
 # Fijados ANTES de mirar, igual que los demás.
 DCRNN_DESDE_CERO = {'epocas': 15, 'lr': 1e-3, 'weight_decay': 1e-2, 'tamano_lote': 64, 'reflejo': 0.5}

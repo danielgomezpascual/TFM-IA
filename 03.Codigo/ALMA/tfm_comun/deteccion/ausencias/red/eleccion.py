@@ -1,5 +1,5 @@
 """
-Con qué detector de ausencias se queda la rama: XGBoost (F03.15.TUSZ), la red o su mezcla (F03.17.TUSZ).
+Con qué detector de ausencias se queda la rama: XGBoost (F04.15.TUSZ), la red o su mezcla (F04.17.TUSZ).
 
 Motivo para cambiar: que cambie la regla para elegir el detector de ausencias.
 

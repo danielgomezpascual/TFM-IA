@@ -56,7 +56,7 @@ COLUMNAS = ['id_ventana', 'split', 'patient', 'file', 'clase', 'etiqueta', 'tipo
 def leer_conjunto(nombre):
     """Lee conjuntos/<nombre>.csv de F02.04. Para con un error claro si no existe."""
     ruta = RUTA_CONJUNTOS / f'{nombre}.csv'
-    assert ruta.exists(), f'No encuentro {ruta}. Ejecuta antes F02.04 (fase_02/04_particiones_y_balanceo.ipynb).'
+    assert ruta.exists(), f'No encuentro {ruta}. Ejecuta antes F02.04 (fase_02_preparacion/04_particiones_y_balanceo.ipynb).'
     return pd.read_csv(ruta)
 
 

@@ -66,7 +66,7 @@ def leer_ventanas(splits, ruta=RUTA_VENTANAS):
 
     Devuelve un DataFrame con COLUMNAS_VENTANAS + `sesion` ('aaaaaajy_s003') y `etiqueta` (1 ⏳, 0 💤, -1 ⚡).
     """
-    assert ruta.exists(), f'No está {ruta}. Ejecuta antes F02.03 (fase_02/03_ventanas.ipynb).'
+    assert ruta.exists(), f'No está {ruta}. Ejecuta antes F02.03 (fase_02_preparacion/03_ventanas.ipynb).'
     v = pd.read_csv(ruta, usecols=COLUMNAS_VENTANAS, dtype={'crisis_id': str, 'tipo': str, 'grupo': str}, low_memory=False)
     v = v[~v.rechazada.astype(bool) & v.split.isin(splits)]
     v = v[(v.clase == 'interictal') | (v.clase == 'ictal') | ((v.clase == 'preictal') & v.en_general.astype(bool))]

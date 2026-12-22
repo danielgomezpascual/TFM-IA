@@ -1,4 +1,4 @@
-"""Las cifras y la figura de "clasificar desde el detector" (F04.07 y F04.08.TUSZ).
+"""Las cifras y la figura de "clasificar desde el detector" (F05.07 y F05.08.TUSZ).
 
 Motivo para cambiar: que cambie cómo se comparan las tres versiones del clip o cómo se dibujan.
 

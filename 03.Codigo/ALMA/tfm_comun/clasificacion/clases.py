@@ -1,5 +1,5 @@
 """Qué clases hay en unos datos o en unas notas: 4 (CF, GN, AB, CT), 3 (CF, GN, AB, con las CT dentro de GN)
-o los 5 tipos finos del anexo (fnsz, cpsz, gnsz, absz, tcsz, F04.06).
+o los 5 tipos finos del anexo (fnsz, cpsz, gnsz, absz, tcsz, F05.06).
 
 Motivo para cambiar: que cambie cómo se sabe con cuántas clases se trabaja.
 
@@ -45,7 +45,7 @@ def clases_de_notas(notas):
 
 
 def a_tres_clases(crisis):
-    """Las crisis con las CT dentro de GN (F04.05.TUSZ). Guarda la clase de 4 en 'clase_4' para poder mirarlas aparte.
+    """Las crisis con las CT dentro de GN (F05.05.TUSZ). Guarda la clase de 4 en 'clase_4' para poder mirarlas aparte.
 
     Las tónicas (tnsz) y tónico-clónicas (tcsz) son, en TUSZ y en la clasificación de la ILAE, crisis de inicio
     generalizado: así las 3 clases coinciden con los grupos de inicio del TFM (♦️ focal, 🔷 generalizada, 🔹 ausencia).

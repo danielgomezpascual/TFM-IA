@@ -20,7 +20,7 @@ Imagen: tfm_comun/imagenes/umbrales_periodos.png (los periodos con los valores p
 
 # Valores por defecto (modelo general y tipos sin valores propios)
 MARGEN_POSTICTAL_POR_DEFECTO_S = 300   # 5 min
-UMBRAL_LEADIN_POR_DEFECTO_S = 180      # 3 min: 2 de preictal + 1 de SPH (antes 4 min; cambiado el 2026-11-06 para ganar pacientes, ver fase_02/01_seleccion_crisis, sección 4.3)
+UMBRAL_LEADIN_POR_DEFECTO_S = 180      # 3 min: 2 de preictal + 1 de SPH (antes 4 min; cambiado el 2026-11-06 para ganar pacientes, ver fase_02_preparacion/01_seleccion_crisis, sección 4.3)
 SPH_POR_DEFECTO_S = 60                 # 1 min
 
 # Tipos con valores propios
@@ -34,7 +34,7 @@ UMBRALES_TIPO = {
 }
 
 # Duración mínima de una crisis (s). Las más cortas se descartan: no llenan ni una ventana de 2 s,
-# la más pequeña que se maneja (fase_01/03v, duración por tipo), así que no sirven para clasificar su tipo.
+# la más pequeña que se maneja (fase_01_exploracion/03v, duración por tipo), así que no sirven para clasificar su tipo.
 DURACION_MINIMA_CRISIS_S = 2
 
 # Umbrales de lead-in que se comparan en la Fase 3 y se recuentan en el EDA (minutos). El más alto fija también la distancia

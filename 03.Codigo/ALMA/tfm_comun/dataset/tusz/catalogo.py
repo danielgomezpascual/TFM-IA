@@ -2,7 +2,7 @@
 Catálogo de pacientes y ficheros de 🏥 TUSZ, para elegir qué mirar (lo usa el visor de EEG).
 
 Motivo para cambiar: que cambie de dónde sale la lista de pacientes y ficheros.
-No lee ningún EDF: sale del inventario de F01.01.TUSZ (outputs/fase_01/tusz/01_inventario/edfs_tusz.csv),
+No lee ningún EDF: sale del inventario de F01.01.TUSZ (outputs/fase_01_exploracion/tusz/01_inventario/edfs_tusz.csv),
 que tiene una fila por EDF con su partición, paciente, montaje, duración y crisis.
 """
 
@@ -21,7 +21,7 @@ def leer_inventario():
     Si no existe, para con un error que dice qué notebook hay que ejecutar antes.
     """
     assert RUTA_INVENTARIO_EDFS.exists(), (f'No está {RUTA_INVENTARIO_EDFS}. '
-                                           'Ejecuta antes F01.01.TUSZ (fase_01/tusz/01_inventario_tusz.ipynb).')
+                                           'Ejecuta antes F01.01.TUSZ (fase_01_exploracion/tusz/01_inventario_tusz.ipynb).')
     inventario = pd.read_csv(RUTA_INVENTARIO_EDFS)
     inventario['labels'] = inventario['labels'].fillna('')
     return inventario

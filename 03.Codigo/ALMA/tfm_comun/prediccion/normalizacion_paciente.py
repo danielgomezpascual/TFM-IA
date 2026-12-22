@@ -301,7 +301,7 @@ def ventanas_del_estudio(filas, fs, ventana_s, reserva, normalizacion, reserva_p
     """Las ventanas que se usan y la reserva con la que se calibra, según la decisión para la red.
 
     Parámetros:
-        filas: las filas con contexto completo (las de F03.03).  fs, ventana_s: de F03.01.
+        filas: las filas con contexto completo (las de F03.03).  fs, ventana_s: de F02.07.
         reserva: config_03['reserva_calibracion'] (segundos y minimo_s).
         normalizacion: una de NORMALIZACIONES_RED.
         reserva_por_sesion: True si la decisión viene de F03.03b, que aparta TAMBIÉN la reserva de cada sesión

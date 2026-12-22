@@ -4,7 +4,7 @@ Descargas dudosas: posible punta-onda SIN ANOTAR dentro del 💤 interictal (reg
 Motivo para cambiar: que cambie la regla para decidir qué trozo de 💤 es dudoso.
 
 En sencillo: hay ficheros sin ninguna crisis anotada con brotes de punta-onda a ~3 Hz en todos los canales, iguales a
-una ausencia (F03.15.TUSZ). Sin un neurólogo no se sabe si son ausencias o descargas sin importancia, así que no se
+una ausencia (F04.15.TUSZ). Sin un neurólogo no se sabe si son ausencias o descargas sin importancia, así que no se
 usan ni como 🟩 ausencia ni como 💤. Para encontrarlos se usa una regla sencilla y fija, la misma para todos:
 
     1. potencia_banda(): la potencia de 2-4 Hz de cada segundo y canal (FFT de 1 s, como el adaptador).

@@ -1,9 +1,9 @@
 """
-Guardar el codificador preentrenado (F03.06) y crear con él las redes de cada niño (F03.07.CHB).
+Guardar el codificador preentrenado (F02.08) y crear con él las redes de cada niño (F03.07.CHB).
 
 Motivo para cambiar: que cambie dónde se guarda el codificador o cómo se monta una red con él.
 
-En disco: outputs/fase_03/06_preentreno_dcrnn/codificador_dcrnn.pt con los pesos del codificador, la arquitectura y
+En disco: outputs/fase_02_preparacion/comun/08_preentreno_dcrnn/codificador_dcrnn.pt con los pesos del codificador, la arquitectura y
 de dónde sale (huella). La cabeza del segundo siguiente no se guarda: para avisar de crisis no sirve.
 """
 
@@ -15,7 +15,7 @@ from tfm_comun.entorno.rutas import RUTA_OUTPUTS
 from tfm_comun.red.modelo import crear_red
 from tfm_comun.red.reproducibilidad import fijar_semillas
 
-RUTA_PREENTRENO = RUTA_OUTPUTS / 'fase_03' / '06_preentreno_dcrnn'
+RUTA_PREENTRENO = RUTA_OUTPUTS / 'fase_02_preparacion' / 'comun' / '08_preentreno_dcrnn'
 RUTA_CODIFICADOR = RUTA_PREENTRENO / 'codificador_dcrnn.pt'
 
 
@@ -29,7 +29,7 @@ def guardar_codificador(codificador, arquitectura, origen, ruta=RUTA_CODIFICADOR
 
 def leer_codificador(ruta=RUTA_CODIFICADOR):
     """Lo guardado por guardar_codificador(). Si falta, dice qué notebook ejecutar."""
-    assert ruta.exists(), f'No encuentro {ruta}. Ejecuta antes F03.06 (fase_03/06_preentreno_dcrnn.ipynb).'
+    assert ruta.exists(), f'No encuentro {ruta}. Ejecuta antes F02.08 (fase_02_preparacion/08_preentreno_dcrnn.ipynb).'
     return torch.load(ruta, map_location='cpu', weights_only=False)
 
 

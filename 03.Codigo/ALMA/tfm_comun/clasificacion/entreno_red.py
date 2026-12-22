@@ -5,7 +5,7 @@ Motivo para cambiar: que cambie cómo aprende la red de clasificación (pérdida
 Cómo aprende, en sencillo (como la red de detección, pero con 4 clases):
     - Los clips de las crisis se guardan en memoria (ClipsEnMemoria, red/clips/en_memoria.py): son pocos (unos 30 MB).
     - Una ÉPOCA es pasar una vez por todas las crisis que aprenden, en lotes barajados. En cada lote se mide cuánto se
-      equivoca (entropía cruzada de 4 clases) con el PESO DE CLASE de cada crisis (F04.01: las 4 clases suman lo
+      equivoca (entropía cruzada de 4 clases) con el PESO DE CLASE de cada crisis (F05.01: las 4 clases suman lo
       mismo). AdamW mueve un poco los pesos para equivocarse menos. La mitad de los clips se reflejan izq. <-> der.
     - Al acabar cada época se mide la pérdida (con pesos) en los pacientes de validación. Se guarda la mejor época y,
       si en `paciencia` épocas no mejora, se para.

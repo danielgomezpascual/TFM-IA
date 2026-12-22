@@ -1,8 +1,8 @@
-"""Clips "realistas" de cada crisis: 12 s enteros, con el inicio de la crisis en distintos puntos del clip (F04.08.TUSZ).
+"""Clips "realistas" de cada crisis: 12 s enteros, con el inicio de la crisis en distintos puntos del clip (F05.08.TUSZ).
 
 Motivo para cambiar: que cambie cómo se leen o se cortan los clips desplazados.
 
-Por qué (F04.07.TUSZ): el clasificador aprendió con el clip del neurólogo, que empieza JUSTO en el inicio de la crisis y
+Por qué (F05.07.TUSZ): el clasificador aprendió con el clip del neurólogo, que empieza JUSTO en el inicio de la crisis y
 se corta al acabar (relleno). En la demo el clip es un trozo de 12 s cualquiera: la crisis puede empezar a mitad y el clip
 sigue después del final. Aquí se leen esos clips para enseñárselos.
 
@@ -63,7 +63,7 @@ def leer_clips_desplazados(crisis, edf_de, posiciones, calentar_s, corpus='tusz'
     """Todos los clips desplazados de unas crisis: (tabla, lfft). Una fila por clip, con los datos de su crisis.
 
     Parámetros:
-        crisis: filas de crisis_clasificacion (F04.01), con id_clip (el clip del neurólogo: de su nombre sale el inicio).
+        crisis: filas de crisis_clasificacion (F05.01), con id_clip (el clip del neurólogo: de su nombre sale el inicio).
         edf_de: {fichero: ruta del EDF} (dataset/tusz/ficheros.indice_edf()).
     Si un EDF no se puede leer, se apunta en 'error' (una fila sin clip) y se sigue.
     """
@@ -114,7 +114,7 @@ def guardar(carpeta, corpus, tabla, lfft, errores, origen):
 
 
 def leer(carpeta, corpus, crisis, origen):
-    """(tabla, lfft, errores) guardados si valen (misma receta, misma F04.01 y mismas crisis); si no, None."""
+    """(tabla, lfft, errores) guardados si valen (misma receta, misma F05.01 y mismas crisis); si no, None."""
     r = _rutas(carpeta, corpus)
     if not all(x.exists() for x in r.values()):
         return None

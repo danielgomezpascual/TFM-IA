@@ -37,7 +37,7 @@ def rejilla(generar, crisis, objetivo, descargas, horas, paciente_de, umbrales, 
     Parámetros:
         generar: función (umbral, seguidos, fusion_s) -> alarmas. El resto, como cuentas.cuentas().
         general: en la unión, el nombre de la regla del detector general que acompaña (columna GENERAL).
-        todas: si True, por_crisis lleva TODAS las crisis (con 'es_objetivo'), no solo las ausencias (F03.18.TUSZ).
+        todas: si True, por_crisis lleva TODAS las crisis (con 'es_objetivo'), no solo las ausencias (F04.18.TUSZ).
     Devuelve: (pacientes, por_crisis): una fila por regla y paciente con sus cuentas, y una fila por regla y ausencia
         (o por regla y crisis, con todas=True): crisis_id, patient, detectada, retraso_s.
     """
@@ -94,8 +94,8 @@ OBJETIVOS = {'ausencias': ['avisadas'], 'todas': ['crisis_avisadas', 'avisadas']
 def elegir(totales, limite, objetivo='ausencias'):
     """La regla con como mucho `limite` falsas alarmas al día que más avisa (fila) o None.
 
-    objetivo: 'ausencias' (más ausencias, F03.16-F03.17.TUSZ) o 'todas' (más crisis de cualquier tipo; empate -> más
-    ausencias; F03.18.TUSZ). Después: menos falsas alarmas -> menos clips seguidos -> menos fusión -> umbral más alto.
+    objetivo: 'ausencias' (más ausencias, F04.16-F04.17.TUSZ) o 'todas' (más crisis de cualquier tipo; empate -> más
+    ausencias; F04.18.TUSZ). Después: menos falsas alarmas -> menos clips seguidos -> menos fusión -> umbral más alto.
     """
     t = totales[totales.falsas_24h <= limite + 1e-9]
     if t.empty:
@@ -109,7 +109,7 @@ def por_pliegues(pacientes, por_crisis, limite, variante, grupos=None, objetivo=
     """La cifra honesta: la regla de cada paciente se elige con los otros y se cuenta en él.
 
     grupos: {paciente: grupo}. Por defecto cada paciente es su propio grupo ("dejar fuera uno"); con grupos (p. ej. los 5
-    grupos de pacientes de F03.08.TUSZ) se deja fuera el grupo entero. objetivo: como en elegir().
+    grupos de pacientes de F04.08.TUSZ) se deja fuera el grupo entero. objetivo: como en elegir().
 
     Si ninguna regla cumple el límite con los otros 11, ese paciente se queda SIN alarmas (el detector estaría apagado):
     cuenta 0 ausencias avisadas y 0 falsas alarmas, y se marca en la columna 'sin_regla' para que se vea.
@@ -169,7 +169,7 @@ def regla_elegida(pacientes, limite, variante, objetivo='ausencias'):
 
 
 def regla_fija(pacientes, por_crisis, regla, variante):
-    """Como por_pliegues, pero con la MISMA regla para todos (p. ej. la oficial de F03.08.TUSZ)."""
+    """Como por_pliegues, pero con la MISMA regla para todos (p. ej. la oficial de F04.08.TUSZ)."""
     clave = list(regla)
     m = (pacientes[clave] == pd.Series(regla)).all(axis=1)
     assert m.any(), f'La regla {regla} no está en la rejilla.'

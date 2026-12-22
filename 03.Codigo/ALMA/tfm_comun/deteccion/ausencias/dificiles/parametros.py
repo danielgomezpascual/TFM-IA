@@ -1,16 +1,16 @@
 """
-Parámetros de las ausencias difíciles (F03.20.TUSZ).
+Parámetros de las ausencias difíciles (F04.20.TUSZ).
 
 Motivo para cambiar: que cambien las variantes que se prueban o sus ajustes.
 """
 
 CARPETA = '20_ausencias_dificiles'
 
-# El paciente de 🟢 eval cuyas ausencias no se detectaron (F03.19.TUSZ). Aquí entra como un paciente más del
-# "dejar fuera uno": su pliegue es el siguiente a los 12 de F03.14.TUSZ.
+# El paciente de 🟢 eval cuyas ausencias no se detectaron (F04.19.TUSZ). Aquí entra como un paciente más del
+# "dejar fuera uno": su pliegue es el siguiente a los 12 de F04.14.TUSZ.
 PACIENTE_EVAL = 'aaaaafcf'
 
-# Las variantes: sin nada (como F03.15-F03.19.TUSZ), cada paciente frente a sí mismo, con ausencias debilitadas, y las dos.
+# Las variantes: sin nada (como F04.15-F04.19.TUSZ), cada paciente frente a sí mismo, con ausencias debilitadas, y las dos.
 VARIANTES = ('base', 'paciente', 'debilitadas', 'paciente + debilitadas')
 CON_CALIBRACION = {'base': False, 'paciente': True, 'debilitadas': False, 'paciente + debilitadas': True}
 CON_DEBILITADAS = {'base': False, 'paciente': False, 'debilitadas': True, 'paciente + debilitadas': True}

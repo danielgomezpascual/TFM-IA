@@ -46,7 +46,7 @@ def afinar_xgboost(modelo_general, x, y, peso, ajustes, arboles=ARBOLES_PROPIOS,
     """Un XGBoost con los árboles del general + `arboles` nuevos que aprenden con (x, y, peso) del paciente.
 
     Parámetros:
-        ajustes: los de F03.02.TUSZ (max_depth, learning_rate...); solo cambia cuántos árboles se añaden.
+        ajustes: los de F04.02.TUSZ (max_depth, learning_rate...); solo cambia cuántos árboles se añaden.
     """
     modelo = xgboost_arboles.crear({**ajustes, 'n_estimators': int(arboles)}, semilla)
     modelo.fit(x, y, sample_weight=peso, xgb_model=modelo_general.get_booster())

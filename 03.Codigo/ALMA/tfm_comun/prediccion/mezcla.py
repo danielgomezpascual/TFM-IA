@@ -3,7 +3,7 @@ MEZCLAR las notas de dos modelos (F03.09.CHB): XGBoost y una GRU, minuto a minut
 
 Motivo para cambiar: que cambie la regla de mezcla o su peso (siempre ANTES de mirar el examen).
 
-Imagen: fase_03/chbmit/img/mezclar_dos_modelos.png
+Imagen: fase_03_prediccion/chbmit/img/mezclar_dos_modelos.png
 
 La regla, fijada antes de mirar:
     nota_mezcla = (1 - PESO_RED) · nota_xgboost + PESO_RED · nota_red        con PESO_RED = 0,5

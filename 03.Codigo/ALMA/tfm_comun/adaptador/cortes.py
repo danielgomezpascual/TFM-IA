@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie la regla para colocar los clips dentro de un tramo.
 
-Imagen: fase_02/img/clips_cortos_relleno.png (un clip corto relleno con ceros, y por qué se vigila)
+Imagen: fase_02_preparacion/img/clips_cortos_relleno.png (un clip corto relleno con ceros, y por qué se vigila)
 
 Cómo se colocan, en sencillo (como cortar una barra de pan en rebanadas iguales):
     1. De cada tramo solo se corta lo que sale en algún reparto (particiones o controles): sus TROZOS.
@@ -12,7 +12,12 @@ Cómo se colocan, en sencillo (como cortar una barra de pan en rebanadas iguales
     3. Fuera los clips que tocan el ARRANQUE DEL FILTRO: los primeros segundos de cada EDF (F02.02), donde el filtro
        aún no se había "calentado". No se mueve la rejilla: se salta ese clip.
     4. La última rebanada, si es más corta: se guarda si tiene al menos MIN_SEGUNDOS_CLIP de señal y se rellena
-       con ceros hasta CLIP_S (así una 🟩 absz (🔹) de 6 s es un clip de 12 s con 6 s de ceros). Si es más corta, fuera.
+       con ceros hasta CLIP_S. Si es más corta, fuera.
+
+Tramos ⚡ de 🏥 TUSZ (desde el 2026-12-10, cortes_crisis()): llevan contexto alrededor de la crisis (F02.01.TUSZ).
+Se cortan con SOLAPE, un clip cada SALTO_CRISIS_S (2 s), y se quedan los que llevan al menos
+MIN_SEGUNDOS_CRISIS_CLIP de crisis. Así la misma crisis sale al principio, en medio y al final del clip, mezclada con
+EEG normal, como la verá la red en un fichero de verdad. Cada clip apunta cuántos segundos de crisis lleva.
 """
 
 import numpy as np
@@ -62,6 +67,54 @@ def cortes_tramo(intervalos, duracion_s, inicio_en_edf_s, clip_s, descarte_inici
                 filas.append((round(desde, 3), round(desde + clip_s, 3), round(validos, 3)))
             desde += clip_s
     return pd.DataFrame(filas, columns=['desde_s', 'hasta_s', 'segundos_validos'])
+
+
+def cortes_crisis(intervalos, duracion_s, inicio_en_edf_s, crisis_desde_s, crisis_hasta_s, clip_s, salto_s,
+                  descarte_inicio_s, min_segundos, min_crisis_s):
+    """Los clips de un tramo ⚡ con contexto: con solape (uno cada salto_s) y solo los que llevan bastante crisis.
+
+    Parámetros (además de los de cortes_tramo):
+        crisis_desde_s, crisis_hasta_s: dónde está la crisis DENTRO del tramo (F02.01.TUSZ).
+        salto_s: cada cuántos segundos empieza un clip. min_crisis_s: segundos de crisis mínimos de un clip (si la
+            crisis dura menos, basta con que el clip la lleve entera).
+    Devuelve:
+        DataFrame con 'desde_s', 'hasta_s', 'segundos_validos' y 'segundos_crisis' (segundos de crisis del clip).
+    Ejemplo: tramo de 30 s con la crisis del segundo 12 al 18 y clips de 12 s cada 2 s -> clips que empiezan en
+        2, 4, 6, 8, 10, 12, 14 y 16 (cada uno con 2 a 6 s de crisis, en distinta posición).
+    """
+    fin_arranque = max(0.0, descarte_inicio_s - inicio_en_edf_s)
+    necesario = min(min_crisis_s, crisis_hasta_s - crisis_desde_s) - TOLERANCIA_S
+    filas = []
+    for a, b in juntar_trozos(intervalos):
+        b = min(b, duracion_s)
+        if b - a <= clip_s + TOLERANCIA_S:
+            inicios = [a]                                          # tramo corto: un solo clip (con relleno)
+        else:
+            inicios = list(np.arange(a, b - clip_s + TOLERANCIA_S, salto_s))
+            if inicios[-1] < b - clip_s - TOLERANCIA_S:
+                inicios.append(b - clip_s)                         # que el final del tramo también quede cubierto
+        for desde in inicios:
+            validos = min(clip_s, b - desde)
+            crisis = max(0.0, min(desde + validos, crisis_hasta_s) - max(desde, crisis_desde_s))
+            if validos >= min_segundos - TOLERANCIA_S and desde >= fin_arranque - TOLERANCIA_S and crisis >= necesario:
+                filas.append((round(desde, 3), round(desde + clip_s, 3), round(validos, 3), round(crisis, 3)))
+    return pd.DataFrame(filas, columns=['desde_s', 'hasta_s', 'segundos_validos', 'segundos_crisis'])
+
+
+def cortes_de(t, intervalos, duracion_s, corpus, clip_s, descarte_inicio_s, min_segundos):
+    """Los clips de un tramo `t` (fila de senales_<corpus>.csv), con la regla que le toca.
+
+    - Tramo ⚡ de un corpus con SALTO_CRISIS_S (🏥 TUSZ) que trae dónde está su crisis: cortes_crisis().
+    - El resto: cortes_tramo(), sin solape. 'segundos_crisis' = todo el clip si es ⚡ (sin contexto) y 0 si no.
+    """
+    from tfm_comun.adaptador.parametros import SALTO_CRISIS_S, MIN_SEGUNDOS_CRISIS_CLIP
+    desde_crisis = getattr(t, 'crisis_desde_s', np.nan)
+    if t.clase == 'ictal' and corpus in SALTO_CRISIS_S and pd.notna(desde_crisis):
+        return cortes_crisis(intervalos, duracion_s, t.inicio_s, float(desde_crisis), float(t.crisis_hasta_s), clip_s,
+                             SALTO_CRISIS_S[corpus], descarte_inicio_s, min_segundos, MIN_SEGUNDOS_CRISIS_CLIP)
+    cortes = cortes_tramo(intervalos, duracion_s, t.inicio_s, clip_s, descarte_inicio_s, min_segundos)
+    cortes['segundos_crisis'] = cortes.segundos_validos if t.clase == 'ictal' else 0.0
+    return cortes
 
 
 def id_clip(id_tramo, desde_s):

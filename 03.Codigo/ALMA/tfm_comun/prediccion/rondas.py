@@ -3,7 +3,7 @@ Rondas de la validación de 🧒 CHB-MIT: en cada ronda, qué tramos van al EXAM
 
 Motivo para cambiar: que cambie cómo se reparten los tramos entre entrenamiento y examen.
 
-En sencillo (imagen: fase_02/chbmit/img/dos_formas_de_examinar.png):
+En sencillo (imagen: fase_02_preparacion/chbmit/img/dos_formas_de_examinar.png):
     Cada crisis útil de un paciente es un pliegue (F02.01.CHB). En la ronda k, el modelo se EXAMINA con el
     pliegue k (el ⏳ preictal de la crisis k y el bloque k de 💤 interictal) y se ENTRENA con el resto.
 
@@ -13,7 +13,7 @@ En sencillo (imagen: fase_02/chbmit/img/dos_formas_de_examinar.png):
     - 'solo_pasado' (comprobación extra, como en la vida real): solo se entrena con lo grabado ANTES del examen.
       Las primeras crisis se quedan sin examen, porque antes no hay bastantes crisis para aprender.
 
-Franja de seguridad (imagen: fase_02/chbmit/img/franja_de_seguridad.png):
+Franja de seguridad (imagen: fase_02_preparacion/chbmit/img/franja_de_seguridad.png):
     Los bloques de 💤 son seguidos en el tiempo, así que el final de un bloque de entrenamiento puede estar pegado
     al principio del bloque del examen. Y dos crisis útiles pueden estar muy seguidas, con sus ⏳ preictales a pocos
     minutos. Para que no se "chive" nada, se quita del entrenamiento todo lo que está a menos de GUARDA_S de

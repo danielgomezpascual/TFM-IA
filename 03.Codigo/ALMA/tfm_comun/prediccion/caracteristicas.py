@@ -22,7 +22,7 @@ Por qué RELATIVA y no la energía en µV²
 =======================================
 F02.05 vio que el nivel de señal (lo "fuerte" que se mide un canal) separa un poco las clases (H3) y es una
 pista tramposa: depende del equipo y del paciente. La potencia relativa no cambia si la señal se multiplica
-por cualquier número (como la normalización por ventana y canal de F03.01), así que el modelo solo ve
+por cualquier número (como la normalización por ventana y canal de F02.07), así que el modelo solo ve
 CÓMO se reparte la energía entre bandas, no cuánta hay.
 
 Canales sin señal (A1-T3 y T4-A2 en ficheros sin electrodos A1/A2, que F02.02 rellena con ceros): su energía

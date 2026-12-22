@@ -3,6 +3,13 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
+        <entry key="\modelos_externos\tang\distances_3d.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\outputs\comparativa\01_comparativa\comparativa_tusz_chbmit.csv">
           <value>
             <Attribute>

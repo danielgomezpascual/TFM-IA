@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se emparejan las ventanas.
 
-Imagen: fase_02/img/emparejado_por_posicion.png
+Imagen: fase_02_preparacion/img/emparejado_por_posicion.png
 """
 
 import numpy as np

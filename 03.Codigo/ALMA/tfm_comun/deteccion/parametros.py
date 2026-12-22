@@ -1,5 +1,5 @@
 """
-Parámetros de la detección general en 🏥 TUSZ (F03.02.TUSZ): todo se fija AQUÍ, antes de mirar 🟢 eval.
+Parámetros de la detección general en 🏥 TUSZ (F04.02.TUSZ): todo se fija AQUÍ, antes de mirar 🟢 eval.
 
 Motivo para cambiar: que cambie el umbral, la rejilla de ajustes o cómo se calcula el intervalo de confianza.
 

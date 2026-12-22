@@ -1,4 +1,4 @@
-"""Clasificación del tipo de crisis (Fase 4, 🏥 TUSZ).
+"""Clasificación del tipo de crisis (Fase 5, 🏥 TUSZ).
 
 Motivo para cambiar: que se añada o cambie una pieza de la clasificación.
 
@@ -14,12 +14,12 @@ Piezas (una responsabilidad cada una):
     entreno_red.py entrenar la red (4 clases, pesos de clase, parada temprana) y ponerle nota
     validacion_red.py  la red en los 5 pliegues, con 3 semillas y las notas guardadas en disco
     mezcla.py      la mezcla de dos modelos (media de sus probabilidades), p. ej. XGBoost + la red
-    clip_ancho.py  volver a leer del EDF el clip de una crisis con filtro 0,5-100 Hz (deja el músculo) (F04.04)
-    medidas_altas.py  las 96 medidas de 40-100 Hz de un clip ancho y su espectro medio (F04.04)
-    clases.py      con cuántas clases se trabaja (4, o 3 con las CT dentro de GN) y cómo pasar de 4 a 3 (F04.05)
-    almacen_altas.py  calcular las medidas altas de todas las crisis, guardarlas y volver a leerlas (F04.04)
-    modelos_pliegue.py  los modelos de los 5 pliegues (XGBoost + red) guardados, para puntuar clips nuevos (F04.07-F04.08)
-    detector_oficial.py las alarmas del detector oficial de la Fase 3 en 🟡 dev (rehechas) o 🟢 eval (leídas) (F04.07-F04.08)
+    clip_ancho.py  volver a leer del EDF el clip de una crisis con filtro 0,5-100 Hz (deja el músculo) (F05.04)
+    medidas_altas.py  las 96 medidas de 40-100 Hz de un clip ancho y su espectro medio (F05.04)
+    clases.py      con cuántas clases se trabaja (4, o 3 con las CT dentro de GN) y cómo pasar de 4 a 3 (F05.05)
+    almacen_altas.py  calcular las medidas altas de todas las crisis, guardarlas y volver a leerlas (F05.04)
+    modelos_pliegue.py  los modelos de los 5 pliegues (XGBoost + red) guardados, para puntuar clips nuevos (F05.07-F05.08)
+    detector_oficial.py las alarmas del detector oficial de la Fase 4 en 🟡 dev (rehechas) o 🟢 eval (leídas) (F05.07-F05.08)
     clips_desde_detector.py  las tres versiones del clip de cada crisis: neurólogo, rejilla del continuo y detector
-    resultados_detector.py   cifras por versión, diferencias por parejas, embudo y su figura (F04.07-F04.08)
+    resultados_detector.py   cifras por versión, diferencias por parejas, embudo y su figura (F05.07-F05.08)
 """

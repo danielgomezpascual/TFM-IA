@@ -13,13 +13,18 @@ cabecera del fichero. leer_progreso() también arregla las filas descolocadas de
 import pandas as pd
 
 COLUMNAS = ['desde_s', 'hasta_s', 'segundos_validos', 'id_tramo', 'patient', 'file', 'split', 'clase', 'tipo', 'grupo',
-            'id_clip', 'ruta_clips', 'fila', 'relleno', 'pico_uv', 'encima_umbral', 'plano', 'aguja_antes', 'aguja_despues']
+            'id_clip', 'ruta_clips', 'fila', 'relleno', 'pico_uv', 'encima_umbral', 'plano', 'aguja_antes', 'aguja_despues',
+            'segundos_crisis', 'dudoso']
 
 
 def apuntar_progreso(ruta, filas):
     """Añade las filas de un tramo al final de progreso_<corpus>.csv, con las columnas en el orden de su cabecera."""
     if ruta.exists():
         columnas = list(pd.read_csv(ruta, nrows=0).columns)
+        nuevas = [c for c in COLUMNAS if c not in columnas]
+        if nuevas:                       # un progreso de antes, sin las columnas nuevas: se añaden (vacías) una vez
+            pd.read_csv(ruta, low_memory=False).reindex(columns=columnas + nuevas).to_csv(ruta, index=False)
+            columnas += nuevas
         filas.reindex(columns=columnas).to_csv(ruta, mode='a', header=False, index=False)
     else:
         filas.reindex(columns=COLUMNAS).to_csv(ruta, index=False)
@@ -42,10 +47,10 @@ def leer_progreso(ruta):
     vacias = progreso[numero.isna()]
     vacios = set(vacias.desde_s.where(vacias.desde_s.notna(), vacias.id_tramo).dropna().astype(str))
     clips = progreso[numero.notna()].copy()
-    for columna in ['desde_s', 'hasta_s', 'segundos_validos', 'pico_uv', 'aguja_antes', 'aguja_despues']:
+    for columna in ['desde_s', 'hasta_s', 'segundos_validos', 'pico_uv', 'aguja_antes', 'aguja_despues', 'segundos_crisis']:
         if columna in clips:
             clips[columna] = pd.to_numeric(clips[columna], errors='coerce')
-    for columna in ['relleno', 'encima_umbral', 'plano']:
+    for columna in ['relleno', 'encima_umbral', 'plano', 'dudoso']:
         if columna in clips:
             clips[columna] = clips[columna].astype(str).str.strip().str.lower().eq('true')
     clips['fila'] = pd.to_numeric(clips.fila).astype(int)

@@ -14,7 +14,7 @@ Para añadir un modelo: un fichero nuevo en prediccion/modelos/ y una línea en 
 
 Variante "mismo peso por paciente"
 ==================================
-F03.01 (§3.1) vio que en 🔵 train un paciente aporta casi el 10 % de las ventanas. Con la variante
+F02.07 (§3.1) vio que en 🔵 train un paciente aporta casi el 10 % de las ventanas. Con la variante
 'mismo_peso_paciente' cada ventana pesa 1 / (ventanas de su paciente): todos los pacientes cuentan lo mismo al
 aprender, tengan 1 crisis o 30. Es la versión clásica del WeightedRandomSampler que se probará con la red.
 """

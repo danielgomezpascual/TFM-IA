@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se igualan las duraciones al entrenar.
 
-Imagen: fase_02/tusz/img/igualar_relleno.png
+Imagen: fase_02_preparacion/tusz/img/igualar_relleno.png
 
 En sencillo: muchas crisis duran menos que un clip (12 s en 🏥 TUSZ). Esos clips se completan con "nada" (NaN,
 el relleno). El 💤 casi nunca se queda corto. Resultado: "clip incompleto" = casi siempre crisis. La red lo

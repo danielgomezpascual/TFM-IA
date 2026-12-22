@@ -3,7 +3,7 @@ Las cuatro FORMAS de convertir la nota del modelo en una alarma (F03.03.CHB), fi
 
 Motivo para cambiar: que cambie alguna forma de alarmar o cómo se calcula el umbral propio de cada niño.
 
-Imagen: fase_03/chbmit/img/cuatro_formas_alarma.png
+Imagen: fase_03_prediccion/chbmit/img/cuatro_formas_alarma.png
 
 Por qué hacen falta: en F03.02.CHB, con la forma A, el modelo pitaba en la calma 1,4 veces por hora, porque la nota
 de UN minuto suelto pasa de 0,5 a menudo (el EEG es ruidoso). Como una alarma de humo que salta al tostar pan.

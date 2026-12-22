@@ -2,11 +2,11 @@
 
 Motivo para cambiar: que cambie cómo se recuperan, se guardan o se usan los modelos de los pliegues.
 
-En sencillo: la validación cruzada (F04.05.TUSZ) entrenó 5 veces el clasificador, una por pliegue, pero solo guardó las
-NOTAS que puso. Para clasificar clips que no estaban entonces (los del detector en F04.07 y los de 🟢 eval en F04.08) hace
+En sencillo: la validación cruzada (F05.05.TUSZ) entrenó 5 veces el clasificador, una por pliegue, pero solo guardó las
+NOTAS que puso. Para clasificar clips que no estaban entonces (los del detector en F05.07 y los de 🟢 eval en F05.08) hace
 falta tener los 5 modelos a mano:
     - XGBoost: no se guarda. Es determinista (semilla 42): se vuelve a entrenar igual, con las mismas crisis y pesos.
-    - La red (3 semillas por pliegue): se vuelve a entrenar con la MISMA receta (misma huella que F04.05) y sus pesos se
+    - La red (3 semillas por pliegue): se vuelve a entrenar con la MISMA receta (misma huella que F05.05) y sus pesos se
       guardan en disco (redes_pliegue_<k>.pt). La siguiente vez se leen.
 Para usarlos hay dos formas:
     - 'propio': cada crisis la puntúa el modelo del pliegue que NO vio a su paciente (validación cruzada, 🟡 dev).
@@ -87,10 +87,10 @@ def modelos_pliegue(crisis, medidas, lfft, ajustes_xgb, nombre_red, receta, arqu
                     fraccion, dispositivo, carpeta, base_huella, codificador=None, reentrenar=False, progreso=None):
     """Los modelos de los 5 pliegues: {pliegue: ModeloPliegue}, y una tabla de qué se leyó y qué se entrenó.
 
-    Parámetros (los mismos que en F04.05.TUSZ, para que la huella de la red sea la misma):
+    Parámetros (los mismos que en F05.05.TUSZ, para que la huella de la red sea la misma):
         crisis: las de 🔵 train + 🟡 dev con 3 clases y su pliegue. medidas, lfft: sus 160 medidas y sus clips.
         ajustes_xgb: AJUSTES_XGBOOST_CLASIFICACION. nombre_red: NOMBRE_RED_3. receta, arquitectura, ajustes_red,
-        semillas, fraccion: los de la red. carpeta: dónde se guardan las redes. base_huella: la de F04.05.TUSZ.
+        semillas, fraccion: los de la red. carpeta: dónde se guardan las redes. base_huella: la de F05.05.TUSZ.
         codificador: el preentreno (si la receta lo usa). reentrenar: True = entrenar aunque estén guardadas.
     """
     crisis = crisis.reset_index(drop=True)

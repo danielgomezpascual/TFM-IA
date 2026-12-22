@@ -1,5 +1,5 @@
 """
-Preentreno SIN ETIQUETAS de la DCRNN de los clips (F03.06, común): aprender cómo se mueve el EEG adivinando el
+Preentreno SIN ETIQUETAS de la DCRNN de los clips (F02.08, común): aprender cómo se mueve el EEG adivinando el
 segundo siguiente, con clips de 🏥 TUSZ 🔵 train. Lo usa 🧒 CHB-MIT (F03.07.CHB) y lo podrá usar 🏥 TUSZ.
 
 Motivo para cambiar: que cambie con qué clips o cómo se preentrena, o cómo se guarda y se reutiliza el codificador.
@@ -18,5 +18,6 @@ Módulos (uno por responsabilidad):
     perdida.py    -> la pérdida del segundo siguiente y la referencia de copiar.
     entrenar.py   -> el bucle de preentreno.
     almacen.py    -> guardar/cargar el codificador y crear redes con él.
-    con_normalizacion.py -> repetir el preentreno con la normalización global y guardarlo aparte (F03.05.TUSZ).
+    con_normalizacion.py -> repetir el preentreno con la normalización global y guardarlo aparte (F04.05.TUSZ).
+    con_entrada_doble.py -> repetirlo para 🏥 TUSZ con la entrada doble (EEG + EEG − lo normal, F02.05.TUSZ), aparte.
 """

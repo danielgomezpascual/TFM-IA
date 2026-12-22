@@ -10,7 +10,7 @@ En sencillo (como cortar una película en escenas de 4 s, empezando una cada 2 s
          ⚡ otra crisis  -> si no, al menos la mitad dentro de una crisis de otro tipo (🟥 fnsz (♦️), 🟦 gnsz (🔷)...).
          💤 interictal   -> no toca ninguna franja prohibida (crisis + margen, arranque del filtro).
          🚫 excluido     -> lo demás: bordes de crisis y márgenes. No se usa ni para aprender ni para examinar en
-                            clips sueltos (en el examen en continuo, F03.16.TUSZ, sí se recorre todo).
+                            clips sueltos (en el examen en continuo, F04.16.TUSZ, sí se recorre todo).
     Un clip que toca un poco una crisis no se da por 💤: sería un 💤 "con trampa".
 """
 

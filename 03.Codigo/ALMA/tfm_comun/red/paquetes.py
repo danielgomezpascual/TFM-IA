@@ -94,5 +94,5 @@ def crear_paquete(conjunto, split, indice, n_canales=22, tamano=None, progreso=N
 def cargar_paquete(conjunto, split):
     """Abre un paquete: (matriz mmap ventanas x canales x muestras en float16, tabla índice)."""
     ruta_npy, ruta_csv = rutas_paquete(conjunto, split)
-    assert ruta_npy.exists(), f'No encuentro {ruta_npy}. Ejecuta antes F03.01 (fase_03/01_datos_red.ipynb) con CONJUNTO = {conjunto!r}.'
+    assert ruta_npy.exists(), f'No encuentro {ruta_npy}. Ejecuta antes F02.07 (fase_03/01_datos_red.ipynb) con CONJUNTO = {conjunto!r}.'
     return np.load(ruta_npy, mmap_mode='r'), pd.read_csv(ruta_csv)

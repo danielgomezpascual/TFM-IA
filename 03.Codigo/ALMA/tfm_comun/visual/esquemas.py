@@ -3,7 +3,7 @@ Esquemas explicativos (no a escala) de los periodos alrededor de una crisis.
 
 Motivo para cambiar: que cambie cómo se dibuja el esquema de periodos.
 Lo usan los notebooks que explican el preictal, el SPH, el lead-in y el margen postictal
-(fase_01/03v y fase_02/01), para que todos muestren el mismo dibujo.
+(fase_01_exploracion/03v y fase_02_preparacion/01), para que todos muestren el mismo dibujo.
 
 Imágenes: tfm_comun/imagenes/umbrales_periodos.png y tfm_comun/imagenes/esquemas_resaltar.png
 """

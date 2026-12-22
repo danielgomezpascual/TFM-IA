@@ -1,10 +1,10 @@
 """
-Cambios en la nota clip a clip antes de aplicar la regla de alarma (F03.08.TUSZ). Todos son CAUSALES.
+Cambios en la nota clip a clip antes de aplicar la regla de alarma (F04.08.TUSZ). Todos son CAUSALES.
 
 Motivo para cambiar: que cambie cómo se suaviza la nota, cómo se marcan los artefactos o cómo se calibra el umbral.
 
 Todas reciben los clips ORDENADOS (alarmas.ordenar: por fichero y tiempo) y la nota en ese mismo orden, y devuelven una
-nota nueva (array) del mismo tamaño. La regla de alarma de F03.07.TUSZ se aplica después, sin cambios.
+nota nueva (array) del mismo tamaño. La regla de alarma de F04.07.TUSZ se aplica después, sin cambios.
 """
 
 import numpy as np

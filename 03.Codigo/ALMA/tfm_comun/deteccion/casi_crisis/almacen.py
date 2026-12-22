@@ -1,5 +1,5 @@
 """
-Guardar los clips de los casi crisis aparte (un .npy por paciente) y volver a leerlos (F03.09.TUSZ → F03.10.TUSZ).
+Guardar los clips de los casi crisis aparte (un .npy por paciente) y volver a leerlos (F04.09.TUSZ → F04.10.TUSZ).
 
 Motivo para cambiar: que cambie dónde o cómo se guardan los casi crisis.
 
@@ -33,7 +33,7 @@ def guardar_casi(casi, ruta_continuo, carpeta, ruta_clips_base):
     """Copia los clips de los casi crisis a carpeta/clips/<paciente>.npy y devuelve su tabla lista para entrenar.
 
     Parámetros:
-        casi: elegir.elegir_casi() (con 'ruta_clips' y 'fila' del continuo). ruta_continuo: carpeta clips/ de F03.06.
+        casi: elegir.elegir_casi() (con 'ruta_clips' y 'fila' del continuo). ruta_continuo: carpeta clips/ de F04.06.
         ruta_clips_base: carpeta clips/ de F02.05 (entorno/rutas.ruta_clips): 'ruta_clips' sale relativa a ella.
     """
     partes = []

@@ -1,6 +1,6 @@
 """
 Probar reglas guardando las cuentas de CADA PACIENTE, elegir con el criterio y calcular la cifra por pliegues
-(F03.08.TUSZ).
+(F04.08.TUSZ).
 
 Motivo para cambiar: que cambie cómo se elige una opción y su regla, o cómo se calcula la cifra honesta por pliegues.
 
@@ -123,7 +123,7 @@ def mejora(nuevo, anterior, mejora_minima=MEJORA_MINIMA, subida_maxima=SUBIDA_FA
 
 
 def mejor_cadena(resultados, max_falsas_24h=MAX_FALSAS_24H):
-    """La cadena elegida con el CRITERIO DIRECTO, sobre la cifra por pliegues (F03.08.TUSZ, §6b).
+    """La cadena elegida con el CRITERIO DIRECTO, sobre la cifra por pliegues (F04.08.TUSZ, §6b).
 
     Parámetros:
         resultados: DataFrame con una fila por cadena y las columnas 'cadena', 'n_cambios', 'pliegues: crisis' y

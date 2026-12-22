@@ -1,5 +1,5 @@
 """
-Parámetros del preentreno sin etiquetas de la DCRNN (F03.06), fijados ANTES de mirar.
+Parámetros del preentreno sin etiquetas de la DCRNN (F02.08), fijados ANTES de mirar.
 
 Motivo para cambiar: que cambie cuántos clips se usan, de dónde salen o cómo se entrena.
 """

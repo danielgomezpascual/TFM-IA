@@ -12,7 +12,7 @@ de inicio). Eso no aporta nada a lo que explica cada notebook, así que va aquí
     print(CRONOMETRO.texto())          # al final: "Este notebook ha tardado 12,3 min"
 
 Lo PROPIO de cada notebook (sus imports de tfm_comun) se sigue escribiendo en el notebook, a la vista, para que se vea
-de dónde sale cada cosa. Primer notebook que lo usa: F03.12.TUSZ (2026-12-06).
+de dónde sale cada cosa. Primer notebook que lo usa: F04.12.TUSZ (2026-12-06).
 
 entradas_disponibles() enseña, al principio, qué datos necesita el notebook, de qué notebook salen y si ya están.
 """
@@ -51,7 +51,7 @@ def preparar_notebook(requisitos, librerias, semilla=SEMILLA):
     """Lo común al empezar: requisitos (instala lo que falte), versiones, semillas y cronómetro.
 
     Parámetros:
-        requisitos: un diccionario de entorno/requisitos.py (p. ej. REQUISITOS_FASE_03_CONTINUO_TUSZ).
+        requisitos: un diccionario de entorno/requisitos.py (p. ej. REQUISITOS_FASE_04_CONTINUO_TUSZ).
         librerias: nombres de las librerías cuya versión se enseña y se guarda (p. ej. ['numpy', 'pandas']).
         semilla: para random y numpy (las redes fijan la suya al entrenar).
     Devuelve: (versiones, cronometro): el diccionario de versiones (para configuracion.json) y un Cronometro.

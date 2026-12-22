@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se calcula la entrada de la red.
 
-Imagen: fase_02/img/clip_paso_a_paso.png (del clip a la matriz)
+Imagen: fase_02_preparacion/img/clip_paso_a_paso.png (del clip a la matriz)
 
 Qué se hace, en sencillo (como Tang et al., 2022):
     1. El clip se parte en trozos de 1 s (12 o 60 pasos).

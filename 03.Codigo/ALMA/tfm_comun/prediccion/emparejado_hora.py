@@ -3,7 +3,7 @@ Elegir el 💤 interictal de ENTRENAMIENTO a las mismas horas del día que el �
 
 Motivo para cambiar: que cambie cómo se trocea o se elige el 💤 interictal de entrenamiento.
 
-En sencillo (imagen: fase_02/chbmit/img/emparejar_por_hora.png):
+En sencillo (imagen: fase_02_preparacion/chbmit/img/emparejar_por_hora.png):
     Hay mucho más 💤 que ⏳ (unas 12 veces más). Para entrenar se usa solo una parte del 💤, la misma cantidad
     que de ⏳ (VECES = 1), y se elige A LA MISMA HORA DEL DÍA: si el ⏳ de entrenamiento cae un 30 % de noche,
     el 💤 elegido también. Así el modelo no puede aprender "dormido frente a despierto" en vez de "se acerca

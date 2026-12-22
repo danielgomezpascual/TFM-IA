@@ -8,7 +8,7 @@ Qué se mide está en caracteristicas.py; aquí solo se guarda y se lee.
     RUTA_CARACTERISTICAS_TUSZ/<conjunto>/<split>_ids.csv    id_ventana de cada fila, en el mismo orden
 
 Calcularlas lleva unos minutos (hay que leer todo el paquete); guardarlas hace que la segunda vez tarde segundos.
-Si el paquete de F03.01 cambia (otras ventanas), los id_ventana ya no coinciden y se vuelven a calcular.
+Si el paquete de F02.07 cambia (otras ventanas), los id_ventana ya no coinciden y se vuelven a calcular.
 """
 
 import numpy as np

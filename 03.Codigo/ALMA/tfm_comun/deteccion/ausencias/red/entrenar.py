@@ -33,10 +33,10 @@ def huella_pliegue(base, pliegue, pacientes, arquitectura, normalizacion, ajuste
 
 
 def pliegue_red(clips, muestra, k, base_huella, validacion=None):
-    """Todo lo que define el entrenamiento de la red del pliegue k (F03.17.TUSZ), igual cada vez que se pide.
+    """Todo lo que define el entrenamiento de la red del pliegue k (F04.17.TUSZ), igual cada vez que se pide.
 
     Parámetros:
-        clips: los de F03.14.TUSZ ya preparados (continuo/rama_pliegues.preparar_clips). muestra: máscara de la muestra.
+        clips: los de F04.14.TUSZ ya preparados (continuo/rama_pliegues.preparar_clips). muestra: máscara de la muestra.
         validacion: (pacientes con ausencias, fracción de los demás); por defecto, la de parametros.py.
     Devuelve: (posiciones en clips, filas con peso y segundos, aprende, valida, codigo de la huella).
     """
@@ -54,7 +54,7 @@ def pliegue_red(clips, muestra, k, base_huella, validacion=None):
 
 
 def base_huella(resumen_14):
-    """La parte común de la huella de las redes de la rama: de qué F03.14.TUSZ salen los clips y con qué muestra."""
+    """La parte común de la huella de las redes de la rama: de qué F04.14.TUSZ salen los clips y con qué muestra."""
     from tfm_comun.deteccion.ausencias.red import parametros as PR
     return {'fecha_f0314': resumen_14['fecha'], 'max_clips': PR.MAX_CLIPS_PACIENTE_GRUPO,
             'semilla_muestra': PR.SEMILLA_MUESTRA, 'pesos': PA.PESO_GRUPOS,

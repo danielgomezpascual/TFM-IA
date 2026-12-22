@@ -1,16 +1,16 @@
-"""Las tres versiones del clip de cada crisis (F04.07 y F04.08.TUSZ): la del neurólogo, la del continuo y la del detector.
+"""Las tres versiones del clip de cada crisis (F05.07 y F05.08.TUSZ): la del neurólogo, la del continuo y la del detector.
 
 Motivo para cambiar: que cambie qué clip representa a una crisis cuando no lo elige el neurólogo.
 
 En sencillo, de más ayuda a menos:
-    neurologo  el clip de F04.01: empieza JUSTO en el inicio que marcó el neurólogo y se corta donde marcó el final (si
+    neurologo  el clip de F05.01: empieza JUSTO en el inicio que marcó el neurólogo y se corta donde marcó el final (si
                la crisis dura menos de 12 s, el resto es relleno). Es como clasificar con la respuesta medio puesta.
-    rejilla    el clip de 12 s del examen en continuo (F03.06) donde cae el inicio marcado. Los clips del continuo van
+    rejilla    el clip de 12 s del examen en continuo (F04.06) donde cae el inicio marcado. Los clips del continuo van
                seguidos (10-22 s, 22-34 s...), así que el inicio puede caer en cualquier punto del clip, y el clip no se
                corta al acabar la crisis. Todavía se usa la marca del neurólogo para saber cuál es.
     detector   el clip del continuo con el que salta la PRIMERA alarma del detector oficial que toca la crisis: lo que
                haría la demo, sin ninguna marca del neurólogo. Si ninguna alarma toca la crisis, no hay clip.
-    detector_max  (⚠️ añadida después de mirar F04.07) de esa misma alarma, el clip con la nota MÁS ALTA del detector:
+    detector_max  (⚠️ añadida después de mirar F05.07) de esa misma alarma, el clip con la nota MÁS ALTA del detector:
                si la alarma empezó antes de la crisis (pasa mucho con las ausencias), el clip más "de crisis" suele ser
                otro. Tampoco usa ninguna marca del neurólogo.
 Al pasar de neurologo a rejilla se ve cuánto pesa "clip sin alinear y sin recortar"; de rejilla a detector, cuánto pesa
@@ -75,14 +75,14 @@ def tres_versiones(crisis_clasificacion, detector):
     """Una fila por crisis y versión (neurologo, rejilla, detector, detector_max) con el clip que le toca.
 
     Parámetros:
-        crisis_clasificacion: las crisis de una partición (filas de crisis_clasificacion_tusz.csv, F04.01).
+        crisis_clasificacion: las crisis de una partición (filas de crisis_clasificacion_tusz.csv, F05.01).
         detector: detector_oficial.alarmas_oficiales() de la misma partición (clips, crisis y alarmas del continuo).
     Devuelve: DataFrame con COLUMNAS_VERSION. origen_clips dice de qué carpeta leer el clip: 'f0205' (clips de la Fase 2)
         o 'continuo' (clips del examen en continuo). Las crisis que el detector no ve no tienen filas del detector.
     """
     anotadas = detector['crisis'].set_index('crisis_id')
     faltan = sorted(set(crisis_clasificacion.crisis_id) - set(anotadas.index))
-    assert not faltan, f'{len(faltan)} crisis no están en el continuo de la Fase 3 (p. ej. {faltan[:3]}).'
+    assert not faltan, f'{len(faltan)} crisis no están en el continuo de la Fase 4 (p. ej. {faltan[:3]}).'
     clips_de = dict(tuple(detector['clips'].groupby('file')))
     alarmas_de = dict(tuple(detector['alarmas'].groupby('file')))
     vacio = detector['alarmas'].iloc[:0]
@@ -90,7 +90,7 @@ def tres_versiones(crisis_clasificacion, detector):
     for c in crisis_clasificacion.itertuples(index=False):
         anotada = anotadas.loc[c.crisis_id]
         crisis = pd.Series({'crisis_id': c.crisis_id, 'inicio_s': float(anotada.inicio_s), 'fin_s': float(anotada.fin_s)})
-        # 1) La del neurólogo: el clip de F04.01 tal cual
+        # 1) La del neurólogo: el clip de F05.01 tal cual
         filas.append({'crisis_id': c.crisis_id, 'version': 'neurologo', 'origen_clips': 'f0205', 'ruta_clips': c.ruta_clips,
                       'fila': int(c.fila), 'clip_desde_s': float(anotada.inicio_s), 'segundos_validos': float(c.segundos_validos),
                       'relleno': bool(c.relleno), 'segundos_crisis_en_clip': float(min(c.segundos_validos, c.duracion_s)),
@@ -123,7 +123,7 @@ def filas_para_puntuar(crisis_clasificacion, versiones, version):
 def cargar_clips_version(filas, rutas):
     """Los clips (log-FFT) de unas filas que pueden venir de dos carpetas, en el orden de las filas.
 
-    rutas: {'f0205': carpeta clips/ de F02.05, 'continuo': carpeta clips/ del examen en continuo (F03.06)}.
+    rutas: {'f0205': carpeta clips/ de F02.05, 'continuo': carpeta clips/ del examen en continuo (F04.06)}.
     """
     from tfm_comun.red.clips.carga import cargar_lfft
     filas = filas.reset_index(drop=True)

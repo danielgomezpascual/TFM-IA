@@ -1,15 +1,15 @@
-"""Calcular las medidas altas de todas las crisis, guardarlas y volver a leerlas (F04.04.TUSZ).
+"""Calcular las medidas altas de todas las crisis, guardarlas y volver a leerlas (F05.04.TUSZ).
 
 Motivo para cambiar: que cambie dónde o cómo se guardan las medidas altas.
 
 Por qué se guardan: leer del EDF ~2.100 clips tarda unos minutos. Se calculan una vez y, si nada ha cambiado (mismas
-crisis de F04.01, mismo filtro y mismas bandas), se reutilizan.
+crisis de F05.01, mismo filtro y mismas bandas), se reutilizan.
 
 En disco (carpeta medidas_altas/ del notebook):
     fichas_altas_<corpus>.csv       una fila por crisis: su equipo (montaje, frecuencia), canales válidos, segundos y error
     medidas_altas_<corpus>.npy      float32 (crisis, 96), en el orden de fichas_altas
     espectros_altas_<corpus>.npy    float32 (crisis, 110): log10 medio de 1 a 110 Hz, para la figura
-    origen_altas_<corpus>.json      de qué ejecución de F04.01 salen y con qué filtro y bandas, para saber si valen
+    origen_altas_<corpus>.json      de qué ejecución de F05.01 salen y con qué filtro y bandas, para saber si valen
 """
 
 import json
@@ -35,7 +35,7 @@ def calcular(crisis, edf_de, corpus='tusz', progreso=None):
     """Lee del EDF el clip ancho de cada crisis y calcula sus medidas.
 
     Parámetros:
-        crisis: crisis_clasificacion_<corpus>.csv (F04.01), las que se quieran. edf_de: {fichero: ruta} (indice_edf()).
+        crisis: crisis_clasificacion_<corpus>.csv (F05.01), las que se quieran. edf_de: {fichero: ruta} (indice_edf()).
     Devuelve:
         (fichas, medidas, espectros) en el orden de `crisis`. Si un clip no se puede leer, su fila va con NaN y el
         motivo en fichas.error (no se para todo por un fichero).
@@ -66,7 +66,7 @@ def _rutas(carpeta, corpus):
 
 
 def guardar(carpeta, corpus, fichas, medidas, espectros, origen):
-    """Guarda las cuatro piezas. origen: dict con la fecha de F04.01 (se le añade la receta)."""
+    """Guarda las cuatro piezas. origen: dict con la fecha de F05.01 (se le añade la receta)."""
     carpeta.mkdir(parents=True, exist_ok=True)
     rutas = _rutas(carpeta, corpus)
     fichas.to_csv(rutas['fichas'], index=False)
@@ -79,7 +79,7 @@ def guardar(carpeta, corpus, fichas, medidas, espectros, origen):
 def leer(carpeta, corpus, crisis, origen):
     """(fichas, medidas, espectros) guardados, en el orden de `crisis`, si valen; si no, None (hay que calcularlos).
 
-    Valen si existen las cuatro piezas, salen de la misma ejecución de F04.01 con la misma receta y están todas las crisis.
+    Valen si existen las cuatro piezas, salen de la misma ejecución de F05.01 con la misma receta y están todas las crisis.
     """
     rutas = _rutas(carpeta, corpus)
     if not all(r.exists() for r in rutas.values()):

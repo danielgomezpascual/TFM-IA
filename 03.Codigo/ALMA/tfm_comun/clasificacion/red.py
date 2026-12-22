@@ -3,13 +3,13 @@
 Motivo para cambiar: que cambie la arquitectura de la red de clasificación.
 
 En sencillo (Tang et al., 2022, clasificación):
-    1. El codificador DCRNN (red/redes/dcrnn_clip.py, el mismo de F03.05.TUSZ) lee el clip segundo a segundo; cada
+    1. El codificador DCRNN (red/redes/dcrnn_clip.py, el mismo de F04.05.TUSZ) lee el clip segundo a segundo; cada
        canal lleva su memoria y la mezcla con la de sus vecinos del grafo.
     2. Se toma la memoria de cada canal en el ÚLTIMO segundo con señal (el relleno no cuenta).
     3. De los 16 canales, se queda con el valor más alto de cada número de la memoria (máximo): "lo más llamativo
        que ha pasado en algún canal".
     4. Una capa final convierte eso en 4 notas (una por clase). La más alta es la clase elegida.
-       Con 3 clases (F04.05.TUSZ), la arquitectura lleva n_clases = 3 y salen 3 notas.
+       Con 3 clases (F05.05.TUSZ), la arquitectura lleva n_clases = 3 y salen 3 notas.
 """
 
 import copy

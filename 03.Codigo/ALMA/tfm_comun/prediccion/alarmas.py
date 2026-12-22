@@ -3,7 +3,7 @@ De la nota del modelo a las ALARMAS, y cómo se cuentan: crisis avisadas, falsas
 
 Motivo para cambiar: que cambie el protocolo de alarma o cómo se cuentan sus aciertos y fallos.
 
-Imagen: fase_03/chbmit/img/de_nota_a_alarma.png
+Imagen: fase_03_prediccion/chbmit/img/de_nota_a_alarma.png
 
 El protocolo está fijado ANTES de ver resultados en umbrales_chbmit.py (SUAVIZADO_CAUSAL_S, UMBRAL_ALARMA,
 REFRACTARIO_S), como piden Gao 2022 y Desta 2026. En sencillo, como la alarma de humo de una cocina:

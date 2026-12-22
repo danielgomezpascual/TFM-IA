@@ -7,7 +7,7 @@ Después del adaptador (F02.05) los clips ya tienen el formato de la red, pero F
 que la red podría aprender en vez del EEG. Este paquete las arregla SIN tocar los .npy: solo añade columnas
 al reparto (reparto_final_<corpus>.csv), que es lo único que lee la Fase 3.
 
-Imagen: fase_02/tusz/img/tres_arreglos.png
+Imagen: fase_02_preparacion/tusz/img/tres_arreglos.png
 
 Módulos (uno por responsabilidad):
     descartes.py         -> qué clips no se usan nunca (señal plana) y por qué (columnas usar y motivo).

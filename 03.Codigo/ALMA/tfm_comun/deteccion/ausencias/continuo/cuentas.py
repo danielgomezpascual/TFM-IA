@@ -3,15 +3,15 @@ De unas alarmas a las CUENTAS de cada paciente: ausencias avisadas, otras crisis
 
 Motivo para cambiar: que cambie cómo se cuenta una ausencia avisada o una falsa alarma.
 
-Cómo se cuenta (el estándar de 🏥 TUSZ, "any-overlap", como F03.07.TUSZ):
+Cómo se cuenta (el estándar de 🏥 TUSZ, "any-overlap", como F04.07.TUSZ):
     - Una ausencia está AVISADA si alguna alarma la toca, aunque sea un segundo. RETRASO: desde que empieza hasta que
       salta la alarma.
     - Una alarma que toca una crisis de OTRO tipo no es falsa (hay una crisis de verdad), pero no suma ausencias.
     - Una alarma que no toca ninguna crisis:
-        · si toca una DESCARGA DUDOSA (posible punta-onda sin anotar, F03.14.TUSZ): "dudosa" (no se sabe si es falsa);
+        · si toca una DESCARGA DUDOSA (posible punta-onda sin anotar, F04.14.TUSZ): "dudosa" (no se sabe si es falsa);
         · si no: FALSA.
 Antes de contar, las alarmas de más de 5 min se trocean (parametros.DURACION_MAX_ALARMA_S): sonar siempre no sale gratis.
-Con las cuentas de cada paciente se puede sumar cualquier grupo de pacientes sin repetir nada (como en F03.08.TUSZ).
+Con las cuentas de cada paciente se puede sumar cualquier grupo de pacientes sin repetir nada (como en F04.08.TUSZ).
 """
 
 import numpy as np

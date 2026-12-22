@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que se añada o cambie una forma de normalizar en los lotes.
 
-Hace exactamente lo mismo que adaptador/normalizacion.normalizar() (F03.01 lo comprueba), pero sobre tensores, para
+Hace exactamente lo mismo que adaptador/normalizacion.normalizar() (F02.07 lo comprueba), pero sobre tensores, para
 hacerlo al servir cada lote (en la GPU si la hay) en vez de guardar una copia normalizada de cada forma:
     'ninguna'    -> tal cual (log10 de µV).
     'clip'       -> a todo el clip se le resta su nivel medio.

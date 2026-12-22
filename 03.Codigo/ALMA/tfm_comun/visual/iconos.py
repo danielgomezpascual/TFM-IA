@@ -45,7 +45,7 @@ ICONO_GRUPO = {
 # Iconos de las particiones ('todas' = dataset completo; 🔴 se reserva para avisos)
 ICONO_SPLIT = {'train': '🔵', 'dev': '🟡', 'eval': '🟢', 'todas': '⚪'}
 
-# Iconos de las clases de los tramos y ventanas (fase_02): de la calma a la crisis.
+# Iconos de las clases de los tramos y ventanas (fase_02_preparacion): de la calma a la crisis.
 # Norma: el icono va SIEMPRE con el nombre al lado ('💤 interictal'), nunca solo.
 # En las figuras de matplotlib no se usan (no dibuja bien los emojis): ahí va el nombre y el color de COLORES_PERIODO.
 ICONO_CLASE = {

@@ -3,7 +3,7 @@ Qué clips aprenden en la red de la rama: todas las ausencias y, del resto, como
 
 Motivo para cambiar: que cambie cómo se submuestrean los negativos.
 
-En sencillo: en F03.14.TUSZ hay unos 120.000 clips que pueden aprender, y solo ~380 son ausencias. A XGBoost le da
+En sencillo: en F04.14.TUSZ hay unos 120.000 clips que pueden aprender, y solo ~380 son ausencias. A XGBoost le da
 igual; a una red, cada época con todos tardaría minutos, y son 12 pliegues × 3 semillas. Como en un examen de
 prácticas: no hace falta hacer los 120.000 ejercicios, basta con unos cuantos de cada tipo y de cada persona.
 La muestra se saca UNA vez (semilla fija) y sirve para todos los pliegues: cada pliegue usa la parte que no es suya.

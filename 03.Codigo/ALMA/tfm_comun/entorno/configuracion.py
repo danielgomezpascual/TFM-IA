@@ -20,7 +20,7 @@ def leer_configuracion(ruta, notebook, conjunto, obligatorio=True, pista=''):
     """El configuracion.json de un notebook anterior, comprobando que es del mismo conjunto.
 
     Parámetros:
-        ruta: el configuracion.json.  notebook: cómo se llama, para el mensaje (p. ej. 'F03.01 (fase_03/01_datos_red.ipynb)').
+        ruta: el configuracion.json.  notebook: cómo se llama, para el mensaje (p. ej. 'F02.07 (fase_03/01_datos_red.ipynb)').
         conjunto: el conjunto de este notebook ('general', 'umbral_2min'...).
         obligatorio: True = si no existe, para con un error; False = si no existe, devuelve None (p. ej. un notebook
             con el que solo se compara si está ejecutado).
@@ -30,8 +30,8 @@ def leer_configuracion(ruta, notebook, conjunto, obligatorio=True, pista=''):
         El diccionario de la configuración, o None (solo si obligatorio=False y no existe).
 
     Ejemplo:
-        config_01 = leer_configuracion(RUTA_OUTPUTS_FASE_03_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json',
-                                       'F03.01 (fase_03/01_datos_red.ipynb)', CONJUNTO)
+        config_01 = leer_configuracion(RUTA_OUTPUTS_FASE_04_TUSZ / CONJUNTO / '01_datos_red' / 'configuracion.json',
+                                       'F02.07 (fase_03/01_datos_red.ipynb)', CONJUNTO)
     """
     if not ruta.exists():
         assert not obligatorio, f'No encuentro {ruta}. Ejecuta antes {notebook} con CONJUNTO = {conjunto!r}{pista}.'

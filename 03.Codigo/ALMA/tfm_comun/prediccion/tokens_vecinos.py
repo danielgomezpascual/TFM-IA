@@ -21,7 +21,7 @@ hueco). No se usa para lo contrario: el lead-in NO se alarga sumando el token an
 - `cerca_de_crisis_de_otro_token`: qué ventanas 💤 o ⏳ caen en los márgenes de una crisis de otro token.
 - `evidencia_contiguidad`: las cifras que justifican suponerlo.
 
-Lo usa fase_02/03_ventanas (sección 5): las ventanas marcadas se descartan, como las de amplitud.
+Lo usa fase_02_preparacion/03_ventanas (sección 5): las ventanas marcadas se descartan, como las de amplitud.
 """
 import numpy as np
 import pandas as pd

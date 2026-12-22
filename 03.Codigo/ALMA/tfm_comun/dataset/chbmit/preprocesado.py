@@ -15,7 +15,7 @@ Diferencias con TUSZ, en sencillo:
     - CHB-MIT ya está a 256 Hz: el remuestreo no cambia nada (remuestrear() devuelve la señal tal cual).
     - Los 16 canales siempre existen (F01.01.CHB lo comprobó), así que todos son válidos.
 
-Imagen: fase_02/chbmit/img/cadena_preprocesado_chbmit.png
+Imagen: fase_02_preparacion/chbmit/img/cadena_preprocesado_chbmit.png
 """
 
 import numpy as np
@@ -40,7 +40,7 @@ def preprocesar_raw(raw):
         (senal, canales_validos): matriz (16 x muestras a 256 Hz) en µV, en el orden de CANALES_COMUNES_CHBMIT,
         y 16 booleanos (todos True: en CHB-MIT los 16 canales se pueden formar siempre).
 
-    Imagen: fase_02/chbmit/img/cadena_preprocesado_chbmit.png
+    Imagen: fase_02_preparacion/chbmit/img/cadena_preprocesado_chbmit.png
     """
     validos = np.ones(len(CANALES_COMUNES_CHBMIT), dtype=bool)
     senal_uv = canales_comunes(raw) * VOLTIOS_A_MICROVOLTIOS

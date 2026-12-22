@@ -3,7 +3,7 @@ Las notas de la red general en un niño (🧒 CHB-MIT, F03.04.CHB): las del EXAM
 
 Motivo para cambiar: que cambie cómo se pone nota a un niño o qué se guarda de cada nota.
 
-Imagen: fase_03/chbmit/img/una_red_por_nino.png
+Imagen: fase_03_prediccion/chbmit/img/una_red_por_nino.png
 
 En cada ronda del niño:
     1. Su media para normalizar ('paciente') sale SOLO de los clips de su ESTUDIO de esa ronda: sin etiquetas y sin

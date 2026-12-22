@@ -16,7 +16,7 @@ Qué se guarda (en RUTA_CORPUS, una sola vez para todo el TFM)
     corpus.csv               una fila por fichero: paciente, segundos, ventanas, estado ('hecho' o el error)
 
 La señal pasa por la MISMA cadena que F02.02 (senal/preprocesado.py: montaje TCP, 256 Hz, filtro 0,5-40 Hz) y la
-MISMA entrada que F03.06 (log_fft_por_segundo), así que la red ve en el preentrenamiento lo mismo que después.
+MISMA entrada que F02.08 (log_fft_por_segundo), así que la red ve en el preentrenamiento lo mismo que después.
 
 Reglas:
     - Solo 🔵 train. 🟡 dev y 🟢 eval NUNCA (si no, el preentrenamiento habría visto a los pacientes con los que se
@@ -33,13 +33,13 @@ import numpy as np
 import pandas as pd
 
 from tfm_comun.dataset.tusz.edf import leer_edf
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_03_TUSZ
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_04_TUSZ
 from tfm_comun.red.entradas.log_fft_segundos import log_fft_por_segundo
 from tfm_comun.senal.preprocesado import preprocesar_raw
 from tfm_comun.senal.remuestreo import FS_OBJETIVO
 
 
-RUTA_CORPUS = RUTA_OUTPUTS_FASE_03_TUSZ / 'comun' / 'preentreno' / 'corpus_logfft'
+RUTA_CORPUS = RUTA_OUTPUTS_FASE_04_TUSZ / 'comun' / 'preentreno' / 'corpus_logfft'
 
 
 HORAS_MAX_PACIENTE = 2.0        # tope de señal por paciente

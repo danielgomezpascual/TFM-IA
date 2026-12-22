@@ -7,7 +7,7 @@ En sencillo, como la tensión: un 14 es alto para quien suele tener 11, y normal
 del EEG están en log-amplitud: restar la mediana de la sesión es dividir por su amplitud habitual. Así una ausencia
 débil que sube ×4 sobre SU fondo se parece más a una fuerte que sube ×10 sobre el suyo.
 
-Sin hacer trampa (lección de F03.03): la mediana se calcula con TODOS los clips de la sesión, sin mirar si son crisis o
+Sin hacer trampa (lección de F04.03): la mediana se calcula con TODOS los clips de la sesión, sin mirar si son crisis o
 no (las ausencias son pocos segundos: apenas mueven la mediana). Limitación a contar: se usa la sesión entera, también
 lo que viene después; una app usaría los primeros minutos.
 """

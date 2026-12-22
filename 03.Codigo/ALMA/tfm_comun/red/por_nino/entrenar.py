@@ -3,7 +3,7 @@ Entrenar una red de 🧒 CHB-MIT y ponerle nota a unos clips: la red general (F0
 
 Motivo para cambiar: que cambie cómo aprende la red (pérdida, optimizador, cuándo se para) o cómo se puntúa.
 
-Imagen: fase_03/chbmit/img/una_red_por_nino.png
+Imagen: fase_03_prediccion/chbmit/img/una_red_por_nino.png
 
 Cómo aprende, en sencillo (lo mismo que en la Fase 3 antigua, pero con los clips de F02.05):
     - Una ÉPOCA es pasar una vez por todos los clips de 'aprende', en lotes de 128, barajados.

@@ -3,7 +3,7 @@ Auditoría de atajos con un "alumno tramposo": ¿puede una pista que NO viene de
 
 Motivo para cambiar: que cambie cómo se mide si una pista es un atajo (la chuleta, la nota o el semáforo).
 
-En sencillo (imágenes: fase_02/chbmit/img/que_es_un_atajo.png y la_chuleta.png):
+En sencillo (imágenes: fase_02_preparacion/chbmit/img/que_es_un_atajo.png y la_chuleta.png):
     Un ATAJO es una pista fácil que acierta la clase sin entender nada. Como un alumno que no estudia el temario
     pero descubre que las preguntas impresas en papel azul siempre son "verdadero": saca buena nota en ese
     examen, pero no sabe nada. Si a una red le dejamos un atajo así (la hora del día, un pitido de una máquina...),

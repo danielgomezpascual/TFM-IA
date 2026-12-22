@@ -6,7 +6,7 @@ Motivo para cambiar: que cambie una banda, una medida, una normalización o un a
 Todo se fija AQUÍ, ANTES de ver el examen. Si se eligiera mirando el examen (probar 20 ajustes y quedarse con el que
 mejor sale), la nota saldría inflada: sería como repetir un examen hasta aprobarlo.
 
-Imagen: fase_03/chbmit/img/de_clip_a_medidas.png
+Imagen: fase_03_prediccion/chbmit/img/de_clip_a_medidas.png
 """
 
 # Bandas de frecuencia (Hz), [desde, hasta). El clip de F02.05 tiene de 1 a 40 Hz, de 1 en 1 (40 columnas).
@@ -25,7 +25,7 @@ MEDIDAS = {
     'variacion': 'cuánto sube y baja la banda de un segundo a otro dentro del clip (desviación típica)',
 }
 
-# Normalizaciones (F02.05, F03.01) que se calculan. La PRINCIPAL se fija antes de mirar: 'ninguna', porque F02.05
+# Normalizaciones (F02.05, F02.07) que se calculan. La PRINCIPAL se fija antes de mirar: 'ninguna', porque F02.05
 # vio que el volumen real separa más las clases en 🧒 CHB-MIT (0,58 frente a 0,53 con 'clip'). 'clip' se mira solo
 # como comprobación. 'paciente' no se usa: en un modelo por niño, restar la media del niño mueve todos sus clips
 # lo mismo y los árboles no cambian. 'clip_canal' borra casi toda la diferencia (F02.05), así que tampoco.

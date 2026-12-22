@@ -1,4 +1,4 @@
-"""Las medidas de las frecuencias altas de un clip ancho (F04.04.TUSZ): 96 números por crisis y su espectro medio.
+"""Las medidas de las frecuencias altas de un clip ancho (F05.04.TUSZ): 96 números por crisis y su espectro medio.
 
 Motivo para cambiar: que cambie qué se mide de las frecuencias altas.
 
@@ -9,7 +9,7 @@ En sencillo, con el clip ancho de una crisis (16 canales × hasta 12 s, de clip_
          nivel      la media (cuánto músculo hay)
          variacion  la desviación típica entre segundos (si sube y baja o es constante)
          cociente   el nivel de la banda MENOS el de 1-30 Hz (cuánto músculo "para lo que hay de cerebro")
-    3. 3 medidas × 2 bandas × 16 canales = 96 números. Orden de las columnas: medida, banda, canal (como F03.02).
+    3. 3 medidas × 2 bandas × 16 canales = 96 números. Orden de las columnas: medida, banda, canal (como F04.02).
 Además, el espectro medio de la crisis (media de canales y segundos, 1-110 Hz) para la figura de §5.
 """
 

@@ -1,5 +1,5 @@
 """
-Resultados publicados de detección de crisis en 🏥 TUSZ, para compararlos con nuestro examen final (F03.13.TUSZ).
+Resultados publicados de detección de crisis en 🏥 TUSZ, para compararlos con nuestro examen final (F04.13.TUSZ).
 
 Motivo para cambiar: que se añada o se corrija un artículo (cifras, versión de TUSZ, forma de medir).
 

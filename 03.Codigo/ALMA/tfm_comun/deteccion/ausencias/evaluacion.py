@@ -8,7 +8,7 @@ En sencillo:
                           al aire; 1 = perfecto). Se da frente a cada tipo de negativo por separado, porque cada uno
                           responde a una pregunta distinta (ver comparaciones()).
     control del montaje   la misma AUROC, pero comparando solo clips del MISMO montaje. Si cae mucho, el modelo usaba
-                          el montaje como atajo (F03.14.TUSZ §10).
+                          el montaje como atajo (F04.14.TUSZ §10).
     ausencias detectadas  con el umbral que deja pasar solo el 5 % del 💤 de los mismos pacientes, qué parte de las
                           ausencias tiene al menos un clip por encima. Sirve para comparar dos detectores en igualdad.
 El intervalo de confianza sortea PACIENTES (deteccion/metricas.intervalo_auc), no clips.

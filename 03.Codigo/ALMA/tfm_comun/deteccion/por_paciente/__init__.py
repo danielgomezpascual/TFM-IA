@@ -1,18 +1,18 @@
 """
-Detector por paciente en 🏥 TUSZ (F03.11.TUSZ): el detector general "vive" con cada paciente, aprende de sus sesiones
+Detector por paciente en 🏥 TUSZ (F04.11.TUSZ): el detector general "vive" con cada paciente, aprende de sus sesiones
 pasadas y se examina en las siguientes, como pasaría en la app.
 
 Motivo para cambiar: que cambie cómo se adapta el detector a cada paciente o cómo se examina.
 
-Imagen pendiente: fase_03/tusz/img/detector_por_paciente.png
+Imagen pendiente: fase_04_deteccion/tusz/img/detector_por_paciente.png
 
 En sencillo (como el reconocimiento de voz del móvil, que al principio entiende a todos y con el uso aprende tu voz):
-    1. Al principio, el paciente usa el detector GENERAL (el de F03.10.TUSZ + la cadena de F03.08.TUSZ).
+    1. Al principio, el paciente usa el detector GENERAL (el de F04.10.TUSZ + la cadena de F04.08.TUSZ).
     2. Cada vez que tiene una crisis confirmada, su detector se AFINA con lo que ya ha vivido: sus crisis y su EEG
        normal (sobre todo el que daba falsas alarmas).
     3. El examen es siempre HACIA DELANTE: cada sesión se examina con lo aprendido en las sesiones de ANTES.
 
-    notas en continuo de 🟡 dev (F03.10.TUSZ) + redes y XGBoost generales
+    notas en continuo de 🟡 dev (F04.10.TUSZ) + redes y XGBoost generales
         ──► sesiones.py: qué pacientes sirven, en qué orden van sus sesiones y qué aprende cada una (los "planes")
         ──► aprender.py: los clips con los que se afina (sus crisis y su EEG normal) y cuánto pesa cada uno
         ──► recortes.py: más ejemplos de sus crisis, cortando los clips desplazados unos segundos (aumento de datos)

@@ -1,5 +1,5 @@
 """
-Qué casi crisis usa cada variante del reentreno y cuánto pesa cada uno (F03.10.TUSZ).
+Qué casi crisis usa cada variante del reentreno y cuánto pesa cada uno (F04.10.TUSZ).
 
 Motivo para cambiar: que cambie cómo se convierte una receta de parametros.VARIANTES_CASI en filas y pesos.
 

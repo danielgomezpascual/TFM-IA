@@ -92,7 +92,7 @@ def equilibrar_por_paciente(ventanas, ratio=1.0, semilla=SEMILLA, exacto=True):
         exacto=True:  90 / 1.800 -> 90 / 90 · 90 / 40 -> 40 / 40 · 90 / 0 -> nada · 0 / 500 -> nada.
         exacto=False: 90 / 1.800 -> 90 / 90 · 90 / 40 -> 90 / 40 · 90 / 0 -> 90 / 0 · 0 / 500 -> nada.
 
-    Por qué exacto (lo detectó fase_02/05_auditoria_atajos): si un paciente aporta más ⏳ que 💤, saber de qué
+    Por qué exacto (lo detectó fase_02_preparacion/05_auditoria_atajos): si un paciente aporta más ⏳ que 💤, saber de qué
     paciente es una ventana ayuda a adivinar su clase, y cualquier rasgo fijo del paciente (equipo, canales a 0)
     se convierte en una pista. Con el equilibrado exacto, ningún paciente "tira" hacia una clase.
 

@@ -1,5 +1,5 @@
 """
-Elegir los casi crisis en el EEG continuo de 🔵 train (F03.09.TUSZ).
+Elegir los casi crisis en el EEG continuo de 🔵 train (F04.09.TUSZ).
 
 Motivo para cambiar: que cambie la regla para decidir qué clips son casi crisis.
 
@@ -45,7 +45,7 @@ def elegir_casi(clips, nota, crisis, nota_minima=NOTA_MINIMA_CASI, margen_s=MARG
     """Los casi crisis: una fila por clip elegido (las columnas de `clips` + nota, distancia_s, lado).
 
     Parámetros:
-        clips: los clips del continuo de 🔵 train (F03.06: file, patient, clip_desde_s, segundos_validos, clase, pico_uv...).
+        clips: los clips del continuo de 🔵 train (F04.06: file, patient, clip_desde_s, segundos_validos, clase, pico_uv...).
         nota: la nota del detector actual para cada clip (mismo orden). crisis: las crisis de esos ficheros.
     """
     distancia, lado = distancia_a_crisis(clips, crisis)

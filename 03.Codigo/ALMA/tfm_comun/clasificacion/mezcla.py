@@ -1,11 +1,11 @@
-"""Mezcla de dos modelos de clasificación: la media de sus probabilidades (F04.03.TUSZ §8b).
+"""Mezcla de dos modelos de clasificación: la media de sus probabilidades (F05.03.TUSZ §8b).
 
 Motivo para cambiar: que cambie cómo se juntan las notas de dos modelos.
 
 En sencillo: cada crisis tiene, de cada modelo, una probabilidad para cada clase. La mezcla pone a cada clase la media
 (con peso) de las dos probabilidades y elige la más alta. Si un modelo duda y el otro lo tiene claro, gana el que lo
 tiene claro; si se equivocan en crisis distintas, se corrigen el uno al otro. Es la misma receta que el detector de
-F03.10.TUSZ (DCRNN + XGBoost).
+F04.10.TUSZ (DCRNN + XGBoost).
 """
 
 import numpy as np

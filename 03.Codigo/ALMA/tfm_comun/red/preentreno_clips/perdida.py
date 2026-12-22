@@ -1,5 +1,5 @@
 """
-La pérdida del preentreno: cuánto se equivoca la red al adivinar el espectro del segundo siguiente (F03.06).
+La pérdida del preentreno: cuánto se equivoca la red al adivinar el espectro del segundo siguiente (F02.08).
 
 Motivo para cambiar: que cambie qué se adivina o cómo se mide el error.
 

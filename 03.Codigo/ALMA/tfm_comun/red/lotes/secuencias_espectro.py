@@ -4,9 +4,9 @@ Motivo para cambiar: que cambie cómo se juntan, se normalizan o se colocan en m
 
 Imagen: fase_03/img/arquitectura_cnn_gru.png (arriba: de las 15 ventanas al lote que entra en la red)
 
-Por qué no se usa el Dataset de F03.01 (red/ventanas/)
+Por qué no se usa el Dataset de F02.07 (red/ventanas/)
 ======================================================
-F03.01 sirve ventanas sueltas de 4 s, en bruto, desde el paquete en disco. F03.03 decidió que la red recibe
+F02.07 sirve ventanas sueltas de 4 s, en bruto, desde el paquete en disco. F03.03 decidió que la red recibe
 60 s de contexto y a cada paciente comparado consigo mismo. Aquí:
     - cada ventana de 4 s se guarda UNA sola vez (su entrada, red/entradas/), aunque forme parte del
       contexto de muchas filas (dos ⏳ seguidas comparten 14 de sus 15 ventanas);

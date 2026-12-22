@@ -3,7 +3,7 @@
 
 Motivo para cambiar: que cambie cómo se compara un modelo con el azar.
 
-Imagen: fase_03/chbmit/img/el_predictor_al_azar.png
+Imagen: fase_03_prediccion/chbmit/img/el_predictor_al_azar.png
 
 1. Las ALARMAS frente a un "predictor al azar" (idea de Schelter et al., 2006; Snyder et al., 2008).
    En sencillo: si una alarma suena mucho, también "acierta" crisis por casualidad. La pregunta es: ¿con qué

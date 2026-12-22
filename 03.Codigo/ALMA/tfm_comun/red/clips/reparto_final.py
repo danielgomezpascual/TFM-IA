@@ -15,7 +15,7 @@ CLASE_POSITIVA = {'tusz': 'ictal', 'chbmit': 'preictal'}   # lo que se detecta (
 
 
 def ruta_reparto_final(corpus):
-    """outputs/fase_02/<corpus>/06_listo_red/reparto_final_<corpus>.csv"""
+    """outputs/fase_02_preparacion/<corpus>/06_listo_red/reparto_final_<corpus>.csv"""
     return carpeta_corpus(2, corpus) / '06_listo_red' / f'reparto_final_{corpus}.csv'
 
 
@@ -23,7 +23,7 @@ def leer_reparto_final(corpus):
     """El reparto final de un corpus. Si falta, dice qué notebook ejecutar."""
     ruta = ruta_reparto_final(corpus)
     nombre = {'tusz': 'TUSZ', 'chbmit': 'CHB'}[corpus]
-    assert ruta.exists(), f'No encuentro {ruta}. Ejecuta antes F02.06.{nombre} (fase_02/{corpus}/06_listo_para_red_{corpus}.ipynb).'
+    assert ruta.exists(), f'No encuentro {ruta}. Ejecuta antes F02.06.{nombre} (fase_02_preparacion/{corpus}/06_listo_para_red_{corpus}.ipynb).'
     return pd.read_csv(ruta, low_memory=False)
 
 

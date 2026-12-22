@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie la duración del clip, el paso, las frecuencias o los mínimos.
 
-Imagen: fase_02/img/clip_paso_a_paso.png (de un clip a la matriz pasos × canales × frecuencias)
+Imagen: fase_02_preparacion/img/clip_paso_a_paso.png (de un clip a la matriz pasos × canales × frecuencias)
 
 Por qué un clip distinto en cada corpus (como Tang et al., 2022, que prueba 12 y 60 s):
     - 🏥 TUSZ = DETECTAR (¿hay crisis ahora?). Las crisis pueden ser muy cortas (🟩 absz (🔹) dura unos 6 s de
@@ -22,6 +22,15 @@ FRECUENCIA_MIN_HZ = 1                 # 0 Hz (el nivel medio) no dice nada del r
 FRECUENCIA_MAX_HZ = 40                # la señal de F02.02 viene filtrada a 0,5-40 Hz
 
 
+SALTO_CRISIS_S = {'tusz': 2}          # 🏥 TUSZ, tramos ⚡ ictal (con su contexto de F02.01.TUSZ): un clip cada 2 s, con
+                                      # solape, para que la crisis caiga en cualquier posición del clip, como en un
+                                      # fichero real (plan "crisis débiles y cortas", 2026-12-10). El resto, sin solape
+
+
+MIN_SEGUNDOS_CRISIS_CLIP = 2          # un clip de un tramo ⚡ cuenta como crisis si lleva al menos 2 s de crisis (o la
+                                      # crisis entera, si dura menos); con menos, es casi todo contexto y no se usa
+
+
 MIN_SEGUNDOS_CLIP = 2                 # un clip corto (final de un tramo, crisis corta) se guarda si tiene al menos 2 s
                                       # de señal; el resto se rellena con ceros (la absz más corta de TUSZ dura 2,4 s)
 
@@ -34,7 +43,8 @@ UMBRAL_PLANO_UV = 10                  # SOLO para marcar: clips cuyo valor más 
                                       # Un EEG real siempre se mueve más: es un equipo desconectado o apagado (señal plana)
 
 
-FORMATO_CLIPS = 'log10_sin_normalizar_v2'   # qué hay en los .npy de clips/. Si cambia, hay que repetir F02.05 entero
+FORMATO_CLIPS = 'log10_sin_normalizar_v3'   # qué hay en los .npy de clips/. Si cambia, hay que repetir F02.05 entero
+                                             # v3 (2026-12-11): ⚡ de 🏥 TUSZ con contexto y solape (SALTO_CRISIS_S)
 
 
 AMPLITUD_MINIMA = 1e-6                # suelo antes del logaritmo (log10(0) no existe)

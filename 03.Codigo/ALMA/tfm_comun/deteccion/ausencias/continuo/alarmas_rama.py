@@ -4,7 +4,7 @@ detectores en una sola lista.
 
 Motivo para cambiar: que cambie cómo salen las alarmas del detector de ausencias o cómo se juntan las de dos detectores.
 
-La regla es la misma de F03.07.TUSZ (deteccion/continuo/alarmas.alarmas): umbral, clips seguidos por encima y fusión.
+La regla es la misma de F04.07.TUSZ (deteccion/continuo/alarmas.alarmas): umbral, clips seguidos por encima y fusión.
 Solo cambia la cuenta del tiempo, porque los clips se pisan:
     - Dos clips son "seguidos" si el segundo empieza 2 s después del primero (no 4).
     - Una alarma acaba donde acaba su último clip (2 s más tarde de lo que diría el salto) y se sabe al acabar el clip.

@@ -10,6 +10,9 @@ En sencillo: un clip "plano" es un trozo en el que el equipo estaba desconectado
 MOTIVO_PLANO = 'plano (equipo desconectado)'
 
 
+MOTIVO_DUDOSO = 'descarga dudosa (fuera del 💤 de entrenamiento)'
+
+
 SIN_MOTIVO = '—'          # el clip se usa con normalidad (un guion, y no vacío, para que el CSV se lea siempre como texto)
 
 
@@ -27,3 +30,14 @@ def marcar_planos(tabla):
     tabla['motivo'] = SIN_MOTIVO
     tabla.loc[plano, 'motivo'] = MOTIVO_PLANO
     return tabla
+
+
+def dudosos_interictales(tabla):
+    """Máscara de los clips 💤 que tocan una descarga dudosa (columna 'dudoso' de F02.05; False si no está).
+
+    En sencillo: posible punta-onda sin anotar dentro del 💤 (F02.05 la marca con una regla sobre la señal). Si
+    entrenara como 💤, la red aprendería "esto no es crisis" justo con lo más parecido a una ausencia. Así que no
+    entrena (ni como reserva); para EXAMINAR se queda, porque en la vida real también aparece.
+    """
+    dudoso = tabla['dudoso'].fillna(False).astype(bool) if 'dudoso' in tabla else False
+    return (tabla['clase'] == 'interictal') & dudoso

@@ -3,7 +3,7 @@ Qué clips usa la red general de 🧒 CHB-MIT para aprender, para validar y para
 
 Motivo para cambiar: que cambie qué clips entran en la red general o cuánto pesa cada uno.
 
-Imagen: fase_03/chbmit/img/una_red_por_nino.png
+Imagen: fase_03_prediccion/chbmit/img/una_red_por_nino.png
 
 PARA APRENDER (clips_aprender):
     De cada niño se cogen los clips de su ESTUDIO (F02.06.CHB: entrenar y peso > 0), juntando todas sus rondas y

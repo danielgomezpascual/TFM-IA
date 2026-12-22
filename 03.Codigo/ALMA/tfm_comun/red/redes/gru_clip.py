@@ -3,7 +3,7 @@ Red GRU que lee un clip de F02.05 segundo a segundo (F03.04.CHB): la primera red
 
 Motivo para cambiar: que cambie la arquitectura de esta red.
 
-Imagen: fase_03/chbmit/img/gru_lee_el_clip.png
+Imagen: fase_03_prediccion/chbmit/img/gru_lee_el_clip.png
 
 En sencillo, como quien escucha una canción y se va acordando de lo que ha sonado:
     1. Cada segundo del clip son 16 canales × 40 frecuencias = 640 números. Una capa los resume en `resumen_paso`

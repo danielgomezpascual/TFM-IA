@@ -3,7 +3,7 @@ GRU desde cero con el entrenamiento elegido en cada ronda de cada niño, solo co
 
 Motivo para cambiar: que cambie cómo se elige el entrenamiento de cada niño.
 
-Imagen: fase_03/chbmit/img/elegir_entrenamiento.png
+Imagen: fase_03_prediccion/chbmit/img/elegir_entrenamiento.png
 
 En cada ronda de un niño:
     1. Para cada forma de entrenar (CONFIGS_GRU: épocas × tamaño de la memoria) se hacen las minirrondas: sin cada

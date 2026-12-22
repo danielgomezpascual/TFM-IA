@@ -52,7 +52,7 @@ def preprocesar_raw(raw):
 
     Qué hace:
         Monta el TCP de 22 canales (senal_tcp), pasa de V a µV (x 10⁶) y llama a preprocesar().
-        Es la función que usa fase_02/02_preprocesado para cada fichero.
+        Es la función que usa fase_02_preparacion/02_preprocesado para cada fichero.
 
     Parámetros:
         raw: mne.io.Raw referencial de TUSZ, leído con leer_edf() (dataset/tusz/edf.py).

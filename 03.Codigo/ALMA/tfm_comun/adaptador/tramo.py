@@ -5,7 +5,7 @@ Motivo para cambiar: que cambie el ORDEN de los pasos del adaptador (cada paso e
     .npy de F02.02 ──► 16 canales comunes ──► (quitar agujas, si F02.04.CHB lo pidió) ──► cortar en clips
                    ──► log-FFT de cada segundo ──► (clips, pasos, 16, 40) en float16, SIN normalizar (se normaliza al cargar)
 
-Imagen: fase_02/img/que_hace_el_adaptador.png
+Imagen: fase_02_preparacion/img/que_hace_el_adaptador.png
 """
 
 import numpy as np

@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se codifican las pistas.
 
-Imagen: fase_02/img/fuerza_por_franjas.png (codificación por franjas)
+Imagen: fase_02_preparacion/img/fuerza_por_franjas.png (codificación por franjas)
 
 Regla de oro: la codificación se AJUSTA con 🔵 train y se APLICA igual a 🟡 dev y 🟢 eval (si se usaran sus
 etiquetas para codificar, se haría trampa).

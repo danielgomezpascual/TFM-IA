@@ -1,10 +1,10 @@
 """
-Parámetros del detector por paciente (F03.11.TUSZ): todo se fija AQUÍ, antes de mirar.
+Parámetros del detector por paciente (F04.11.TUSZ): todo se fija AQUÍ, antes de mirar.
 
 Motivo para cambiar: que cambie qué pacientes entran, cómo se afina el detector o qué recetas se prueban.
 
-⚠️ 🟡 dev ya se ha usado para elegir reglas (F03.07-F03.10.TUSZ): esto es un ESTUDIO DE DESARROLLO. El procedimiento
-que gane se aplicará tal cual a los pacientes de 🟢 eval al cerrar la Fase 3.
+⚠️ 🟡 dev ya se ha usado para elegir reglas (F04.07-F04.10.TUSZ): esto es un ESTUDIO DE DESARROLLO. El procedimiento
+que gane se aplicará tal cual a los pacientes de 🟢 eval al cerrar la Fase 4.
 """
 
 CARPETA = '11_por_paciente'
@@ -18,7 +18,7 @@ MIN_CRISIS_PASADO = 1
 # ---- Los clips con los que se afina (aprender.py) ----
 MIN_SEGUNDOS_CRISIS = 6       # un clip ⚡ enseña si tiene al menos 6 de sus 12 s de crisis (sus bordes son dudosos).
                               # Si una crisis no tiene ninguno así (muy corta), se usa su clip con más crisis.
-MARGEN_CRISIS_S = 60          # el 💤 que enseña está a más de 60 s de cualquier crisis (como los casi crisis, F03.09)
+MARGEN_CRISIS_S = 60          # el 💤 que enseña está a más de 60 s de cualquier crisis (como los casi crisis, F04.09)
 NOTA_CASI_PROPIA = 0.50       # el 💤 del paciente con nota general ≥ 0,50 son SUS casi crisis: entran todos (hasta el tope)
 MAX_INTERICTAL = 3000         # como mucho 3000 clips 💤 por afinado (sus casi crisis primero; el resto, al azar)
 SEMILLA_MUESTRA = 42
@@ -38,13 +38,13 @@ PASO_RECORTE_S = 3            # recortes desplazados: clips que empiezan 3, 6 y 
 PROBABILIDAD_TAPAR_CANAL = 0.10   # tapado: cada canal de cada clip se apaga con probabilidad 0,10 (1 de cada 10)
 
 # ---- La escalera: una receta por peldaño, UN cambio cada vez ----
-#   p0_general   -> el detector general (F03.10 + cadena F03.08); la retroalimentación empieza de cero en el examen.
+#   p0_general   -> el detector general (F04.10 + cadena F04.08); la retroalimentación empieza de cero en el examen.
 #   p1_memoria   -> + la retroalimentación RECUERDA el umbral de las sesiones anteriores (la app no se "resetea").
 #   p2_red_propia -> + la DCRNN afinada con sus sesiones pasadas (el XGBoost sigue siendo el general).
 #   p3_xgb_propio -> + el XGBoost también aprende de él (árboles propios).
 #   p4_recortes  -> + recortes desplazados de sus crisis al afinar.
 #   p5_tapado    -> + tapar canales al azar al afinar.
-# Cada receta se monta sobre lo que se QUEDÓ antes (como la escalera de F03.08.TUSZ): si un cambio no mejora, el
+# Cada receta se monta sobre lo que se QUEDÓ antes (como la escalera de F04.08.TUSZ): si un cambio no mejora, el
 # siguiente peldaño no lo lleva. Excepción: p3-p5 son mejoras del afinado y necesitan la red propia, así que la
 # llevan aunque p2 no se quedara (se dice en la tabla).
 RECETA_BASE = {'memoria': False, 'red_propia': False, 'xgb_propio': False, 'recortes': False, 'tapado': False}

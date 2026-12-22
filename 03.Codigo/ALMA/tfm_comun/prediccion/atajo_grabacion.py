@@ -41,7 +41,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_03_TUSZ
+from tfm_comun.entorno.rutas import RUTA_OUTPUTS_FASE_01_TUSZ, RUTA_OUTPUTS_FASE_04_TUSZ
 from tfm_comun.prediccion.contextos.disponibilidad import inicio_tramo_s
 
 RUTA_CRISIS = RUTA_OUTPUTS_FASE_01_TUSZ / '01_inventario' / 'crisis_tusz.csv'
@@ -67,7 +67,7 @@ def sesion_y_token(ficheros):
 
 def crisis_de_sesiones(ruta=RUTA_CRISIS):
     """Las crisis del inventario de F01.01, con su sesión ('aaaaaajy_s003'), token (int), inicio y fin (s del fichero)."""
-    assert ruta.exists(), f'No está {ruta}. Ejecuta antes F01.01 (fase_01/01_inventario_tusz.ipynb).'
+    assert ruta.exists(), f'No está {ruta}. Ejecuta antes F01.01 (fase_01_exploracion/01_inventario_tusz.ipynb).'
     crisis = pd.read_csv(ruta)
     sesion, token = sesion_y_token(crisis.file)
     return pd.DataFrame({'sesion': sesion, 'token': token, 'file': crisis.file.astype(str),
@@ -201,7 +201,7 @@ def leer_decision_red(conjunto, config_03, sufijo=''):
         dict con contexto_s, normalizacion, muestreo, montaje_entrenamiento, reserva_por_sesion (bool: si las ventanas
         excluyen también la reserva por sesión), origen ('F03.03b' o 'F03.03'), texto y config_03b (o None).
     """
-    ruta = RUTA_OUTPUTS_FASE_03_TUSZ / conjunto / (NOMBRE_CARPETA_03B + sufijo) / 'configuracion_tusz.json'
+    ruta = RUTA_OUTPUTS_FASE_04_TUSZ / conjunto / (NOMBRE_CARPETA_03B + sufijo) / 'configuracion_tusz.json'
     if ruta.exists():
         config_03b = json.loads(ruta.read_text(encoding='utf-8'))
         assert config_03b.get('conjunto') == conjunto, f'{ruta} es de otro conjunto ({config_03b.get("conjunto")}).'

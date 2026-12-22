@@ -3,7 +3,7 @@ Las filas de cada examen y de su entrenamiento en 🏥 TUSZ: qué aprende cada m
 
 Motivo para cambiar: que cambie qué particiones o pliegues entrenan y cuáles se examinan.
 
-Tres exámenes (imagen pendiente: fase_03/tusz/img/tres_examenes.png):
+Tres exámenes (imagen pendiente: fase_04_deteccion/tusz/img/tres_examenes.png):
     'dev'      : aprende con 🔵 train            -> examen en 🟡 dev (sirve para ELEGIR ajustes).
     'eval'     : aprende con 🔵 train + 🟡 dev    -> examen en 🟢 eval (el examen final, una sola vez).
     'pliegue_k': aprende con los otros pliegues de 🔵 train + 🟡 dev -> examen en el pliegue k (F02.03.TUSZ).

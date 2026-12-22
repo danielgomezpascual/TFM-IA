@@ -5,7 +5,7 @@ Motivo para cambiar: que se añada un artículo o se corrija una cifra al revisa
 
 Leído el 2026-12-02 con lectura automática del texto (comprobar en el PDF antes de citar en la memoria):
 - Truong et al. 2018, Neural Networks 105:104-111 (arXiv 1707.01976), tabla II. 13 pacientes. Validación: dejar
-  fuera una crisis; interictal repartido al azar. SOP 30 min, SPH 5 min. Global: 81,2 % y 0,16 FA/h.
+  fuera una crisis; interictal en bloques seguidos según su código (el artículo dice al azar). SOP 30 min, SPH 5 min. Global: 81,2 % y 0,16 FA/h.
 - Gao et al. 2022, IEEE JTEHM 10 (PMC8936768). 16 pacientes. Dejar fuera una crisis; no evalúa crisis a < 15 min de
   la anterior. SOP 30 min, SPH 1 min. Global: 93,3 % y 0,007 FA/h. No da AUC.
 Ninguno de los dos da AUC por paciente: con ellos solo se comparan crisis avisadas y falsas alarmas.
@@ -31,7 +31,7 @@ GAO_2022 = pd.DataFrame([
 
 ARTICULOS = {
     'Truong 2018': {'tabla': TRUONG_2018, 'global': (0.812, 0.16),
-                    'como': 'dejar fuera una crisis; interictal al azar; 13 pacientes elegidos'},
+                    'como': 'dejar fuera una crisis; interictal en bloques seguidos; 13 pacientes elegidos'},
     'Gao 2022': {'tabla': GAO_2022, 'global': (0.933, 0.007),
                  'como': 'dejar fuera una crisis; no evalúa crisis a < 15 min de la anterior; 16 pacientes'},
 }

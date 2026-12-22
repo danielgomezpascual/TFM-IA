@@ -1,4 +1,4 @@
-"""Ventanas: cómo le llegan a PyTorch las ventanas sueltas de 4 s en bruto (F03.01).
+"""Ventanas: cómo le llegan a PyTorch las ventanas sueltas de 4 s en bruto (F02.07).
 
 Imagen: fase_03/img/del_indice_al_lote.png (del índice de ventanas al lote que entra en la red)
 

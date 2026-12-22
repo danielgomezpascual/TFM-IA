@@ -24,7 +24,7 @@ Peine de armónicos: si varias agujas caen en múltiplos de una misma frecuencia
 Por qué importa en la predicción: si una aguja sale solo en el ⏳ preictal o solo en el 💤 interictal de un
 paciente, un modelo podría aprender "si hay pitido, es preictal" en vez de la crisis. Es un atajo.
 
-Imagen: fase_02/chbmit/img/pico_estrecho.png
+Imagen: fase_02_preparacion/chbmit/img/pico_estrecho.png
 """
 
 import numpy as np

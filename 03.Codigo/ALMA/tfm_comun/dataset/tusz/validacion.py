@@ -17,10 +17,12 @@ En sencillo:
         3. pliegues_por_tipo(): los pacientes de 🔵 train + 🟡 dev se reparten en N_PLIEGUES grupos, cada
            paciente entero en uno, colocando primero a los que tienen los tipos de crisis más raros para que
            cada pliegue tenga de todo.
+        4. pliegues_uno_fuera(): para un tipo con pocos pacientes (🟩 absz (🔹): 12 en train + dev), además, un
+           pliegue por paciente ("dejar fuera uno"), para medir ese tipo paciente a paciente (2026-12-10).
 
     Para EXAMINAR no se elige nada: se usa todo el 💤, para que las falsas alarmas por hora sean las reales.
 
-Imagen: fase_02/tusz/img/entrenar_y_examinar.png y fase_02/tusz/img/pliegues_por_paciente.png
+Imagen: fase_02_preparacion/tusz/img/entrenar_y_examinar.png y fase_02_preparacion/tusz/img/pliegues_por_paciente.png
 """
 
 import numpy as np
@@ -48,6 +50,11 @@ def _restar(inicio, fin, prohibidos):
     return [(a, b) for a, b in libres if b - a > 0]
 
 
+def _margen(margen, tipos):
+    """Margen de cada crisis: un número igual para todas, o una función tipos -> márgenes (margenes.margenes_s)."""
+    return np.asarray(margen(tipos), dtype=float) if callable(margen) else float(margen)
+
+
 def zonas_dudosas(edfs, crisis, margen_antes_s, margen_despues_s, descarte_inicio_s):
     """Por fichero, los intervalos (segundos del fichero) en los que el 💤 interictal no es fiable.
 
@@ -63,7 +70,9 @@ def zonas_dudosas(edfs, crisis, margen_antes_s, margen_despues_s, descarte_inici
 
     Parámetros:
         edfs: edfs_tusz.csv (F01.01.TUSZ): 'file' y 'edf_dur_s'.
-        crisis: crisis_tusz.csv (F01.01.TUSZ): 'file', 'start' y 'stop' (TODAS, también las descartadas).
+        crisis: crisis_tusz.csv (F01.01.TUSZ): 'file', 'start', 'stop' y 'label' (TODAS, también las descartadas).
+        margen_antes_s, margen_despues_s: un número (s) o una función que recibe los tipos ('label') y devuelve el
+            margen de cada crisis (dataset/tusz/margenes.py: 1 min en 🟩 absz, 5 min el resto).
     Devuelve:
         dict {fichero: [(a, b), ...]} con los intervalos dudosos, en segundos del fichero.
     Ejemplo: t001 (300 s) con una crisis en el segundo 30 y t000 (300 s) justo antes -> en t000 son dudosos
@@ -77,8 +86,8 @@ def zonas_dudosas(edfs, crisis, margen_antes_s, margen_despues_s, descarte_inici
     desfase = e.set_index('file').desfase_s
     c = crisis[crisis.file.isin(desfase.index)].copy()
     c['sesion'] = c.file.str.rsplit('_', n=1).str[0]
-    c['a'] = c.file.map(desfase) + c.start - margen_antes_s                       # en segundos de la sesión
-    c['b'] = c.file.map(desfase) + c.stop + margen_despues_s
+    c['a'] = c.file.map(desfase) + c.start - _margen(margen_antes_s, c.label)     # en segundos de la sesión
+    c['b'] = c.file.map(desfase) + c.stop + _margen(margen_despues_s, c.label)
     prohibidos_sesion = c.groupby('sesion')[['a', 'b']].apply(lambda g: list(zip(g.a, g.b))).to_dict()
     zonas = {}
     for f in e.itertuples():
@@ -172,3 +181,16 @@ def pliegues_por_tipo(crisis, n_pliegues=N_PLIEGUES):
         de_tipo[destino][fila.tipo_raro] = de_tipo[destino].get(fila.tipo_raro, 0) + 1
         total[destino] += fila.n_crisis
     return pd.Series(pliegue, name='pliegue').rename_axis('patient').sort_index()
+
+
+def pliegues_uno_fuera(crisis, tipo):
+    """Un pliegue por paciente que tiene crisis de `tipo` ("dejar fuera uno"): Serie {paciente: 0, 1, 2...}.
+
+    Parámetros:
+        crisis: una fila por crisis de 🔵 train + 🟡 dev, con 'patient' y 'tipo'.
+    En sencillo: con solo 12 pacientes con 🟩 absz (🔹), 5 pliegues dan 5 cifras de 2-3 pacientes cada una. Dejando
+    fuera a uno cada vez, hay una cifra por paciente: se ve en cuántos pacientes funciona, no solo el total.
+    Se ordenan por nombre, sin azar.
+    """
+    pacientes = sorted(crisis.loc[crisis.tipo == tipo, 'patient'].unique())
+    return pd.Series(range(len(pacientes)), index=pd.Index(pacientes, name='patient'), name=f'pliegue_{tipo}')

@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que se añada o cambie una forma de normalizar.
 
-Imagen: fase_02/img/normalizar_por_clip.png
+Imagen: fase_02_preparacion/img/normalizar_por_clip.png
 
 En los .npy de F02.05 va la log-FFT SIN normalizar (log10 de µV), con NaN en el relleno y en los canales sin señal.
 Como está en logaritmo, restar un número es como dividir la señal: bajar o subir el volumen.

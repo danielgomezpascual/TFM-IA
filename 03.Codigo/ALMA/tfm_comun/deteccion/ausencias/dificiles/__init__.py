@@ -1,5 +1,5 @@
 """
-Las ausencias DIFÍCILES (F03.20.TUSZ): análisis exploratorio, hecho DESPUÉS del examen final en 🟢 eval (F03.19.TUSZ).
+Las ausencias DIFÍCILES (F04.20.TUSZ): análisis exploratorio, hecho DESPUÉS del examen final en 🟢 eval (F04.19.TUSZ).
 
 Motivo para cambiar: que cambie cómo se intenta detectar las ausencias débiles y cortas (cada parte en su módulo).
 

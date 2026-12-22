@@ -2,7 +2,7 @@
 
 Motivo para cambiar: que cambie cómo se identifica una sesión o qué se considera "sesión con crisis".
 
-Imagen: fase_02/img/misma_sesion.png
+Imagen: fase_02_preparacion/img/misma_sesion.png
 """
 
 

@@ -3,7 +3,7 @@ El detector GENERAL de 🏥 TUSZ sobre las mismas ausencias, con las notas que y
 
 Motivo para cambiar: que cambie de dónde salen las notas del detector general para la comparación.
 
-Qué se usa: las notas por pliegues de F03.02.TUSZ (XGBoost) y de F03.05.TUSZ (DCRNN d0), mezcladas a partes iguales por
+Qué se usa: las notas por pliegues de F04.02.TUSZ (XGBoost) y de F04.05.TUSZ (DCRNN d0), mezcladas a partes iguales por
 rangos, como el detector oficial (deteccion/comparacion.mezcla_rangos). En esos pliegues (F02.03.TUSZ) cada paciente
 de 🔵 train + 🟡 dev se examinó con un modelo que no le había visto: es la misma condición que en la rama de las
 ausencias, aunque los pliegues no son los mismos.
@@ -27,9 +27,9 @@ NOMBRE = 'general'
 
 def rutas(carpeta_fase, corpus='tusz'):
     """Las dos tablas de notas que hacen falta: [(ruta, notebook, para qué)] (para entradas_disponibles)."""
-    return [(carpeta_fase / CARPETA_XGBOOST / FICHERO_XGBOOST.format(corpus=corpus), 'F03.02.TUSZ',
+    return [(carpeta_fase / CARPETA_XGBOOST / FICHERO_XGBOOST.format(corpus=corpus), 'F04.02.TUSZ',
              'notas por pliegues del XGBoost general'),
-            (carpeta_fase / CARPETA_DCRNN / FICHERO_DCRNN.format(corpus=corpus), 'F03.05.TUSZ',
+            (carpeta_fase / CARPETA_DCRNN / FICHERO_DCRNN.format(corpus=corpus), 'F04.05.TUSZ',
              'notas por pliegues de la DCRNN general (d0)')]
 
 
@@ -55,7 +55,7 @@ def notas_general(carpeta_fase, pacientes, corpus='tusz'):
 
 
 def marcar_dudosos(notas, descargas):
-    """Máscara de los clips 💤 del detector general que tocan una descarga dudosa (F03.14.TUSZ), con la misma regla
+    """Máscara de los clips 💤 del detector general que tocan una descarga dudosa (F04.14.TUSZ), con la misma regla
     que la rama: así los dos detectores se comparan sin los mismos trozos dudosos."""
     marca = pd.Series(False, index=notas.index)
     por_fichero = {f: list(zip(g.inicio_s, g.fin_s)) for f, g in descargas.groupby('file')}

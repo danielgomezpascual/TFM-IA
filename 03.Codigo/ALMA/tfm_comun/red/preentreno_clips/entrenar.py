@@ -1,5 +1,5 @@
 """
-El bucle del preentreno sin etiquetas (F03.06): el codificador DCRNN aprende a adivinar el segundo siguiente.
+El bucle del preentreno sin etiquetas (F02.08): el codificador DCRNN aprende a adivinar el segundo siguiente.
 
 Motivo para cambiar: que cambie cómo se preentrena (optimizador, cuándo se para).
 

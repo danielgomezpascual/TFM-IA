@@ -1,16 +1,16 @@
 """
-Aplicar de golpe los cambios que se quedaron en F03.08.TUSZ (regla_reducida_tusz.json) a unas notas en continuo.
+Aplicar de golpe los cambios que se quedaron en F04.08.TUSZ (regla_reducida_tusz.json) a unas notas en continuo.
 
 Motivo para cambiar: que cambie el orden en que se aplican los cambios o qué cambios hay.
 
-Sirve para juzgar a otros modelos (p. ej. los reentrenados con casi crisis en F03.10.TUSZ) con EL MISMO posprocesado:
+Sirve para juzgar a otros modelos (p. ej. los reentrenados con casi crisis en F04.10.TUSZ) con EL MISMO posprocesado:
 los mismos cambios y parámetros; solo se vuelve a buscar el umbral, los clips seguidos y la fusión, porque al cambiar
 el modelo cambia la escala de sus notas.
 
-Orden (el de la escalera de F03.08.TUSZ): suavizado → artefactos → umbral por sesión (cambian la nota) →
+Orden (el de la escalera de F04.08.TUSZ): suavizado → artefactos → umbral por sesión (cambian la nota) →
 retroalimentación (cambia cómo salen las alarmas).
 
-También sirve para la comparación de CADENAS COMPLETAS de F03.08.TUSZ (§6b, añadida después de mirar, 2026-12-03):
+También sirve para la comparación de CADENAS COMPLETAS de F04.08.TUSZ (§6b, añadida después de mirar, 2026-12-03):
 la escalera decide paso a paso y puede dejarse una combinación mejor (como subir una montaña mirando solo el escalón
 siguiente). Por eso se prueban todas las combinaciones de los cambios (todas_las_cadenas) y se elige la mejor entera.
 """
