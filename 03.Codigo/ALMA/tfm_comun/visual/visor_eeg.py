@@ -1,12 +1,18 @@
 """
-Visor de EEG interactivo para Jupyter: eliges partición, paciente y fichero, y ves su EEG con las crisis marcadas.
+Visor de EEG interactivo para Jupyter: eliges corpus, paciente y fichero, y ves su EEG con las crisis marcadas.
 
 Motivo para cambiar: que cambien los controles del visor (qué se puede elegir y cómo se navega).
-Cada pieza viene de su módulo: la lista de pacientes de dataset/tusz/catalogo.py, la lectura de dataset/tusz/edf.py
-y dataset/tusz/anotaciones.py, el montaje de senal/montaje.py, el filtro de senal/filtrado.py y el dibujo de
-visual/trazado_eeg.py. Aquí solo se conectan con controles de ipywidgets.
+Aquí solo se conectan las piezas con controles de ipywidgets:
+    - Lo propio de 🏥 TUSZ y 🧒 CHB-MIT (listas, lectura, canales) está en visual/visor_corpus.py.
+    - Lo que hace el adaptador con la ventana, en adaptador/ventana.py (con las funciones reales de F02.02 y F02.05).
+    - El dibujo, en visual/trazado_eeg.py (original) y visual/comparar_adaptador.py (original frente a adaptador).
 
-Debajo del trazado, dos paneles extra:
+Qué se puede ver (control "Ver"):
+    - Los dos:   los 16 canales comunes, original | adaptador, y debajo la log-FFT (lo que recibe la red).
+    - Original:  todos los canales del fichero, sin tocar (o con el filtro del TFM, si se marca).
+    - Adaptador: solo la señal adaptada y su log-FFT.
+
+Paneles extra, solo en 🏥 TUSZ (necesitan electrodos sueltos y CHB-MIT viene ya restado de dos en dos):
     - 📊 Frecuencias (casilla): espectro de la ventana, ritmo dominante y una cabeza por banda (panel_frecuencias.py).
     - 🧠 ¿Dónde se origina? (botón): cabeza con el aumento de potencia por electrodo al inicio de la crisis
       (panel_origen.py) y, si está el 3D, el cerebro con sLORETA, como en F01.03v (fuentes.py y cerebro.py).
@@ -28,39 +34,50 @@ import ipywidgets as w
 import matplotlib.pyplot as plt
 from IPython.display import Image, clear_output, display
 
-from tfm_comun.dataset.tusz.anotaciones import crisis_del_fichero
-from tfm_comun.dataset.tusz.catalogo import ficheros_paciente, leer_inventario, resumen_pacientes
-from tfm_comun.dataset.tusz.edf import leer_edf
+from tfm_comun.adaptador.normalizacion import normalizar
+from tfm_comun.adaptador.parametros import clip_s
+from tfm_comun.adaptador.ventana import adaptar_ventana, agujas_de
 from tfm_comun.dataset.tusz.particiones import SPLITS
 from tfm_comun.entorno.rutas import RUTA_MODELOS_CABEZA
-from tfm_comun.dataset.tusz.ficheros import buscar_edf
 from tfm_comun.senal.aumento_electrodos import aumento_por_electrodo, electrodos_planos
 from tfm_comun.senal.espectro import espectro
 from tfm_comun.senal.filtrado import PASO_BANDA_HZ, filtrar
 from tfm_comun.senal.fuentes import ELECTRODOS_EXCLUIDOS
-from tfm_comun.senal.montaje import montaje_tcp
+from tfm_comun.senal.remuestreo import FS_OBJETIVO
 from tfm_comun.senal.tramos_origen import recortar_inicio_plano, tramos_origen
 from tfm_comun.visual.cabeza import POSICIONES_1020
-from tfm_comun.visual.iconos import ICONO_SPLIT, icono_etiqueta
+from tfm_comun.visual.comparar_adaptador import centrar, figura_log_fft, figura_original_adaptador
+from tfm_comun.visual.colores import COLORES_ESQUEMA
+from tfm_comun.visual.iconos import ICONO_SPLIT, NOMBRE_CORPUS, con_corpus, icono_etiqueta
 from tfm_comun.visual.panel_frecuencias import figura_frecuencias
 from tfm_comun.visual.panel_origen import figura_aumento_electrodos
 from tfm_comun.visual.trazado_eeg import dibujar_trazado
+from tfm_comun.visual.visor_corpus import CORPUS_VISOR
 
-VENTANAS_S = [10, 20, 30, 60]          # segundos que se ven a la vez
+VENTANAS_S = [10, 12, 20, 30, 60]      # segundos que se ven a la vez (12 y 60 = un clip de TUSZ y de CHB-MIT)
 ESCALAS_UV = [20, 50, 100, 200, 500]   # µV entre canales
 SEGUNDOS_ANTES_CRISIS = 5              # al saltar a una crisis, cuántos segundos de antes se ven
 MARGEN_FILTRO_S = 10                   # segundos que se leen antes de la ventana para que el filtro se asiente
 DPI_PANTALLA = 80                      # resolución de la imagen que se manda al notebook
 HAY_3D = importlib.util.find_spec('pyvista') is not None   # el cerebro 3D necesita pyvista (como en F01.03v)
+NORMALIZACIONES_VISOR = [('ninguna (lo que se guarda en F02.05)', 'ninguna'), ('clip', 'clip'),
+                         ('clip y canal', 'clip_canal')]   # 'paciente' no: necesita la media de todo el paciente
 
 
 class VisorEEG:
     """Controles + figura. Cada vez que cambia algo se lee del disco solo la ventana visible y se dibuja."""
 
     def __init__(self):
-        self.inventario = leer_inventario()
+        self.lectores = {}      # cada corpus se prepara la primera vez que se elige
+        self.datos = None       # el lector del corpus elegido (visor_corpus.py)
         self.ruta, self.fs, self.duracion_s, self.crisis = None, None, None, None
 
+        self.corpus = w.ToggleButtons(options=[(con_corpus(c), c) for c in CORPUS_VISOR], value='tusz',
+                                      description='Corpus')
+        self.ver = w.ToggleButtons(options=[('Los dos', 'dos'), ('Original', 'original'), ('Adaptador', 'adaptador')],
+                                   value='dos', description='Ver')
+        self.normalizacion = w.Dropdown(options=NORMALIZACIONES_VISOR, value='ninguna', description='Normalizar',
+                                        layout=w.Layout(width='380px'))
         self.split = w.ToggleButtons(options=[(f'{ICONO_SPLIT[s]} {s}', s) for s in SPLITS], value='dev',
                                      description='Partición')
         self.solo_con_crisis = w.Checkbox(value=True, description='Solo pacientes con crisis', indent=False)
@@ -73,8 +90,8 @@ class VisorEEG:
         self.adelante = w.Button(description='▶', layout=w.Layout(width='50px'), tooltip='Ventana siguiente')
         self.ventana = w.Dropdown(options=VENTANAS_S, value=20, description='Ventana (s)')
         self.escala = w.Dropdown(options=ESCALAS_UV, value=100, description='Escala (µV)')
-        self.filtro = w.Checkbox(value=True, indent=False,
-                                 description=f'Filtro {PASO_BANDA_HZ[0]}-{PASO_BANDA_HZ[1]} Hz + notch')
+        self.filtro = w.Checkbox(value=False, indent=False,
+                                 description=f'Original con filtro {PASO_BANDA_HZ[0]}-{PASO_BANDA_HZ[1]} Hz + notch')
         self.ver_frecuencias = w.Checkbox(value=True, indent=False, description='📊 Frecuencias y cabezas por banda')
         self.boton_origen = w.Button(description='🧠 ¿Dónde se origina esta crisis?', layout=w.Layout(width='280px'),
                                      tooltip='La crisis elegida en "Ir a crisis" o, si no hay, la que se ve')
@@ -82,12 +99,14 @@ class VisorEEG:
         self.salida = w.Output()
         self.salida_origen = w.Output()
 
+        self.corpus.observe(lambda _: self._cambiar_corpus(), 'value')
         self.split.observe(lambda _: self._rellenar_pacientes(), 'value')
         self.solo_con_crisis.observe(lambda _: self._rellenar_pacientes(), 'value')
         self.paciente.observe(lambda _: self._rellenar_ficheros(), 'value')
         self.fichero.observe(lambda _: self._abrir_fichero(), 'value')
         self.ir_a_crisis.observe(lambda _: self._saltar_a_crisis(), 'value')
-        for control in (self.inicio, self.ventana, self.escala, self.filtro, self.ver_frecuencias):
+        for control in (self.inicio, self.ventana, self.escala, self.filtro, self.ver_frecuencias,
+                        self.ver, self.normalizacion):
             control.observe(lambda _: self._dibujar(), 'value')
         self.atras.on_click(lambda _: self._mover(-1))
         self.adelante.on_click(lambda _: self._mover(+1))
@@ -96,37 +115,41 @@ class VisorEEG:
     def mostrar(self):
         """Pinta los controles y la figura en el notebook, y abre el primer paciente de 🟡 dev."""
         display(w.VBox([
+            self.corpus,
             w.HBox([self.split, self.solo_con_crisis]),
             self.paciente, self.fichero, self.ir_a_crisis,
             w.HBox([self.atras, self.inicio, self.adelante]),
-            w.HBox([self.ventana, self.escala, self.filtro]),
+            self.ver,
+            w.HBox([self.ventana, self.escala, self.filtro, self.normalizacion]),
             w.HBox([self.ver_frecuencias, self.boton_origen]),
             self.info, self.salida, self.salida_origen,
         ]))
+        self._cambiar_corpus()
+
+    def _cambiar_corpus(self):
+        """Prepara el corpus elegido y enseña solo los controles que tienen sentido en él."""
+        nombre = self.corpus.value
+        with self.salida:
+            if nombre not in self.lectores:
+                self.lectores[nombre] = CORPUS_VISOR[nombre]()
+            self.datos = self.lectores[nombre]
+        self.split.layout.display = None if self.datos.tiene_particiones else 'none'
+        for control in (self.ver_frecuencias, self.boton_origen):
+            control.layout.display = None if self.datos.tiene_electrodos else 'none'
         self._rellenar_pacientes()
 
     # --- Listas de los desplegables -------------------------------------------------------------------------
 
     def _rellenar_pacientes(self):
-        """Pacientes de la partición, de más a menos crisis: 'aaaaaajy · 12 crisis · 4 ficheros · 1.3 h · 🟥 fnsz (♦️)'."""
-        pacientes = resumen_pacientes(self.inventario, self.split.value)
-        if self.solo_con_crisis.value:
-            pacientes = pacientes[pacientes.n_crisis > 0]
-        self.paciente.options = [
-            (f'{p} · {f.n_crisis} crisis · {f.n_ficheros} ficheros · {f.horas:.1f} h · '
-             + ' '.join(icono_etiqueta(t) for t in f.tipos), p)
-            for p, f in pacientes.iterrows()]
+        """Pacientes del corpus (y partición) elegidos: 'aaaaaajy · 12 crisis · 4 ficheros · 1.3 h · 🟥 fnsz (♦️)'."""
+        self.paciente.options = self.datos.pacientes(self.split.value, self.solo_con_crisis.value)
 
     def _rellenar_ficheros(self):
         """EDF del paciente: 's001_t000 · 02_tcp_le · 29 min · 2 crisis (🟥 fnsz (♦️))'."""
         if self.paciente.value is None:
             self.fichero.options = []
             return
-        ficheros = ficheros_paciente(self.inventario, self.paciente.value)
-        self.fichero.options = [
-            (f'{f.session}_{f.token} · {f.montage} · {f.edf_dur_s / 60:.0f} min · {f.n_seiz_events_bi} crisis'
-             + (f" ({' '.join(icono_etiqueta(t) for t in f.labels.split(';'))})" if f.labels else ''), f.file)
-            for f in ficheros.itertuples()]
+        self.fichero.options = self.datos.ficheros(self.paciente.value)
 
     # --- Fichero y navegación -------------------------------------------------------------------------------
 
@@ -135,18 +158,17 @@ class VisorEEG:
         if self.fichero.value is None:
             return
         self.salida_origen.clear_output()
-        fila = self.inventario[self.inventario.file == self.fichero.value].iloc[0]
         # Dentro de "with self.salida", si algo falla el error se ve debajo del visor (si no, se perdería)
         with self.salida:
-            self.ruta = buscar_edf(self.fichero.value)
-            self.crisis = crisis_del_fichero(self.ruta)
-        self.fs, self.duracion_s = fila.fs, fila.edf_dur_s
+            abierto = self.datos.abrir(self.fichero.value)
+            self.ruta, self.crisis = abierto['ruta'], abierto['crisis']
+            self.fs, self.duracion_s = abierto['fs'], abierto['duracion_s']
 
         self.ir_a_crisis.options = [('—', None)] + [
             (f'{i + 1} · {icono_etiqueta(c.tipo)} · {c.inicio_s:.0f} s → {c.fin_s:.0f} s ({c.duracion_s:.0f} s)', i)
             for i, c in enumerate(self.crisis.itertuples())]
         self.info.value = (f'<b>{self.fichero.value}</b> · {self.duracion_s / 60:.1f} min · {self.fs:.0f} Hz · '
-                           f'{fila.montage} · {len(self.crisis)} crisis')
+                           f'{abierto["montaje"]} · {len(self.crisis)} crisis')
         primera_crisis = self.crisis.inicio_s.min() - SEGUNDOS_ANTES_CRISIS if len(self.crisis) else 0
         nuevo_inicio = float(round(max(0, primera_crisis)))
         with self.inicio.hold_trait_notifications():   # cambiar max y value sin dibujar dos veces
@@ -169,36 +191,81 @@ class VisorEEG:
     # --- Lectura del trozo y dibujo -------------------------------------------------------------------------
 
     def _leer_ventana(self, inicio_s, fin_s):
-        """Lee del disco solo [inicio - margen, fin], lo pasa a TCP en µV, filtra si toca y quita el margen.
-
-        Devuelve (senal_uv, canales, fs, inicio_real_s, raw): la matriz TCP de la ventana, el segundo en que
-        empieza y el Raw referencial leído (con el margen), para el panel de frecuencias.
-        """
-        raw = leer_edf(self.ruta, inicio_s - MARGEN_FILTRO_S, fin_s)
-        tcp = montaje_tcp(raw)
-        fs = tcp.info['sfreq']
-        senal = tcp.get_data() * 1e6
-        if self.filtro.value:
-            senal = filtrar(senal, fs)
-        leido_desde_s = tcp.first_samp / fs
-        quitar = max(0, round((inicio_s - leido_desde_s) * fs))
-        return senal[:, quitar:], tcp.ch_names, fs, leido_desde_s + quitar / fs, raw
+        """Lee del disco solo [inicio - margen, fin]. Devuelve el Raw y cuántos segundos de margen sobran delante."""
+        raw = self.datos.leer(self.ruta, inicio_s - MARGEN_FILTRO_S, fin_s)
+        return raw, max(0.0, inicio_s - raw.first_samp / raw.info['sfreq'])
 
     def _dibujar(self):
-        """Lee la ventana elegida, la dibuja con trazado_eeg.dibujar_trazado() y la manda al notebook como PNG."""
+        """Lee la ventana elegida, dibuja lo que pide "Ver" y lo manda al notebook como PNG."""
         if self.ruta is None:
             return
         self.inicio.max = max(0, self.duracion_s - self.ventana.value)
         with self.salida:
-            senal, canales, fs, desde_s, raw = self._leer_ventana(self.inicio.value, self.inicio.value + self.ventana.value)
-            fig = dibujar_trazado(senal, canales, fs, desde_s, self.crisis, escala_uv=self.escala.value,
-                                  titulo=f'{self.fichero.value} · paciente {self.paciente.value} · {self.split.value}')
-            imagenes = [_a_png(fig)]
-            if self.ver_frecuencias.value:
-                imagenes.append(_a_png(self._figura_frecuencias(raw, desde_s)))
+            desde_s = self.inicio.value
+            raw, margen_s = self._leer_ventana(desde_s, desde_s + self.ventana.value)
+            titulo = f'{NOMBRE_CORPUS[self.corpus.value]} · {self.fichero.value} · paciente {self.paciente.value}'
+            if self.datos.tiene_particiones:
+                titulo += f' · {self.split.value}'
+
+            if self.ver.value == 'original':
+                figuras = [self._figura_original(raw, margen_s, desde_s, titulo)]
+            else:
+                figuras = self._figuras_adaptador(raw, margen_s, desde_s, titulo)
+            if self.ver_frecuencias.value and self.datos.tiene_electrodos:
+                figuras.append(self._figura_frecuencias(raw, desde_s))
+
+            imagenes = [_a_png(fig) for fig in figuras]
             clear_output(wait=True)
+            if self.ver.value != 'original' and desde_s < MARGEN_FILTRO_S:
+                print(f'🔴 Los primeros {MARGEN_FILTRO_S} s del fichero no llegan a la red: F02.05 los descarta porque '
+                      'el filtro aún está arrancando.')
             for imagen in imagenes:
                 display(imagen)
+
+    def _recortar(self, senal, fs, margen_s):
+        """Quita el margen de delante y deja justo la ventana."""
+        quitar = round(margen_s * fs)
+        return senal[:, quitar:quitar + round(self.ventana.value * fs)]
+
+    def _figura_original(self, raw, margen_s, desde_s, titulo):
+        """Todos los canales de EEG del fichero, a su frecuencia original (con el filtro del TFM solo si se marca)."""
+        fs = raw.info['sfreq']
+        senal, canales = self.datos.originales(raw)
+        if self.filtro.value:
+            senal = filtrar(senal, fs)
+        senal = centrar(self._recortar(senal, fs, margen_s))
+        estado = 'con filtro' if self.filtro.value else 'original, sin filtrar'
+        return dibujar_trazado(senal, canales, fs, desde_s, self.crisis, escala_uv=self.escala.value,
+                               titulo=f'{titulo} · {estado}')
+
+    def _figuras_adaptador(self, raw, margen_s, desde_s, titulo):
+        """La señal adaptada (con la original al lado, si se pide) y la log-FFT que recibe la red."""
+        fs, corpus, canales = raw.info['sfreq'], self.corpus.value, self.datos.nombres_comunes
+        agujas = agujas_de(corpus, self.paciente.value)
+        adaptada, lfft = adaptar_ventana(self.datos.limpia(raw), corpus, margen_s, self.ventana.value, agujas)
+
+        nombre = f'ADAPTADOR · {FS_OBJETIVO} Hz · {PASO_BANDA_HZ[0]}-{PASO_BANDA_HZ[1]} Hz + notch'
+        if agujas:
+            nombre += f' · sin pitido de {", ".join(f"{f:g}" for f in agujas)} Hz'
+        paneles = [(nombre, adaptada, FS_OBJETIVO, COLORES_ESQUEMA['rojo'])]
+        if self.ver.value == 'dos':
+            original = self._recortar(self.datos.originales_comunes(raw), fs, margen_s)
+            texto = f'ORIGINAL · {fs:g} Hz · sin filtrar'
+            if self.filtro.value:
+                original = self._recortar(filtrar(self.datos.originales_comunes(raw), fs), fs, margen_s)
+                texto = f'ORIGINAL · {fs:g} Hz · con filtro'
+            paneles.insert(0, (texto, original, fs, COLORES_ESQUEMA['negro']))
+
+        modo = self.normalizacion.value
+        titulo_fft = 'Lo que recibe la red (log-FFT)'
+        if modo != 'ninguna':
+            lfft = normalizar(lfft[None], modo)[0]
+            titulo_fft += f' · normalizada por {dict((v, k) for k, v in NORMALIZACIONES_VISOR)[modo]}'
+            if self.ventana.value != clip_s(corpus):
+                titulo_fft += f' con esta ventana (el clip real dura {clip_s(corpus)} s)'
+        return [figura_original_adaptador(paneles, canales, desde_s, self.ventana.value, self.crisis,
+                                          self.escala.value, titulo),
+                figura_log_fft(lfft, canales, desde_s, self.crisis, modo, titulo_fft)]
 
     def _figura_frecuencias(self, raw, desde_s):
         """Panel de frecuencias de la ventana: electrodos 10-20 con referencia promedio, filtrados, sin el margen."""
@@ -236,7 +303,7 @@ class VisorEEG:
             print('Calculando...')
 
             # Se lee solo lo que va del primer tramo al último; los tramos pasan a segundos de lo leído
-            raw = leer_edf(self.ruta, min(tramo_basal[0], tramo_inicio[0]), max(tramo_basal[1], tramo_inicio[1]))
+            raw = self.datos.leer(self.ruta, min(tramo_basal[0], tramo_inicio[0]), max(tramo_basal[1], tramo_inicio[1]))
             leido_desde_s = raw.first_samp / raw.info['sfreq']
             tramo_basal = recortar_inicio_plano(raw.get_data(picks='eeg') * 1e6, raw.info['sfreq'], tramo_basal,
                                                 leido_desde_s)

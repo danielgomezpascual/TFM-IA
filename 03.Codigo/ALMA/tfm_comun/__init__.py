@@ -8,6 +8,10 @@ entorno/      dónde están las cosas, con qué versiones y en qué máquina
     configuracion.py  -> leer el configuracion.json de un notebook anterior y comprobar que es del mismo conjunto.
     nombres_fichero.py -> convertir un texto ('🟡 dev', 'pliegue 2') en un nombre de fichero seguro.
     versiones.py      -> versiones de Python y de las librerías de cada notebook.
+    comun.py          -> lo que todos los notebooks importan y configuran igual (primera celda de cada uno).
+    librerias.py      -> catálogo de librerías: nombre en pip y para qué se usa cada una.
+    cierre.py         -> las comprobaciones y el final de cada notebook (resumen, conclusiones y tiempo).
+    arranque.py       -> semilla, cronómetro y qué datos de otros notebooks faltan.
     requisitos.py     -> qué librerías necesita cada notebook y la tabla de comprobación (se llama al empezar).
     instalacion.py    -> instalar con pip lo que falte (y PyTorch con GPU si se puede).
     gpu_nvidia.py     -> ¿hay tarjeta NVIDIA?, ¿qué CUDA admite su driver?, ¿la ve PyTorch?
@@ -89,6 +93,7 @@ visual/       cómo se ven las cosas
     cabeza.py         -> dibujo de la cabeza con los electrodos 10-20 y el montaje.
     esquemas.py       -> esquema de los periodos alrededor de una crisis (preictal, SPH, postictal...).
     ficheros.py       -> cómo se enseña un fichero recién guardado (lo relee del disco y lo muestra como tabla).
+    guardar.py        -> guardar un fichero o una figura y enseñarlo, en una sola llamada.
     tipografia.py     -> letra de las figuras (Times).
     inicio_crisis.py  -> figura del inicio de la crisis estilo SEEG (trazas, cabeza y espectrograma).
     cerebro.py        -> cerebro 3D y vista desde arriba con el origen estimado de la crisis.

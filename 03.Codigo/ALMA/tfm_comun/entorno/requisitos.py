@@ -242,12 +242,13 @@ REQUISITOS_FASE_02_PREENTRENO = {
 }
 
 
-def comprobar_requisitos(requisitos, instalar_faltan=True):
+def comprobar_requisitos(requisitos, instalar_faltan=True, detalle=True):
     """Comprueba que están instaladas las librerías del notebook, instala las que falten y lo enseña en una tabla.
 
     Parámetros:
         requisitos: diccionario como REQUISITOS_03V.
         instalar_faltan: si es True (por defecto), instala con pip lo que falte.
+        detalle: si es False y ya estaba todo instalado, no enseña nada (lo usa entorno/comun.py).
     Qué hace:
         1. Mira si cada librería se puede importar.
         2. Si falta alguna y instalar_faltan=True, la instala con pip (en el Python del notebook) y vuelve a mirar.
@@ -270,7 +271,8 @@ def comprobar_requisitos(requisitos, instalar_faltan=True):
             estado = '❌ falta' if obligatoria else '🔴 falta (opcional)'
         filas.append({'librería': nombre_pip, 'estado': estado, 'versión': version_instalada(nombre_pip) or '-',
                       'para qué': para_que})
-    display(pd.DataFrame(filas).set_index('librería').style.set_properties(**{'text-align': 'left'}))
+    if detalle or not all(antes.values()):
+        display(pd.DataFrame(filas).set_index('librería').style.set_properties(**{'text-align': 'left'}))
 
     faltan = {m: requisitos[m] for m, ok in disponibles.items() if not ok}
     obligatorias = [pip for pip, _, obligatoria in faltan.values() if obligatoria]
@@ -284,7 +286,7 @@ def comprobar_requisitos(requisitos, instalar_faltan=True):
     if reinstalado:
         display(Markdown('🔁 **PyTorch se ha cambiado por la versión con GPU.** Reinicia el kernel y vuelve a ejecutar el '
                          'notebook desde el principio (el PyTorch antiguo sigue cargado en este kernel).'))
-    if not faltan:
+    if not faltan and (detalle or not all(antes.values())):
         print('Todo lo necesario está instalado.' + ('' if all(antes.values()) else
               ' Si una recién instalada diera error al importarla, reinicia el kernel.'))
     return disponibles

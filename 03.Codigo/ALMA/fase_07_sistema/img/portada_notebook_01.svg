@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 900" font-family="Times New Roman, Liberation Serif, Nimbus Roman, serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1640" height="900" fill="#ffffff"/>
+<rect width="1640" height="92" fill="#141414"/><rect y="92" width="1640" height="6" fill="#9b1b1e"/>
+<text x="40" y="42" font-size="30" fill="#fff" font-weight="bold" text-anchor="start">F07.01 · EL SISTEMA</text>
+<text x="40" y="76" font-size="25" fill="#fff" font-weight="normal" text-anchor="start" font-style="italic">Le paso un EEG. ¿Qué me dicen los tres modelos juntos?</text>
+<text x="150" y="146" font-size="20" fill="#9b1b1e" font-weight="bold" text-anchor="middle">ENTRA</text>
+<text x="512" y="146" font-size="20" fill="#9b1b1e" font-weight="bold" text-anchor="middle">SE PREPARA (una entrada común)</text>
+<text x="985" y="146" font-size="20" fill="#9b1b1e" font-weight="bold" text-anchor="middle">CONTESTAN</text>
+<text x="1455" y="146" font-size="20" fill="#9b1b1e" font-weight="bold" text-anchor="middle">SALE</text>
+<rect x="40" y="215" width="220" height="150" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M40,261 V223 Q40,215 48,215 H252 Q260,215 260,223 V261 Z" fill="#141414"/>
+<rect x="40" y="261" width="220" height="4" fill="#9b1b1e"/>
+<text x="150.0" y="246" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">EDF de TUSZ</text>
+<text x="150.0" y="299" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">un canal por</text>
+<text x="150.0" y="328" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">electrodo</text>
+<rect x="40" y="455" width="220" height="150" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M40,501 V463 Q40,455 48,455 H252 Q260,455 260,463 V501 Z" fill="#141414"/>
+<rect x="40" y="501" width="220" height="4" fill="#9b1b1e"/>
+<text x="150.0" y="486" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">EDF de CHB-MIT</text>
+<text x="150.0" y="539" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">canales ya</text>
+<text x="150.0" y="568" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">restados</text>
+<rect x="330" y="170" width="365" height="235" rx="8" fill="#f7e8e8" stroke="#9b1b1e" stroke-width="3"/>
+<path d="M330,216 V178 Q330,170 338,170 H687 Q695,170 695,178 V216 Z" fill="#9b1b1e"/>
+<rect x="330" y="216" width="365" height="4" fill="#141414"/>
+<text x="512.5" y="201" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">1 · lectura.py (nuevo)</text>
+<text x="512.5" y="254" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">¿En qué formato está escrito?</text>
+<text x="512.5" y="283" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">¿Se forman los 16 canales?</text>
+<text x="512.5" y="312" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle"></text>
+<text x="512.5" y="341" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">Si falta alguno, avisa</text>
+<text x="512.5" y="370" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">y ningún modelo contesta</text>
+<rect x="330" y="465" width="365" height="205" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M330,511 V473 Q330,465 338,465 H687 Q695,465 695,473 V511 Z" fill="#141414"/>
+<rect x="330" y="511" width="365" height="4" fill="#9b1b1e"/>
+<text x="512.5" y="496" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">2 · F02.02 + adaptador F02.05</text>
+<text x="512.5" y="549" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">lo que ya teníamos:</text>
+<text x="512.5" y="578" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">filtro y 256 Hz,</text>
+<text x="512.5" y="607" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">los 16 canales comunes</text>
+<text x="512.5" y="636" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">y fuera los pitidos</text>
+<line x1="260" y1="290" x2="320.0" y2="290.0" stroke="#141414" stroke-width="3"/>
+<polygon points="330.0,290.0 316.3,283.9 316.3,296.1" fill="#141414"/>
+<line x1="260" y1="520" x2="325.884132775735" y2="374.11370599658676" stroke="#141414" stroke-width="3"/>
+<polygon points="330.0,365.0 318.8,375.0 329.9,380.0" fill="#141414"/>
+<line x1="512" y1="405" x2="512.0" y2="455.0" stroke="#9b1b1e" stroke-width="3"/>
+<polygon points="512.0,465.0 518.1,451.3 505.9,451.3" fill="#9b1b1e"/>
+<rect x="800" y="170" width="370" height="140" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M800,216 V178 Q800,170 808,170 H1162 Q1170,170 1170,178 V216 Z" fill="#141414"/>
+<rect x="800" y="216" width="370" height="4" fill="#9b1b1e"/>
+<text x="985.0" y="201" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">Predicción (F03.27)</text>
+<text x="985.0" y="254" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">¿Se acerca una crisis?</text>
+<text x="985.0" y="283" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">El modelo personal del paciente</text>
+<rect x="1112" y="183" width="44" height="21" rx="10.5" fill="#9b1b1e"/><circle cx="1145" cy="193.5" r="8" fill="#fff"/>
+<line x1="695" y1="567" x2="796.8556954658524" y2="259.4928051173791" stroke="#141414" stroke-width="3"/>
+<polygon points="800.0,250.0 789.9,261.1 801.5,264.9" fill="#141414"/>
+<line x1="1170" y1="250" x2="1264.187618062809" y2="381.86266528793266" stroke="#141414" stroke-width="3"/>
+<polygon points="1270.0,390.0 1267.0,375.3 1257.1,382.4" fill="#141414"/>
+<rect x="800" y="345" width="370" height="140" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M800,391 V353 Q800,345 808,345 H1162 Q1170,345 1170,353 V391 Z" fill="#141414"/>
+<rect x="800" y="391" width="370" height="4" fill="#9b1b1e"/>
+<text x="985.0" y="376" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">Detección (F04.25)</text>
+<text x="985.0" y="429" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">¿Hay una crisis ahora?</text>
+<text x="985.0" y="458" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">Cinco detectores que votan</text>
+<rect x="1112" y="358" width="44" height="21" rx="10.5" fill="#9b1b1e"/><circle cx="1145" cy="368.5" r="8" fill="#fff"/>
+<line x1="695" y1="567" x2="794.0544973929498" y2="433.040584478106" stroke="#141414" stroke-width="3"/>
+<polygon points="800.0,425.0 786.9,432.4 796.8,439.6" fill="#141414"/>
+<line x1="1170" y1="425" x2="1260.5614164363399" y2="393.30350424728107" stroke="#141414" stroke-width="3"/>
+<polygon points="1270.0,390.0 1255.1,388.8 1259.1,400.3" fill="#141414"/>
+<rect x="800" y="520" width="370" height="140" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M800,566 V528 Q800,520 808,520 H1162 Q1170,520 1170,528 V566 Z" fill="#141414"/>
+<rect x="800" y="566" width="370" height="4" fill="#9b1b1e"/>
+<text x="985.0" y="551" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">Clasificación (F05.33)</text>
+<text x="985.0" y="604" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">¿De qué tipo es?</text>
+<text x="985.0" y="633" font-size="21" fill="#141414" font-weight="normal" text-anchor="middle">Focal, generalizada o ausencia</text>
+<rect x="1112" y="533" width="44" height="21" rx="10.5" fill="#9b1b1e"/><circle cx="1145" cy="543.5" r="8" fill="#fff"/>
+<line x1="695" y1="567" x2="790.4600628309875" y2="597.001734032596" stroke="#141414" stroke-width="3"/>
+<polygon points="800.0,600.0 788.8,590.1 785.1,601.7" fill="#141414"/>
+<line x1="1170" y1="600" x2="1265.7006641960766" y2="399.0286051882393" stroke="#141414" stroke-width="3"/>
+<polygon points="1270.0,390.0 1258.6,399.7 1269.6,405.0" fill="#141414"/>
+<line x1="985" y1="485" x2="985.0" y2="510.0" stroke="#9b1b1e" stroke-width="3"/>
+<polygon points="985.0,520.0 991.1,506.3 978.9,506.3" fill="#9b1b1e"/>
+<text x="1000" y="509" font-size="18" fill="#9b1b1e" font-weight="normal" text-anchor="start" font-style="italic">el inicio de la alarma</text>
+<rect x="1270" y="170" width="330" height="500" rx="8" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+<path d="M1270,216 V178 Q1270,170 1278,170 H1592 Q1600,170 1600,178 V216 Z" fill="#141414"/>
+<rect x="1270" y="216" width="330" height="4" fill="#9b1b1e"/>
+<text x="1435.0" y="201" font-size="23" fill="#fff" font-weight="bold" text-anchor="middle">Una carpeta por ejecución</text>
+<text x="1435.0" y="254" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle"></text>
+<text x="1435.0" y="283" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">configuracion.json</text>
+<text x="1435.0" y="312" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">qué EEG y qué piezas</text>
+<text x="1435.0" y="341" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle"></text>
+<text x="1435.0" y="370" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">eventos.csv</text>
+<text x="1435.0" y="399" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">avisos, crisis y su tipo</text>
+<text x="1435.0" y="428" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle"></text>
+<text x="1435.0" y="457" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">resultados_por_ventana.csv</text>
+<text x="1435.0" y="486" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">la nota de cada momento</text>
+<text x="1435.0" y="515" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle"></text>
+<text x="1435.0" y="544" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">resumen.json</text>
+<text x="1435.0" y="573" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">respuestas y advertencias</text>
+<text x="1435.0" y="602" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle"></text>
+<text x="1435.0" y="631" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">figura.png</text>
+<rect x="40" y="712" width="1560" height="74" rx="8" fill="#f2f2f2"/>
+<text x="820" y="743" font-size="22" fill="#141414" font-weight="normal" text-anchor="middle">Cada pieza tiene su interruptor. Con las tres apagadas, solo se ve la señal.</text>
+<text x="820" y="772" font-size="22" fill="#141414" font-weight="normal" text-anchor="middle">Con los EEG de su corpus, cada modelo sigue usando su lectura de siempre: contesta lo mismo que por separado.</text>
+<rect y="820" width="1640" height="80" fill="#141414"/><rect y="816" width="1640" height="5" fill="#9b1b1e"/>
+<text x="820" y="868" font-size="26" fill="#fff" font-weight="bold" text-anchor="middle">IDEA CLAVE: el sistema junta los modelos y dice lo que no sabe. No aprende nada nuevo y no se pone nota.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozYjg1ZGRjNC1iY2M0LTRmODItOTcyMC00MmZkYjU4ZjE3MDAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaP52TKtRfw84jC7Cl4GSB+4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNjA0NDc0MS0xYjE0LTQwMWItODhkOC02MmMzY2E0ZDRlNzNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoktJJpOslZguCJm07Ioi7MAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkiMNumsearbSccQ2rypVCOaE8Ii80ZdK8VDfb1jGI6ykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLxAr+jXKeGvO12jjW0DyAYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFzGQEgIW/H6vjDRbvy1XrCtHY+hwfwCDOTEo1FkKU4EZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSstZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNiODVkZGM0LWJjYzQtNGY4Mi05NzIwLTQyZmRiNThmMTcwMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZhNmI0YmZmLWRhOWYtNGNlOS1hMjYxLTk5MTk0ZTQyM2MwNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCSIw26ax5qttJxxDavKlUI5oTwiLzRl0rxUN9vWMYjrKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVx/JrmEyZySd16Xz0EONiXa1PedldcYKTI3mhyfIb2uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggGGdUVFhNHNf9tRym4HFTjXSPFIt5Ysu1arn9REXtkoR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLOXbbh+GkrtB/0UtpN1RwsBmvdaE7wW7S/UgqRDbxRXqxrXsNrxKTsejXgimOyyh+HuB1NqYCRi8LAYMUYmfhQ=</c2pa:manifest></metadata></svg>

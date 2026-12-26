@@ -12,6 +12,8 @@ Una fase por pieza (reorganización del 2026-12-10, herramientas/reorganizar_fas
     Fase 3 · predicción       🧒 CHB-MIT             -> fase_03_prediccion
     Fase 4 · detección        🏥 TUSZ                -> fase_04_deteccion
     Fase 5 · clasificación    🏥 TUSZ                -> fase_05_clasificacion
+    Fase 6 · explicabilidad   🏥 TUSZ y 🧒 CHB-MIT   -> fase_06_explicabilidad (en qué se fija cada modelo; un notebook por modelo)
+    Fase 7 · sistema          🏥 TUSZ y 🧒 CHB-MIT   -> fase_07_sistema        (los tres modelos juntos; notebooks comunes, en la raíz)
 
 Cada fase tiene una carpeta por corpus para los notebooks y la misma estructura para las salidas.
     🏥 TUSZ     -> 'tusz'
@@ -69,6 +71,8 @@ NOMBRES_FASE = {
     3: 'fase_03_prediccion',
     4: 'fase_04_deteccion',
     5: 'fase_05_clasificacion',
+    6: 'fase_06_explicabilidad',
+    7: 'fase_07_sistema',
 }
 # Qué corpus tiene cada fase
 CORPUS_POR_FASE = {
@@ -78,6 +82,8 @@ CORPUS_POR_FASE = {
     3: [CORPUS_CHBMIT],
     4: [CORPUS_TUSZ],
     5: [CORPUS_TUSZ],
+    6: [CORPUS_TUSZ, CORPUS_CHBMIT],
+    7: [CORPUS_TUSZ, CORPUS_CHBMIT],
 }
 # La fase de los modelos de cada corpus: 🧒 CHB-MIT predice (Fase 3), 🏥 TUSZ detecta (Fase 4)
 FASE_MODELOS = {CORPUS_CHBMIT: 3, CORPUS_TUSZ: 4}
@@ -135,6 +141,22 @@ def carpeta_comun(fase):
     return RUTA_OUTPUTS / NOMBRES_FASE[fase] / CARPETA_COMUN
 
 
+def carpeta_salida(fase, notebook, corpus=None):
+    """Carpeta donde guarda un notebook. La crea si no existe.
+
+    corpus: 'tusz' o 'chbmit'; 'comun' para los comunes que guardan ahí; None si guarda en la raíz de la fase (F07.01).
+    Ejemplos: carpeta_salida(5, '39_tipo_dudoso', 'tusz') -> ALMA/outputs/fase_05_clasificacion/tusz/39_tipo_dudoso
+              carpeta_salida(7, '01_sistema')             -> ALMA/outputs/fase_07_sistema/01_sistema
+    """
+    _comprobar_fase(fase)
+    if corpus is None:
+        base = RUTA_OUTPUTS / NOMBRES_FASE[fase]
+    else:
+        base = carpeta_comun(fase) if corpus == CARPETA_COMUN else carpeta_corpus(fase, corpus)
+    (base / notebook).mkdir(parents=True, exist_ok=True)
+    return base / notebook
+
+
 def carpeta_modelos(corpus):
     """Resultados de la fase de modelos de un corpus: 🧒 CHB-MIT -> Fase 3 (predicción), 🏥 TUSZ -> Fase 4 (detección).
 
@@ -187,6 +209,9 @@ RUTA_OUTPUTS_FASE_03_CHBMIT = carpeta_corpus(3, CORPUS_CHBMIT)
 RUTA_SENALES_CHBMIT = ruta_senales(CORPUS_CHBMIT)
 RUTA_PAQUETES_CHBMIT = ruta_paquetes(CORPUS_CHBMIT)
 RUTA_CARACTERISTICAS_CHBMIT = ruta_caracteristicas(CORPUS_CHBMIT)
+
+# Fase 7 · sistema: cada ejecución guarda su carpeta aquí, sin separar por corpus (<fecha_hora>_<fichero>/)
+RUTA_OUTPUTS_FASE_07 = RUTA_OUTPUTS / NOMBRES_FASE[7]
 
 # Modelos directos de la localización de fuentes (uno por conjunto de electrodos, ~10 MB cada uno).
 # Se calculan la primera vez y se reutilizan en todos los notebooks (tfm_comun/senal/fuentes.py)
